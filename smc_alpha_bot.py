@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 SMC Alpha - Adaptive Fibonacci BUY V3.1  (Python port)
-Data  : Dhan API (Nifty current-month FUTURES, because the strategy uses volume)
+Data  : Upstox API, read-only Analytics Token (Nifty current-month FUTURES, strategy uses volume)
 Alerts: Telegram, optional Make.com webhook (-> WhatsApp etc.), optional Twilio WhatsApp
 
 Run:
@@ -11,7 +11,8 @@ Run:
 
 This script ONLY sends alerts. It does not place any orders.
 """
-import os, sys, time, json, math
+import os, sys, time, json, math, gzip
+from urllib.parse import quote
 from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 
@@ -31,9 +32,8 @@ SESSION_START = 9 * 60 + 15
 SESSION_END = 15 * 60
 IST = ZoneInfo("Asia/Kolkata")
 
-DHAN_CLIENT_ID = os.getenv("DHAN_CLIENT_ID", "")
-DHAN_ACCESS_TOKEN = os.getenv("DHAN_ACCESS_TOKEN", "")
-NIFTY_FUT_ID = os.getenv("NIFTY_FUT_ID", "")
+UPSTOX_TOKEN = os.getenv("UPSTOX_ANALYTICS_TOKEN", "")   # read-only, valid 1 year
+NIFTY_FUT_KEY = os.getenv("NIFTY_FUT_KEY", "")           # optional, e.g. NSE_FO|12345
 
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TG_CHAT = os.getenv("TELEGRAM_CHAT_ID", "")
@@ -255,45 +255,62 @@ def run_strategy(df, cfg=CFG, tf=TIMEFRAME_MIN):
     return events
 
 
-# ======================= DHAN DATA =======================
+# ======================= UPSTOX DATA =======================
+HIST_URL = "https://api.upstox.com/v3/historical-candle"
+INSTRUMENTS_URL = "https://assets.upstox.com/market-quote/instruments/exchange/NSE.json.gz"
+
+
 def find_nifty_future():
-    """Current-month NIFTY futures security id from Dhan scrip master."""
-    url = "https://images.dhan.co/api-data/api-scrip-master.csv"
-    df = pd.read_csv(url, low_memory=False)
-    f = df[(df["SEM_INSTRUMENT_NAME"] == "FUTIDX")
-           & df["SEM_TRADING_SYMBOL"].astype(str).str.startswith("NIFTY-")].copy()
-    f["exp"] = pd.to_datetime(f["SEM_EXPIRY_DATE"], errors="coerce")
-    f = f[f["exp"].dt.date >= date.today()].sort_values("exp")
-    row = f.iloc[0]
-    print("Using", row["SEM_TRADING_SYMBOL"], "id", row["SEM_SMST_SECURITY_ID"])
-    return str(int(row["SEM_SMST_SECURITY_ID"]))
+    """Current-month NIFTY futures instrument_key from the Upstox instruments file (streamed, low memory)."""
+    r = requests.get(INSTRUMENTS_URL, timeout=120)
+    r.raise_for_status()
+    text = gzip.decompress(r.content).decode("utf-8")
+    del r
+    today0 = datetime.now(IST).replace(hour=0, minute=0, second=0, microsecond=0)
+    min_ms = int(today0.timestamp() * 1000)
+    dec = json.JSONDecoder()
+    i = text.index("[") + 1
+    n = len(text)
+    best = None
+    while i < n:
+        while i < n and text[i] in " \r\n\t,":
+            i += 1
+        if i >= n or text[i] == "]":
+            break
+        obj, i = dec.raw_decode(text, i)
+        if (obj.get("instrument_type") == "FUT" and obj.get("underlying_symbol") == "NIFTY"
+                and obj.get("segment") == "NSE_FO" and obj.get("expiry", 0) >= min_ms):
+            if best is None or obj["expiry"] < best["expiry"]:
+                best = obj
+    if best is None:
+        raise RuntimeError("NIFTY futures not found in Upstox instruments file")
+    print("Using", best.get("trading_symbol"), best["instrument_key"], flush=True)
+    return best["instrument_key"]
 
 
-def fetch_candles(sec_id, tf=TIMEFRAME_MIN, days=7):
-    now = datetime.now(IST)
-    body = {
-        "securityId": str(sec_id),
-        "exchangeSegment": "NSE_FNO",
-        "instrument": "FUTIDX",
-        "interval": str(tf),
-        "oi": False,
-        "fromDate": (now - timedelta(days=days)).strftime("%Y-%m-%d 09:15:00"),
-        "toDate": now.strftime("%Y-%m-%d %H:%M:%S"),
-    }
-    r = requests.post("https://api.dhan.co/v2/charts/intraday",
-                      headers={"access-token": DHAN_ACCESS_TOKEN, "client-id": DHAN_CLIENT_ID,
-                               "Content-Type": "application/json", "Accept": "application/json"},
-                      json=body, timeout=20)
+def _get_candles(url):
+    r = requests.get(url, headers={"Accept": "application/json",
+                                   "Authorization": f"Bearer {UPSTOX_TOKEN}"}, timeout=20)
     if r.status_code != 200:
-        raise RuntimeError(f"Dhan API {r.status_code}: {r.text[:200]}")
-    d = r.json()
-    ts = pd.Series(d["timestamp"], dtype="float64")
-    if len(ts) and ts.min() < 1e9:
-        ts = ts + 315532800
-    idx = pd.to_datetime(ts, unit="s", utc=True).dt.tz_convert(IST)
-    df = pd.DataFrame({k: d[k] for k in ("open", "high", "low", "close", "volume")})
-    df.index = pd.DatetimeIndex(idx)
-    df = df[~df.index.duplicated()].sort_index().astype(float)
+        raise RuntimeError(f"Upstox API {r.status_code}: {r.text[:200]}")
+    return (r.json().get("data") or {}).get("candles") or []
+
+
+def fetch_candles(key, tf=TIMEFRAME_MIN, days=7):
+    """Past days from the historical API + today from the intraday API, closed candles only."""
+    now = datetime.now(IST)
+    k = quote(key, safe="")
+    rows = _get_candles(f"{HIST_URL}/{k}/minutes/{tf}/"
+                        f"{(now.date() - timedelta(days=1)).isoformat()}/"
+                        f"{(now.date() - timedelta(days=days)).isoformat()}")
+    rows += _get_candles(f"{HIST_URL}/intraday/{k}/minutes/{tf}")
+    if not rows:
+        return pd.DataFrame(columns=["open", "high", "low", "close", "volume"])
+    idx = pd.to_datetime([r[0] for r in rows], utc=True).tz_convert(IST)
+    df = pd.DataFrame({"open": [r[1] for r in rows], "high": [r[2] for r in rows],
+                       "low": [r[3] for r in rows], "close": [r[4] for r in rows],
+                       "volume": [r[5] for r in rows]}, index=pd.DatetimeIndex(idx))
+    df = df[~df.index.duplicated(keep="last")].sort_index().astype(float)
     df = df[df.index + pd.Timedelta(minutes=tf) <= now]
     return df
 
@@ -352,7 +369,7 @@ def main():
     if "--test" in sys.argv:
         notify("Test message from SMC Alpha bot. Alerts working.")
         return
-    sec_id = NIFTY_FUT_ID or find_nifty_future()
+    sec_id = NIFTY_FUT_KEY or find_nifty_future()
 
     if "--replay" in sys.argv:
         df = fetch_candles(sec_id, days=int(os.getenv("REPLAY_DAYS", "10")))
@@ -384,7 +401,7 @@ def main():
         except Exception as e:
             print("Error:", e, flush=True)
             if not err_sent:
-                notify(f"SMC Alpha bot error: {str(e)[:150]}\n(Dhan token expired? Generate a new one.)")
+                notify(f"SMC Alpha bot error: {str(e)[:150]}\n(Upstox token invalid? Check UPSTOX_ANALYTICS_TOKEN.)")
                 err_sent = True
         time.sleep(20)
 

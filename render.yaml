@@ -10,9 +10,7 @@ services:
         value: "5"
       - key: PYTHON_VERSION
         value: "3.11.9"
-      - key: DHAN_CLIENT_ID
-        sync: false
-      - key: DHAN_ACCESS_TOKEN
+      - key: UPSTOX_ANALYTICS_TOKEN
         sync: false
       - key: TELEGRAM_BOT_TOKEN
         sync: false
