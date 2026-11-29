@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: smc-alpha-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python smc_alpha_bot.py
+    envVars:
+      - key: TIMEFRAME_MIN
+        value: "5"
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: DHAN_CLIENT_ID
+        sync: false
+      - key: DHAN_ACCESS_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: MAKE_WEBHOOK_URL
+        sync: false
