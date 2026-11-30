@@ -378,6 +378,18 @@ def main():
                   ev.get("target"), ev.get("points"))
         return
 
+    if os.getenv("SEND_TEST_ON_START") == "1":      # one-off check: alert channel + Upstox data
+        try:
+            d0 = fetch_candles(sec_id)
+            if len(d0):
+                info = (f"Upstox data OK. Last closed candle: {d0.index[-1].strftime('%d %b %H:%M')} "
+                        f"close {d0['close'].iloc[-1]:.2f}")
+            else:
+                info = "Upstox reachable, but no closed candles yet (market closed?)"
+        except Exception as e:
+            info = f"Upstox data FAILED: {str(e)[:150]}"
+        notify("Test message from SMC Alpha bot. Alerts working.\n" + info)
+
     sent = load_sent()
     err_sent = False
     print(f"Bot started. Timeframe {TIMEFRAME_MIN} min. Waiting for signals...", flush=True)
