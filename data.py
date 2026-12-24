@@ -1,4 +1,5 @@
 import yfinance as yf, json
+import os; os.makedirs("morning/data",exist_ok=True)
 T={"nifty":"^NSEI","banknifty":"^NSEBANK","vix":"^INDIAVIX","sp500":"^GSPC","nasdaq":"^IXIC","dow":"^DJI","nikkei":"^N225","hangseng":"^HSI","kospi":"^KS11","crude":"BZ=F","usdinr":"INR=X"}
 o={}
 for k,s in T.items():
