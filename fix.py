@@ -1,6 +1,6 @@
 import base64, json, os, pathlib, sys, time, uuid, urllib.request, urllib.error
 KEY = os.environ.get("SARVAM_API_KEY") or sys.exit("SARVAM_API_KEY secret is not set")
-D = pathlib.Path("lesson01/v5"); H = {"api-subscription-key": KEY}
+D = pathlib.Path("morning/s1"); H = {"api-subscription-key": KEY}
 def call(rq):
     for k in range(5):
         try: return json.load(urllib.request.urlopen(rq, timeout=90))
@@ -8,7 +8,7 @@ def call(rq):
             if e.code != 429: print("ERR", e.code, e.read()[:300]); return None
             time.sleep(8)
 def tts(sp, text, pace, pitch, loud):
-    b = dict(text=text, language_code="te-IN", model="bulbul:v4-flash", speaker=sp, pace=pace, pitch=pitch, loudness=loud, temperature=0.9, speech_sample_rate=48000)
+    b = dict(text=text, language_code="te-IN", model="bulbul:v4-flash", speaker=sp, pace=pace, pitch=pitch, loudness=loud, temperature=0.85, speech_sample_rate=48000)
     r = call(urllib.request.Request("https://api.sarvam.ai/text-to-speech", json.dumps(b).encode(), {**H, "Content-Type": "application/json"}))
     return r and base64.b64decode(r["audios"][0])
 def stt(wav):
