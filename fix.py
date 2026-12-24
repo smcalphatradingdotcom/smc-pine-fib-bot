@@ -1,6 +1,6 @@
 import base64, json, os, pathlib, sys, time, uuid, urllib.request, urllib.error
 KEY = os.environ.get("SARVAM_API_KEY") or sys.exit("SARVAM_API_KEY secret is not set")
-D = pathlib.Path("lesson01/v3"); H = {"api-subscription-key": KEY}
+D = pathlib.Path("lesson01/v4"); H = {"api-subscription-key": KEY}
 def call(rq):
     for k in range(5):
         try: return json.load(urllib.request.urlopen(rq, timeout=90))
