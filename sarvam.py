@@ -16,8 +16,8 @@ except urllib.error.HTTPError as e:
     msg = e.read().decode("utf-8", "replace"); names = sorted(set(re.findall(r"[a-z]+(?:_[a-z0-9]+)+", msg)))
 te = [n for n in names if "_te_" in n or "_ente_" in n]
 (D / "speakers.txt").write_text("\n".join(te) + "\n--all--\n" + "\n".join(names)); print("telugu", te)
-FULL = ["shubh_enhi_ads", "tarun_te_narration"]
-for sp in dict.fromkeys(FULL + te):
+FULL = ["raviteja_te_narration", "chiranjeevi_te_stories"]
+for sp in FULL:
     out = D / sp; out.mkdir(exist_ok=True)
     for i, l in enumerate(LINES):
         if sp not in FULL and i not in (0, 1, 11): continue
