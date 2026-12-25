@@ -5,7 +5,10 @@ def call(rq):
     for k in range(5):
         try: return json.load(urllib.request.urlopen(rq, timeout=90))
         except urllib.error.HTTPError as e:
-            if e.code != 429: print("ERR", e.code, e.read()[:300]); return None
+            if e.code != 429:
+                m = f"ERR {e.code} {e.read()[:300]!r}"; print(m)
+                with open(D / "errors.txt", "a") as fh: fh.write(m + "\n")
+                return None
             time.sleep(8)
 def tts(sp, text, pace, pitch, loud):
     b = dict(text=text, language_code="te-IN", model="bulbul:v4-flash", speaker=sp, pace=pace, pitch=pitch, loudness=loud, temperature=0.85, speech_sample_rate=48000)
@@ -22,4 +25,4 @@ for sp in ["chiranjeevi_te_stories"]:
     for name, l in json.loads((D / "takes.json").read_text("utf-8")).items():
         w = tts(sp, *l)
         if w: (D / sp / f"{name}.wav").write_bytes(w); res[f"{sp}/{name}"] = [l[0], stt(w)]
-(D / "stt.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
+D.mkdir(parents=True, exist_ok=True); (D / "stt.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), "utf-8")
