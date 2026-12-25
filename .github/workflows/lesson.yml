@@ -1,0 +1,26 @@
+name: Lesson voice (Sarvam Chiranjeevi)
+on:
+  push:
+    branches: [reels-voice]
+    paths: ["lesson*/run.txt"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: voice for every lesson whose run.txt changed
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: |
+          for f in $(git diff --name-only HEAD~1 HEAD | grep -E '^lesson[0-9]+/run.txt$'); do python voice_takes.py "$(dirname $f)"; done
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lesson*
+          git commit -m "Lesson voice" || exit 0
+          git pull --rebase -q && git push
