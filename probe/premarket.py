@@ -65,6 +65,11 @@ def find(o, key):
     return None
 
 
+def stamp(x, zone=IST) -> datetime:
+    """Groww calls the field tsInMillis but sends seconds; accept both."""
+    return datetime.fromtimestamp(x / 1000 if x > 1e11 else x, zone)
+
+
 def num(x) -> float: return float(str(x).replace(",", ""))
 
 
@@ -170,7 +175,7 @@ def groww_global() -> dict: return next_data("https://groww.in/indices/global-in
 
 def gift_groww() -> dict:
     p = find(groww_global(), "priceData")
-    return dict(p=num(p["value"]), t=datetime.fromtimestamp(p["tsInMillis"] / 1000, IST), expiry=None)
+    return dict(p=num(p["value"]), t=stamp(p["tsInMillis"]), expiry=None)
 
 
 def world() -> dict:
@@ -184,7 +189,7 @@ def world() -> dict:
             backup = backup or find(groww_global(), "globalInstruments")
             x = next(i for i in backup if name in i["instrumentDetailDto"]["name"].upper())["livePriceDto"]
             zone = timedelta(hours=-5) if k in ("dow", "spx") else timedelta(hours=8)
-            out[k] = dict(pct=x["dayChangePerc"], d=datetime.fromtimestamp(x["tsInMillis"] / 1000, timezone(zone)).date())
+            out[k] = dict(pct=x["dayChangePerc"], d=stamp(x["tsInMillis"], timezone(zone)).date())
         except Exception as e: log.warning("groww %s: %s", k, type(e).__name__)
     return out
 
@@ -243,8 +248,8 @@ class Book:
         w = self.v.get("world", {})
         names = dict(index="Nifty levels", fo="Option OI", cash="FII/DII", fiifut="FII futures", gift="GIFT Nifty")
         out = [n for k, n in names.items() if k not in self.v]
-        if not any(k in w for k in ("dow", "spx", "ndq")): out.append("US market")
-        if not any(k in w for k in ("nky", "hsi", "kospi")): out.append("Asia market")
+        if not any(k in w and w[k]["d"] >= self.d for k in ("dow", "spx", "ndq")): out.append("US market (సెలవు కావచ్చు)")
+        if not any(k in w and w[k]["d"] == self.today for k in ("nky", "hsi", "kospi")): out.append("Asia market (సెలవు కావచ్చు)")
         return out
 
 
