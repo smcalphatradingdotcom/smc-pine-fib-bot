@@ -281,11 +281,12 @@ def build(b: Book) -> str:
         rows = [f"{WORLD[k][0]} {w[k]['pct']:+.1f}% {dot(w[k]['pct'], .1)}" for k in keys if k in w and ok(w[k])]
         if rows: out.append(f"<b>{title}</b>\n" + " · ".join(html.escape(r, quote=False) for r in rows))
         return [w[k]["pct"] for k in keys if k in w and ok(w[k])]
-    us = group("US market", ("dow", "spx", "ndq"), lambda x: x["d"] >= b.d)           # traded after our last close
+    ud = max((w[k]["d"] for k in ("dow", "spx", "ndq") if k in w), default=b.d)
+    us = group(f"US market ({ud:%d %b})", ("dow", "spx", "ndq"), lambda x: x["d"] >= b.d)           # traded after our last close
     if us: sign("US market", sum(us) / len(us), .2)
     asia = group("Asia market (ఇప్పుడు)", ("nky", "hsi", "kospi"), lambda x: x["d"] == b.today)
     if asia: sign("Asia market", sum(asia) / len(asia), .2)
-    if "oil" in w: out.append(f"Brent crude {w['oil']['pct']:+.1f}%")
+    if "oil" in w and w["oil"]["d"] >= b.d: out.append(f"Brent crude {w['oil']['pct']:+.1f}%")
 
     if v.get("cash"):
         c = v["cash"]; word = lambda x: "కొన్నారు" if x > 0 else "అమ్మారు"

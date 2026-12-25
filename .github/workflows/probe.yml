@@ -8,4 +8,4 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests && python probe/premarket.py 2>&1 | sed "s/^/## /"
+      - run: pip install -q requests && python probe/broken.py 2>&1 | sed "s/^/## /"
