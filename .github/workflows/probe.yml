@@ -1,0 +1,11 @@
+name: Source probe
+on:
+  push:
+    branches: [data-probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python probe/probe.py
