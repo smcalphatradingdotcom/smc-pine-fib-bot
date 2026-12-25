@@ -1,17 +1,19 @@
 """8:45 AM full market analysis for the SMC Alpha Market Live channel.
 
-Every item has 2-3 independent sources, tried in order, again and again from 8:15 until it arrives.
+Every item has 2-3 independent sources, tried in order. Yesterday's data is collected from 18:30 the evening
+before, once an hour until complete; GIFT, US and Asia prices are taken fresh from 8:15 to 8:43.
 Every value carries its own date: an old value is dropped, never shown as if it were new.
 An item that no source gives is left out and named in the message. The message itself still goes out.
 
   Nifty / VIX     NSE daily index file  -> Yahoo
-  options, fut    NSE F&O bhavcopy      -> NSE option chain (options only)
+  options, fut    NSE F&O bhavcopy      -> NSE option chain (options only) -> Groww
   FII / DII cash  NSE API               -> Groww -> Moneycontrol
-  FII futures     NSE participant OI file
+  FII futures     NSE participant OI file -> Moneycontrol (rupees instead of contracts)
   GIFT Nifty      NSE API               -> Groww
   US, Asia, oil   Yahoo (2 hosts)       -> Groww (US and Asia)
   holidays        NSE API               -> list below
 
+NSE answers 403 to some cloud servers (Render is one of them, 25 Dec 2026). That is NSE's choice: the next source is used.
 Dhan is NOT used: its new token is made only at 9:00.
 """
 from __future__ import annotations
@@ -135,7 +137,22 @@ def fo_chain(d: date, today: date) -> dict:
         for k, side in (("CE", ce), ("PE", pe)):
             x = r.get(k) or {}
             if x.get("strikePrice"): side[float(x["strikePrice"])] = float(x["openInterest"])
-    return dict(summarise(ce, pe, float(rec["underlyingValue"]), e), fut={})
+    try: fut = fo_groww(d, today)["fut"]
+    except Exception: fut = {}
+    return dict(summarise(ce, pe, float(rec["underlyingValue"]), e), fut=fut)
+
+
+def fo_groww(d: date, today: date) -> dict:
+    f = next_data("https://groww.in/futures/nifty")["props"]["pageProps"]["contractData"]
+    spot = f["underlyingAsset"]["livePrice"]
+    if stamp(spot["tsInMillis"]).date() != d: raise ValueError("prices are from another day")
+    fut = {datetime.strptime(x["expiry"].replace("'", "").strip(), "%d %b %y").date(): num(x["livePrice"]["ltp"]) for x in f["futures"]}
+    ch = next_data("https://groww.in/options/nifty")["props"]["pageProps"]["data"]["optionChain"]
+    e = date.fromisoformat(ch["aggregatedDetails"]["currentExpiry"])
+    if e < today: raise ValueError("expired chain")
+    ce, pe = ({x["strikePrice"] / 100: float((x.get(k) or {}).get("liveData", {}).get("oi") or 0) for x in ch["optionContracts"]} for k in ("ce", "pe"))
+    if not sum(ce.values()) or not sum(pe.values()): raise ValueError("no OI in chain")
+    return dict(summarise(ce, pe, num(spot["value"]), e), fut=fut)
 
 
 def cash_nse(d: date) -> dict:
@@ -162,6 +179,11 @@ def fii_futures(d: date, before: date) -> dict:
         return int(r["Future Index Long"]), int(r["Future Index Short"])
     (l, s), (l0, s0) = one(d), one(before)
     return dict(long_pct=100 * l / (l + s), net_change=(l - s) - (l0 - s0))
+
+
+def fii_futures_moneycontrol(d: date) -> dict:
+    r = next(x for x in find(next_data("https://www.moneycontrol.com/markets/fii-dii-data/fno/"), "fiiDiiData") if x["date"] == d.isoformat())
+    return dict(cr=num(r["fiiIdxFut"]))
 
 
 def gift_nse() -> dict:
@@ -230,10 +252,10 @@ class Book:
         if "index" not in self.v or self.v["index"]["vix"] is None:
             self.get("index", ("NSE", lambda: index_nse(d)), ("Yahoo", lambda: index_yahoo(d)))
         if "fo" not in self.v or not self.v["fo"]["fut"]:
-            self.get("fo", ("NSE file", lambda: fo_bhavcopy(d, t)), ("NSE chain", lambda: fo_chain(d, t)))
+            self.get("fo", ("NSE file", lambda: fo_bhavcopy(d, t)), ("NSE chain", lambda: fo_chain(d, t)), ("Groww", lambda: fo_groww(d, t)))
         if "cash" not in self.v:
             self.get("cash", ("NSE", lambda: cash_nse(d)), ("Groww", lambda: cash_groww(d)), ("Moneycontrol", lambda: cash_moneycontrol(d)))
-        if "fiifut" not in self.v: self.get("fiifut", ("NSE", lambda: fii_futures(d, b)))
+        if "fiifut" not in self.v: self.get("fiifut", ("NSE", lambda: fii_futures(d, b)), ("Moneycontrol", lambda: fii_futures_moneycontrol(d)))
         if "week" not in self.v: self.get("week", ("Yahoo", lambda: [x for x in yahoo("%5ENSEI") if x["d"] <= d][-5:]))
         self.get("gift", ("NSE", lambda: self.fresh(gift_nse())), ("Groww", lambda: self.fresh(gift_groww())))
         w = world()
@@ -297,10 +319,12 @@ def build(b: Book) -> str:
         c = v["cash"]; word = lambda x: "కొన్నారు" if x > 0 else "అమ్మారు"
         t = f"<b>FII / DII ({b.d:%d %b})</b>\nFII: ₹{abs(c['fii']):,.0f} Cr {word(c['fii'])} {dot(c['fii'])}\nDII: ₹{abs(c['dii']):,.0f} Cr {word(c['dii'])} {dot(c['dii'])}"
         sign("FII cash", c["fii"], 500)
-        if v.get("fiifut"): t += f"\nFII index futures: {v['fiifut']['long_pct']:.0f}% long, {100 - v['fiifut']['long_pct']:.0f}% short"
         out.append(t)
-    elif v.get("fiifut"): out.append(f"<b>FII index futures ({b.d:%d %b})</b>\n{v['fiifut']['long_pct']:.0f}% long, {100 - v['fiifut']['long_pct']:.0f}% short")
-    if v.get("fiifut"): sign("FII futures", v["fiifut"]["net_change"], 2000)
+    if v.get("fiifut"):
+        f = v["fiifut"]
+        if "cr" in f: t = f"₹{abs(f['cr']):,.0f} Cr {'కొన్నారు' if f['cr'] > 0 else 'అమ్మారు'} {dot(f['cr'])}"; sign("FII futures", f["cr"], 500)
+        else: t = f"{f['long_pct']:.0f}% long, {100 - f['long_pct']:.0f}% short"; sign("FII futures", f["net_change"], 2000)
+        out.append(f"<b>FII index futures ({b.d:%d %b})</b>\n{t}")
 
     if fo:
         out.append(f"<b>Options OI (expiry {fo['expiry']:%d %b})</b>\nCall OI ఎక్కువ: {fo['call']:,.0f} (resistance)\nPut OI ఎక్కువ: {fo['put']:,.0f} (support)\nPCR {fo['pcr']:.2f}")
@@ -366,11 +390,18 @@ def deliver(text: str, day: date) -> bool:
     return False
 
 
-def run(day: date, hol: set) -> bool:
+def next_day(now: datetime, hol: set) -> date:
+    """The trading day whose 8:45 analysis comes next."""
+    d = now.date() + timedelta(days=(now.hour, now.minute) >= (9, 12))
+    while not trading(d, hol): d += timedelta(days=1)
+    return d
+
+
+def run(day: date, hol: set, b: Book | None = None) -> bool:
     """From 8:15: collect every 5 minutes; fresh prices at 8:43; post at 8:45. Started late (until 9:12): post at once."""
     at = lambda h, m: datetime.now(IST).replace(hour=h, minute=m, second=0, microsecond=0)
     if flag(day).exists() or on_channel(day): log.info("8:45 analysis already posted today"); return True
-    b = Book(day, hol)
+    b = b or Book(day, hol)
     while True:
         b.collect(); log.info("collected from %s, missing %s", b.src, b.missing() or "nothing")
         now = datetime.now(IST)
@@ -382,31 +413,31 @@ def run(day: date, hol: set) -> bool:
     return deliver(build(b), day)
 
 
-def preview() -> None:
-    """At start-up: read every source from this server and write the message for the next trading day to the log. Posts nothing."""
+def prepare(b: Book) -> None:
+    """Evening / start-up collection. Writes the message to the log, posts nothing."""
     try:
-        hol = holidays(datetime.now(IST).year); d = datetime.now(IST).date()
-        if datetime.now(IST).hour >= 9: d += timedelta(days=1)
-        while not trading(d, hol): d += timedelta(days=1)
-        b = Book(d, hol); b.collect()
+        b.collect()
         log.info("SOURCES %s | missing: %s", b.src, ", ".join(b.missing()) or "nothing")
-        for line in build(b).splitlines(): log.info("PREVIEW %s", line)
-    except Exception as e: log.warning("preview: %s %s", type(e).__name__, str(e)[:200])
+        log.info("PREVIEW %s", build(b).replace("\n", " / "))
+    except Exception as e: log.warning("prepare: %s %s", type(e).__name__, str(e)[:200])
 
 
 def loop() -> None:
-    preview(); done = None
+    b, hol, asked, done = None, HOLIDAYS, 0.0, None
     while True:
-        now = datetime.now(IST)
-        if done != now.date() and (8, 15) <= (now.hour, now.minute) < (9, 12):
-            try:
-                hol = holidays(now.year)
-                if not trading(now.date(), hol): done = now.date(); log.info("market holiday, no analysis")
-                elif run(now.date(), hol): done = now.date()
-            except Exception as e: log.exception("8:45 analysis: %s", type(e).__name__)
+        try:
+            now = datetime.now(IST)
+            if not asked or now.timestamp() - asked >= 3600:
+                asked = now.timestamp(); hol = holidays(now.year); day = next_day(now, hol)
+                if b is None or b.today != day: b = Book(day, hol)
+                # yesterday's numbers are final only after 18:30 of that day
+                if now >= datetime(b.d.year, b.d.month, b.d.day, 18, 30, tzinfo=IST) and any(k not in b.v for k in ("index", "fo", "cash", "fiifut", "week")): prepare(b)
+            if done != now.date() and trading(now.date(), hol) and (8, 15) <= (now.hour, now.minute) < (9, 12):
+                if run(now.date(), hol, b if b and b.today == now.date() else None): done = now.date()
+        except Exception as e: log.exception("8:45 analysis: %s", type(e).__name__)
         time.sleep(30)
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(name)s %(levelname)s %(message)s")
-    preview()
+    H = holidays(datetime.now(IST).year); prepare(Book(next_day(datetime.now(IST), H), H))
