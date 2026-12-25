@@ -18,7 +18,7 @@ jobs:
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
         run: |
-          for f in $(git diff --name-only HEAD~1 HEAD | grep -E '^lesson[0-9]+/run.txt$'); do python voice_takes.py "$(dirname $f)"; done
+          for f in $(git diff --name-only HEAD~1 HEAD | grep -E '^lesson[0-9a-z]+/run.txt$'); do python voice_takes.py "$(dirname $f)"; done
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
