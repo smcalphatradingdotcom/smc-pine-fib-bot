@@ -16,8 +16,9 @@ for name, (sp, text, pace, pitch, loud) in json.loads((D / "takes.json").read_te
 
 # what the voice really says, line by line
 import uuid
-out = {}
+out = json.loads((D / "stt.json").read_text("utf-8")) if (D / "stt.json").exists() else {}
 for w in sorted(D.glob("*.wav")):
+    if w.stem in out: continue
     q = uuid.uuid4().hex; f = lambda n, v: f'--{q}\r\nContent-Disposition: form-data; name="{n}"\r\n\r\n{v}\r\n'.encode()
     b = f("model", "saaras:v3") + f("language_code", "te-IN") + f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode() + w.read_bytes() + f"\r\n--{q}--\r\n".encode()
     try: out[w.stem] = json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text", b, {"api-subscription-key": KEY, "Content-Type": f"multipart/form-data; boundary={q}"}), timeout=90)).get("transcript")

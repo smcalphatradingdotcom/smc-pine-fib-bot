@@ -3,6 +3,7 @@ on:
   push:
     branches: [vajraverse-voice]
     paths: ["*/takes.json"]
+concurrency: voice
 permissions:
   contents: write
 jobs:
