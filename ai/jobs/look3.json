@@ -1,0 +1,24 @@
+{
+ "airu": {
+  "do": "image",
+  "images": [
+   "ai/refs/airu.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie character design: soft subsurface skin, real cloth and metal texture, finely groomed hair, expressive natural face, cinematic studio light. Not a plastic toy, no text, no logo. Full body, head to feet in frame, plain soft grey-blue studio background. Redesign the baby elephant of the reference picture as a movie character, keep his colours: AIRU, a tiny chubby white baby elephant standing on two legs, soft wrinkled velvety skin with fine fuzz, big pink inner ears, huge sparkling dark eyes, rosy cheeks, short trunk, tiny gold-capped tusks, a tuft of blue hair, a small blue gem in a gold setting on his forehead, golden bell on a royal blue cord round his neck, short royal blue cape. Cheeky, funny, lovable."
+ },
+ "vajran": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg",
+   "ai/refs/vajran.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie character design: soft subsurface skin, real cloth and metal texture, finely groomed hair, expressive natural face, cinematic studio light. Not a plastic toy, no text, no logo. Full body, head to feet in frame, plain soft grey-blue studio background. VAJRAN, the superhero form of the boy of the first picture: exactly his face, age and messy black hair, now with one bright glowing cyan streak in the front hair. He wears an original Indian-mythology superhero suit with the colours of the second picture: royal blue fitted suit with engraved golden armour plates and lightning patterns, golden belt and wrist guards, a flowing saffron scarf, a slim blue eye mask, and he holds a golden vajra staff with small cyan sparks. Confident heroic stance."
+ },
+ "chaya": {
+  "do": "image",
+  "images": [
+   "ai/refs/chaya.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie character design: soft subsurface skin, real cloth and metal texture, finely groomed hair, expressive natural face, cinematic studio light. Not a plastic toy, no text, no logo. Full body, head to feet in frame, plain soft grey-blue studio background. Redesign the villain of the reference picture as a movie character, keep his colours: CHAYASURA, a tall lean mysterious shadow lord, pale cracked porcelain mask-like face with thin glowing purple cracks, narrow glowing violet eyes, black hair with one cyan streak, dark hooded layered robe of black and deep purple with torn edges dissolving into smoke, black engraved armour, crooked dark staff. Menacing but suitable for children, no blood. Dark purple background glow."
+ }
+}
