@@ -1,0 +1,172 @@
+{
+ "p00": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Dramatic low angle: Arjun alone leaps high through the air, one arm stretched up, fingers about to grab a blazing cyan crystal shard, lightning bolts around it, brave shouting face, hair and shirt blown by wind. Vertical frame.",
+  "wait": 2
+ },
+ "p05": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. A gigantic jagged glowing purple crack splits the night sky like broken glass. Seen from behind: Arjun and Chinni stand small in the yard holding hands, looking up at the crack, purple light on everything, leaves flying. Vertical frame.",
+  "wait": 2
+ },
+ "p06": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Close two-shot from slightly below: both faces look up in shock, mouths open, purple light flickering on their skin, Chinni points up, Arjun pulls her close. Vertical frame.",
+  "wait": 2
+ },
+ "p07": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. Wide epic view over a sleeping Telugu village with thatched roofs, palms and rice fields at night. A gigantic jagged glowing purple crack splits the night sky like broken glass. Seven brilliant shooting lights in seven colours (cyan, pink, red, turquoise, green, yellow, violet) burst out of the crack in all directions with long trails. No characters. Vertical frame.",
+  "wait": 2
+ },
+ "p08": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. Low view from a village yard with a thatched house and a rope cot. A gigantic jagged glowing purple crack splits the night sky like broken glass. One blazing cyan crystal comet dives straight towards the camera, burning trail, dust and leaves sucked upward. No characters. Vertical frame.",
+  "wait": 2
+ },
+ "p09": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Medium close shot: Arjun shouts in panic, one arm pointing to the house door, the other pushing the air, purple light behind, sweat on his face. Only Arjun. Vertical frame.",
+  "wait": 2
+ },
+ "p10": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Chinni sits on the ground, her foot caught under a thick tree root beside the cot, she pulls her leg with both hands, tearful and terrified, bright cyan light growing on her from above. Only Chinni. Vertical frame.",
+  "wait": 2
+ },
+ "p11": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). Extreme close-up of Arjun frozen with fear: wide wet eyes with the cyan light and lightning reflected in them, trembling lips, a drop of sweat, dark blurred yard behind. Only Arjun. Vertical frame.",
+  "wait": 2
+ },
+ "p12": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. High angle looking down at Chinni on the ground, both arms reaching up to the camera, screaming for her brother, overwhelming cyan light and wind from above, braids flying. Only Chinni. Vertical frame.",
+  "wait": 2
+ },
+ "p13": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Side view action shot: Arjun sprints at full speed through the yard kicking up dust, face changing from fear to determination, towards Chinni on the ground at the right, the cyan comet right above her, motion blur. Vertical frame.",
+  "wait": 2
+ },
+ "p14": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Wide shot of the impact: Arjun stands over his crouching sister, one arm raised, his fist closed round the blazing crystal, a huge ring shockwave of cyan light and lightning bends the palms and lifts dust and straw. Vertical frame.",
+  "wait": 2
+ },
+ "p15": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Streak: Arjun now has one bright glowing cyan streak in his front hair. Quiet moment, dust settling, soft cyan glow: Arjun kneels and stares in wonder at his glowing open palm with lightning veins, Chinni peeks at it from beside his shoulder, amazed. Vertical frame.",
+  "wait": 2
+ },
+ "p16": {
+  "do": "image",
+  "images": [
+   "ai/refs/trio.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The baby elephant is exactly Airu of the first picture (white, blue hair tuft, blue gem, golden bell, blue cape). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Streak: Arjun now has one bright glowing cyan streak in his front hair. A round swirling blue portal with a golden rim opens in the air above the yard and Airu tumbles out of it upside down, eyes wide, bell and cape flying; Arjun and Chinni below jump back in surprise. Vertical frame.",
+  "wait": 2
+ },
+ "p17": {
+  "do": "image",
+  "images": [
+   "ai/refs/trio.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The baby elephant is exactly Airu of the first picture (white, blue hair tuft, blue gem, golden bell, blue cape). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Funny close shot of Airu sitting on the ground in a cloud of dust, rubbing his bottom, a leaf on his head, then a big relieved smile. Only Airu. Vertical frame.",
+  "wait": 2
+ },
+ "p18": {
+  "do": "image",
+  "images": [
+   "ai/refs/trio.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The baby elephant is exactly Airu of the first picture (white, blue hair tuft, blue gem, golden bell, blue cape). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Streak: Arjun now has one bright glowing cyan streak in his front hair. Two-shot of Arjun and Chinni staring down at something off camera with open mouths, Chinni delighted, holding her cheeks, Arjun bewildered. Without Airu. Vertical frame.",
+  "wait": 2
+ },
+ "p19": {
+  "do": "image",
+  "images": [
+   "ai/refs/trio.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The baby elephant is exactly Airu of the first picture (white, blue hair tuft, blue gem, golden bell, blue cape). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Close shot of Airu panicking, waving both front feet, ears spread wide, shouting, looking over his shoulder at the purple sky. Only Airu. Vertical frame.",
+  "wait": 2
+ },
+ "p20": {
+  "do": "image",
+  "images": [
+   "ai/refs/trio.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). The baby elephant is exactly Airu of the first picture (white, blue hair tuft, blue gem, golden bell, blue cape). The place is the village yard of the second picture: thatched mud house with red and white wall border, rope cot, lantern, palms, starry sky. Streak: Arjun now has one bright glowing cyan streak in his front hair. A gigantic jagged glowing purple crack splits the night sky like broken glass. The lantern has gone out, almost dark. Seen from behind: Arjun, Chinni and Airu huddle together, and inside the crack in the sky two enormous glowing violet eyes open and look down at them. Vertical frame.",
+  "wait": 2
+ },
+ "p21": {
+  "do": "image",
+  "images": [
+   "ai/refs/chaya_new.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The villain is exactly the character of the picture (Chayasura). Frightening but child-suitable close-up: his cracked porcelain face leans out of the darkness and purple smoke of a broken sky, violet eyes burning, one cyan streak of hair, one gloved hand slowly reaching towards the camera. Vertical frame.",
+  "wait": 2
+ },
+ "p22": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair, very expressive faces, cinematic night lighting, volumetric light, shallow depth of field, rich natural detail. No text, no logo, no extra people. The boy is exactly Arjun of the first picture (15, messy black hair, orange t-shirt with white stripes, blue jeans, sandals); the little girl is exactly Chinni of the first picture (8, two long black braids with pink bows, red bindi, yellow frock with pink trim, silver anklets). Streak: Arjun now has one bright glowing cyan streak in his front hair. Close-up of Arjun, breath visible, whispering in fear, eyes wide with violet light reflected in them, holding Chinni's head protectively against his chest, very dark background. Vertical frame.",
+  "wait": 2
+ }
+}
