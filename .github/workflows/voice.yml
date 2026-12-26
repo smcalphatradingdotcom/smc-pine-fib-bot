@@ -15,8 +15,8 @@ jobs:
         with: {python-version: "3.12"}
       - env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
-        run: python voice.py trailer
+        run: for d in */takes.json; do python voice.py $(dirname $d); done
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trailer && git commit -m "Trailer voice" && git push
+          git add . && git commit -m "Voices" && git pull --rebase && git push
