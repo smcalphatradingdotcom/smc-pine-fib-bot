@@ -1,0 +1,122 @@
+{
+ "stars_0": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck",
+   "Chinni": "Leda"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "అన్నయ్యా! <giggle> అదిగో, ఆ నక్షత్రం నాది!",
+    "an 8 year old Telugu village girl, delighted and playful, speaking to her big brother under the stars, childlike sing-song"
+   ],
+   [
+    "Arjun",
+    "<chuckle> సరేలే! మిగతావన్నీ నావి!",
+    "a 15 year old Telugu boy, relaxed and teasing, laughing with love for his little sister"
+   ],
+   [
+    "Chinni",
+    "ఆఁ? అన్నీ నీవేనా? <giggle> దొంగ అన్నయ్య!",
+    "mock outrage, then bursting into giggles"
+   ],
+   [
+    "Arjun",
+    "<gasp> అమ్మో!! అమ్మో!",
+    "terrified yelp, a huge thunderclap has just struck beside him, voice cracking"
+   ],
+   [
+    "Chinni",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "laughing so hard she can barely speak, teasing him"
+   ],
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "still shaking and out of breath, pretending to be brave, unconvincing"
+   ]
+  ],
+  "wait": 22
+ },
+ "stars_1": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Fenrir",
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "అన్నయ్యా! <giggle> అదిగో, ఆ నక్షత్రం నాది!",
+    "an 8 year old Telugu village girl, delighted and playful, speaking to her big brother under the stars, childlike sing-song"
+   ],
+   [
+    "Arjun",
+    "<chuckle> సరేలే! మిగతావన్నీ నావి!",
+    "a 15 year old Telugu boy, relaxed and teasing, laughing with love for his little sister"
+   ],
+   [
+    "Chinni",
+    "ఆఁ? అన్నీ నీవేనా? <giggle> దొంగ అన్నయ్య!",
+    "mock outrage, then bursting into giggles"
+   ],
+   [
+    "Arjun",
+    "<gasp> అమ్మో!! అమ్మో!",
+    "terrified yelp, a huge thunderclap has just struck beside him, voice cracking"
+   ],
+   [
+    "Chinni",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "laughing so hard she can barely speak, teasing him"
+   ],
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "still shaking and out of breath, pretending to be brave, unconvincing"
+   ]
+  ],
+  "wait": 22
+ },
+ "stars_2": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Sadachbia",
+   "Chinni": "Laomedeia"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "అన్నయ్యా! <giggle> అదిగో, ఆ నక్షత్రం నాది!",
+    "an 8 year old Telugu village girl, delighted and playful, speaking to her big brother under the stars, childlike sing-song"
+   ],
+   [
+    "Arjun",
+    "<chuckle> సరేలే! మిగతావన్నీ నావి!",
+    "a 15 year old Telugu boy, relaxed and teasing, laughing with love for his little sister"
+   ],
+   [
+    "Chinni",
+    "ఆఁ? అన్నీ నీవేనా? <giggle> దొంగ అన్నయ్య!",
+    "mock outrage, then bursting into giggles"
+   ],
+   [
+    "Arjun",
+    "<gasp> అమ్మో!! అమ్మో!",
+    "terrified yelp, a huge thunderclap has just struck beside him, voice cracking"
+   ],
+   [
+    "Chinni",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "laughing so hard she can barely speak, teasing him"
+   ],
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "still shaking and out of breath, pretending to be brave, unconvincing"
+   ]
+  ],
+  "wait": 22
+ }
+}

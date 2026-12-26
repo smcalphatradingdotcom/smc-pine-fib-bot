@@ -1,0 +1,23 @@
+{
+ "arjun": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun.jpg"
+  ],
+  "prompt": "Feature-film quality 3D computer-animated family movie still: soft subsurface skin, real cloth weave, finely groomed individual hair strands, expressive natural face with correct proportions, warm cinematic lighting, shallow depth of field, rich detail. Not a plastic toy, not a doll, no text, no logo. Redesign the boy of the reference picture as a movie character, keep his colours and outfit. ARJUN: a 15-year-old Telugu village boy, warm brown skin, big brown eyes, thick messy black spiky hair, slim, orange cotton t-shirt with two white stripes, blue jeans, sandals. Full body, standing relaxed, friendly half smile, plain soft grey-blue studio background."
+ },
+ "chinni": {
+  "do": "image",
+  "images": [
+   "ai/refs/chinni.jpg"
+  ],
+  "prompt": "Feature-film quality 3D computer-animated family movie still: soft subsurface skin, real cloth weave, finely groomed individual hair strands, expressive natural face with correct proportions, warm cinematic lighting, shallow depth of field, rich detail. Not a plastic toy, not a doll, no text, no logo. Redesign the girl of the reference picture as a movie character, keep her colours and outfit. CHINNI: his 8-year-old little sister, warm brown skin, big bright eyes, two long black braids tied with pink ribbon bows, small red bindi, yellow cotton frock with pink trim, silver anklets. Full body, standing, cheeky smile, plain soft grey-blue studio background."
+ },
+ "scene": {
+  "do": "image",
+  "images": [
+   "ai/refs/both.jpg"
+  ],
+  "prompt": "Feature-film quality 3D computer-animated family movie still: soft subsurface skin, real cloth weave, finely groomed individual hair strands, expressive natural face with correct proportions, warm cinematic lighting, shallow depth of field, rich detail. Not a plastic toy, not a doll, no text, no logo. ARJUN: a 15-year-old Telugu village boy, warm brown skin, big brown eyes, thick messy black spiky hair, slim, orange cotton t-shirt with two white stripes, blue jeans, sandals. CHINNI: his 8-year-old little sister, warm brown skin, big bright eyes, two long black braids tied with pink ribbon bows, small red bindi, yellow cotton frock with pink trim, silver anklets. Night in a small Telugu village: both sit side by side on a rope cot (nulaka mancham) in front of a mud hut with a warm lantern, looking up at a huge starry sky, she points at a star, he smiles at her. Medium two-shot, vertical frame."
+ }
+}

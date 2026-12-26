@@ -1,0 +1,60 @@
+"""Runs the jobs in ai/jobs/*.json with Agnes (pictures, video) and Gemini (acted voices). Results go to ai/out/<job>/. Finished ones are skipped."""
+import base64, json, os, pathlib, time, urllib.request, urllib.error, uuid
+AG=os.environ.get("AGNES_API_KEY",""); GE=os.environ.get("GEMINI_API_KEY",""); SA=os.environ.get("SARVAM_API_KEY","")
+RAW="https://raw.githubusercontent.com/smcalphatradingdotcom/smc-pine-fib-bot/vajraverse-voice/"; H="https://apihub.agnes-ai.com"
+log=[]
+def call(url,body=None,hd={},t=300):
+    rq=urllib.request.Request(url,json.dumps(body).encode() if body is not None else None,{"Content-Type":"application/json","User-Agent":"vajraverse",**hd}); return json.load(urllib.request.urlopen(rq,timeout=t))
+def get(url): return urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=300).read()
+U=lambda L:[x if x.startswith("http") else RAW+x for x in L]
+def image(j,f):
+    b=dict(model=j.get("model","agnes-image-2.5-flash"),prompt=j["prompt"],size=j.get("size","2K"),ratio=j.get("ratio","9:16"),extra_body=dict(response_format="url"))
+    if j.get("images"): b["extra_body"]["image"]=U(j["images"])
+    r=call(H+"/v1/images/generations",b,{"Authorization":"Bearer "+AG}); d=r["data"][0]
+    f.with_suffix(".png").write_bytes(get(d["url"]) if d.get("url") else base64.b64decode(d["b64_json"]))
+def video(j,f):
+    b=dict(model="agnes-video-2.5-flash",prompt=j["prompt"],seconds=str(j.get("seconds",5)),mode=j.get("mode","reference"),size="720P",aspect_ratio="9:16")
+    for k in("images","audios"):
+        if j.get(k): b[k]=U(j[k])
+    for k in("first_frame","last_frame"):
+        if j.get(k): b[k]=U([j[k]])[0]
+    if "seed" in j: b["seed"]=j["seed"]
+    r=call(H+"/v1/videos",b,{"Authorization":"Bearer "+AG}); v=r.get("video_id") or r.get("id"); t0=time.time()
+    while time.time()-t0<1500:
+        time.sleep(8)
+        try: s=call(f"{H}/agnesapi?video_id={v}&model_name=agnes-video-2.5-flash",None,{"Authorization":"Bearer "+AG})
+        except urllib.error.HTTPError as e:
+            if e.code in(429,500,502,503,504): continue
+            raise
+        if s.get("status")=="completed": f.with_suffix(".mp4").write_bytes(get(s["url"])); return
+        if s.get("status")=="failed": raise RuntimeError("failed: "+str(s.get("error"))[:300])
+    raise RuntimeError("timed out")
+def voice(j,f):
+    sp=j["voices"]; parts=[dict(text=t,speech_metadata=dict(style=st,**({"speaker":w} if len(sp)>1 else {}))) for w,t,st in j["lines"]]
+    sc=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=list(sp.values())[0]))) if len(sp)==1 else dict(multiSpeakerVoiceConfig=dict(speakerVoiceConfigs=[dict(speaker=w,voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=n))) for w,n in sp.items()]))
+    r=call("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"%j.get("model","gemini-3.8-flash-tts"),dict(contents=[dict(role="user",parts=parts)],generationConfig=dict(responseModalities=["AUDIO"],speechConfig=sc)),{"x-goog-api-key":GE})
+    p=r["candidates"][0]["content"]["parts"][0]["inlineData"]; a=base64.b64decode(p["data"])
+    if a[:4]!=b"RIFF":
+        import struct; a=b"RIFF"+struct.pack("<I",36+len(a))+b"WAVEfmt "+struct.pack("<IHHIIHH",16,1,1,24000,48000,2,16)+b"data"+struct.pack("<I",len(a))+a
+    f.with_suffix(".wav").write_bytes(a)
+    if SA:
+        q=uuid.uuid4().hex; g=lambda n,v:f'--{q}\r\nContent-Disposition: form-data; name="{n}"\r\n\r\n{v}\r\n'.encode()
+        b=g("model","saaras:v3")+g("language_code","te-IN")+f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+a+f"\r\n--{q}--\r\n".encode()
+        try: f.with_suffix(".txt").write_text(json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text",b,{"api-subscription-key":SA,"Content-Type":f"multipart/form-data; boundary={q}"}),timeout=90)).get("transcript") or "","utf-8")
+        except Exception as e: f.with_suffix(".txt").write_text("not checked","utf-8")
+for jf in sorted(pathlib.Path("ai/jobs").glob("*.json")):
+    o=pathlib.Path("ai/out")/jf.stem; o.mkdir(parents=True,exist_ok=True)
+    for n,j in json.loads(jf.read_text("utf-8")).items():
+        if any((o/(n+x)).exists() for x in(".png",".mp4",".wav")): continue
+        for k in range(4):
+            t0=time.time()
+            try: dict(image=image,video=video,voice=voice)[j["do"]](j,o/n); log.append(f"{jf.stem}/{n} ok {time.time()-t0:.0f}s"); break
+            except urllib.error.HTTPError as e:
+                m=e.read()[:400].decode("utf-8","replace")
+                for s in(AG,GE,SA): m=m.replace(s,"***") if s else m
+                log.append(f"{jf.stem}/{n} {e.code} {m}")
+                if e.code in(429,500,502,503,504): time.sleep(35); continue
+                break
+            except Exception as e: log.append(f"{jf.stem}/{n} {type(e).__name__} {str(e)[:300]}"); break
+        time.sleep(j.get("wait",3))
+pathlib.Path("ai/log.txt").write_text("\n".join(log),"utf-8"); print("\n".join(log))
