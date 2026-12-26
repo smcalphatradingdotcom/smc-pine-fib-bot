@@ -1,0 +1,22 @@
+name: Vajraverse acted voices
+on:
+  push:
+    branches: [vajraverse-voice]
+    paths: ["ai/lines/*.json"]
+permissions:
+  contents: write
+concurrency: ai-voices
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: JOBS=ai/lines python ai.py
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai && git commit -m "Acted voices" && git pull --rebase && git push

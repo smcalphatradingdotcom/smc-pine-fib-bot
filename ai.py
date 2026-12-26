@@ -43,7 +43,7 @@ def voice(j,f):
         b=g("model","saaras:v3")+g("language_code","te-IN")+f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+a+f"\r\n--{q}--\r\n".encode()
         try: f.with_suffix(".txt").write_text(json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text",b,{"api-subscription-key":SA,"Content-Type":f"multipart/form-data; boundary={q}"}),timeout=90)).get("transcript") or "","utf-8")
         except Exception as e: f.with_suffix(".txt").write_text("not checked","utf-8")
-for jf in sorted(pathlib.Path("ai/jobs").glob("*.json")):
+for jf in sorted(pathlib.Path(os.environ.get("JOBS","ai/jobs")).glob("*.json")):
     o=pathlib.Path("ai/out")/jf.stem; o.mkdir(parents=True,exist_ok=True)
     for n,j in json.loads(jf.read_text("utf-8")).items():
         if any((o/(n+x)).exists() for x in(".png",".mp4",".wav")): continue
@@ -62,4 +62,4 @@ for jf in sorted(pathlib.Path("ai/jobs").glob("*.json")):
                 break
             except Exception as e: log.append(f"{jf.stem}/{n} {type(e).__name__} {str(e)[:300]}"); break
         time.sleep(j.get("wait",3))
-pathlib.Path("ai/log.txt").write_text("\n".join(log),"utf-8"); print("\n".join(log))
+pathlib.Path(os.environ.get("JOBS","ai/jobs")+"_log.txt").write_text("\n".join(log),"utf-8"); print("\n".join(log))

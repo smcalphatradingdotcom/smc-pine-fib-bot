@@ -1,0 +1,142 @@
+{
+ "c1_1": {
+  "do": "voice",
+  "voices": {
+   "X": "Zephyr"
+  },
+  "lines": [
+   [
+    "X",
+    "అన్నయ్యా! <giggle> అదిగో, ఆ నక్షత్రం నాది!",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: bursting with excitement, pointing at a star, giggling"
+   ]
+  ],
+  "wait": 20
+ },
+ "c1_2": {
+  "do": "voice",
+  "voices": {
+   "X": "Zephyr"
+  },
+  "lines": [
+   [
+    "X",
+    "అన్నయ్యా! <giggle> అదిగో, ఆ నక్షత్రం నాది!",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: bursting with excitement, pointing at a star, giggling"
+   ]
+  ],
+  "wait": 20
+ },
+ "a1_1": {
+  "do": "voice",
+  "voices": {
+   "X": "Puck"
+  },
+  "lines": [
+   [
+    "X",
+    "<chuckle> సరేలే! మిగతావన్నీ నావి!",
+    "a 14-year-old Telugu village boy, light young boyish voice, natural movie dialogue at quick conversational speed: relaxed, teasing his little sister with love, chuckling"
+   ]
+  ],
+  "wait": 20
+ },
+ "a1_2": {
+  "do": "voice",
+  "voices": {
+   "X": "Puck"
+  },
+  "lines": [
+   [
+    "X",
+    "<chuckle> సరేలే! మిగతావన్నీ నావి!",
+    "a 14-year-old Telugu village boy, light young boyish voice, natural movie dialogue at quick conversational speed: relaxed, teasing his little sister with love, chuckling"
+   ]
+  ],
+  "wait": 20
+ },
+ "a2_1": {
+  "do": "voice",
+  "voices": {
+   "X": "Puck"
+  },
+  "lines": [
+   [
+    "X",
+    "<scream> అమ్మో!! అమ్మో!",
+    "a 14-year-old Telugu village boy, light young boyish voice, natural movie dialogue at quick conversational speed: screaming in sudden terror as thunder strikes right beside him, voice cracking"
+   ]
+  ],
+  "wait": 20
+ },
+ "a2_2": {
+  "do": "voice",
+  "voices": {
+   "X": "Puck"
+  },
+  "lines": [
+   [
+    "X",
+    "<scream> అమ్మో!! అమ్మో!",
+    "a 14-year-old Telugu village boy, light young boyish voice, natural movie dialogue at quick conversational speed: screaming in sudden terror as thunder strikes right beside him, voice cracking"
+   ]
+  ],
+  "wait": 20
+ },
+ "c2_1": {
+  "do": "voice",
+  "voices": {
+   "X": "Zephyr"
+  },
+  "lines": [
+   [
+    "X",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: laughing so hard she can barely speak, teasing"
+   ]
+  ],
+  "wait": 20
+ },
+ "c2_2": {
+  "do": "voice",
+  "voices": {
+   "X": "Zephyr"
+  },
+  "lines": [
+   [
+    "X",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: laughing so hard she can barely speak, teasing"
+   ]
+  ],
+  "wait": 20
+ },
+ "a3_1": {
+  "do": "voice",
+  "voices": {
+   "X": "Puck"
+  },
+  "lines": [
+   [
+    "X",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy, light young boyish voice, natural movie dialogue at quick conversational speed: shaking, out of breath, badly pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 20
+ },
+ "a3_2": {
+  "do": "voice",
+  "voices": {
+   "X": "Puck"
+  },
+  "lines": [
+   [
+    "X",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy, light young boyish voice, natural movie dialogue at quick conversational speed: shaking, out of breath, badly pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 20
+ }
+}
