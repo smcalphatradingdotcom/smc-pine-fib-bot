@@ -5,6 +5,10 @@ Public page: Instagram @vajraverse.telugu. The user writes Tenglish; reports to 
 - Mouths move in sync with the dialogue. Every scene interesting; viewers must wait for tomorrow's episode. Good story, matching visuals, music, VFX and sounds, each checked. Two episodes always ready ahead, one posted daily, only videos the user has said ok to.
 - "EPISODE N" with a short Telugu name for each (title card, cover, caption). Last line of the narrator: "రేపు, ఎపిసోడ్ <N+1> లో!". Page name and Follow on the end card. No "roju oka kotha part" wording.
 
+## Feedback, 26 Dec 2026 evening (comes first)
+- The user REJECTED episodes 1 and 2 as rendered: the motion looked like robots, the voices like robots. queue.json status "redo". Do not make further episodes with the code-posed motion of steps 4-7. New motion is being tried with Agnes image-to-video (one test scene must be approved by the user first).
+- Voices chosen by the user: Arjun charan_te_companion, Chinni sravani_te_companion, Airu harika_te_stories_dramatic, narrator chiranjeevi_te_stories: all at pace 1.0, pitch 0, no pitch effects. Chayasura keeps the old deep voice (venkat_te_narration, pitch -.35 plus the effect in lips.py). No "..." in the text (it chops the speech); short natural spoken sentences.
+
 ## Story so far
 Arjun (15, Telugu village) is terrified of lightning; sister Chinni (small, brave, teasing). Ep1 "ఆకాశం పగిలిన రాత్రి": the sky cracks, the Vajram's 7 pieces fly to 7 worlds, one falls at Chinni, Arjun jumps and catches it; Airu (baby elephant, opens portals, comedy) falls out of a portal; Chayasura looks through the crack: "Dorikavu, Arjun!" - how does he know the name? Ep2 "మెరుపు పుట్టిన క్షణం": shadow soldiers; Airu tells him to shout "Vajram"; he calls the lightning to save his sister ("భయం ఉంది, కానీ నా చెల్లి నా భయం కంటే పెద్దది") and becomes VAJRAN; he wins, but Chinni has been taken; only her pink bow is left. Chayasura: bring me the six other pieces. End card promises EPISODE 3 "నియాన్ నగరం".
 SECRET (never reveal before the season end, only hint): Chayasura is the Arjun of another universe who lost his own sister; same cyan streak.

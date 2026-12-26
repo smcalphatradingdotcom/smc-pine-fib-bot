@@ -3,11 +3,11 @@ import sys,json,subprocess,pathlib,re,numpy as np,soundfile as sf
 from scipy.ndimage import gaussian_filter1d
 SR=48000
 WHO={'n':'narr','a':'arjun','c':'chinni','e':'airu','y':'chaya'}
-CMP='acompressor=threshold=-20dB:ratio=3:attack=5:release=80'
+CMP='acompressor=threshold=-20dB:ratio=2:attack=12:release=160'
 FX={'narr':'highpass=f=70,equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1:g=3,'+CMP,
- 'arjun':'highpass=f=90,equalizer=f=3200:t=q:w=1:g=3,'+CMP,
- 'chinni':'asetrate=48000*1.07,aresample=48000,atempo=.97,highpass=f=150,equalizer=f=3400:t=q:w=1:g=2,'+CMP,
- 'airu':'asetrate=48000*1.12,aresample=48000,atempo=1.0,highpass=f=160,equalizer=f=3000:t=q:w=1:g=3,'+CMP,
+ 'arjun':'highpass=f=80,'+CMP,
+ 'chinni':'highpass=f=90,'+CMP,
+ 'airu':'highpass=f=90,'+CMP,
  'chaya':'asetrate=48000*0.84,aresample=48000,atempo=1.22,equalizer=f=110:t=q:w=1:g=7,equalizer=f=2600:t=q:w=1:g=3,'+CMP}
 SG={'ా':'A','ి':'i','ీ':'I','ు':'u','ూ':'U','ె':'e','ే':'E','ొ':'o','ో':'O','ై':'Y','ౌ':'W','ృ':'u'};IV={'అ':'a','ఆ':'A','ఇ':'i','ఈ':'I','ఉ':'u','ఊ':'U','ఎ':'e','ఏ':'E','ఒ':'o','ఓ':'O','ఐ':'Y','ఔ':'W'}
 SH={'a':(.62,.55),'A':(1,.6),'i':(.32,.95),'I':(.36,1),'u':(.34,.08),'U':(.40,0),'e':(.52,.85),'E':(.56,.9),'o':(.58,.2),'O':(.68,.12),'Y':(.75,.7),'W':(.7,.3)}
