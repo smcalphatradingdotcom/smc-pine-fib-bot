@@ -1,6 +1,5 @@
-look1/arjun ok 13s
-look1/chinni ok 13s
-look1/scene ok 16s
-voice1/stars_0 ok 11s
-voice1/stars_1 ok 10s
-voice1/stars_2 ok 10s
+look2/chinni ok 18s
+look2/s1 ok 19s
+look2/s2 ok 18s
+look2/s3 ok 15s
+look2/s4 ok 19s
