@@ -4,7 +4,7 @@ KEY = os.environ.get("SARVAM_API_KEY") or sys.exit("SARVAM_API_KEY secret is not
 D = pathlib.Path(sys.argv[1]); errs = []
 for name, (sp, text, pace, pitch, loud) in json.loads((D / "takes.json").read_text("utf-8")).items():
     if (D / f"{name}.wav").exists(): continue  # keep takes already made
-    body = dict(text=text, language_code="te-IN", model="bulbul:v4-flash", speaker=sp, pace=pace, pitch=pitch, loudness=loud, temperature=0.85, speech_sample_rate=48000)
+    body = dict(text=text, language_code="te-IN", model="bulbul:v4-flash", speaker=sp, pace=pace, pitch=pitch, loudness=loud, temperature=1.0 if D.name.startswith("emo") else 0.85, speech_sample_rate=48000)
     for k in range(5):
         rq = urllib.request.Request("https://api.sarvam.ai/text-to-speech", json.dumps(body).encode(), {"Content-Type": "application/json", "api-subscription-key": KEY})
         try:
