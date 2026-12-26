@@ -4,8 +4,10 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {FXAAShader} from 'three/addons/shaders/FXAAShader.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-const Q=+(new URLSearchParams(location.search).get('q')||1);           // render scale
+const AA=+(new URLSearchParams(location.search).get('aa')||0);const Q=+(new URLSearchParams(location.search).get('q')||1);           // render scale
 const W=1080,H=1920,V3=THREE.Vector3,PI=Math.PI,sin=Math.sin,cos=Math.cos;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
 const out=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -15,9 +17,9 @@ R.setPixelRatio(1);R.setSize(W*Q,H*Q,false);R.toneMapping=THREE.NeutralToneMappi
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
 const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(38,W/H,.05,400);
-const comp=new EffectComposer(R,new THREE.WebGLRenderTarget(W*Q,H*Q,{type:THREE.HalfFloatType,samples:4}));
+const comp=new EffectComposer(R,new THREE.WebGLRenderTarget(W*Q,H*Q,{type:THREE.HalfFloatType,samples:AA}));
 const rp=new RenderPass(new THREE.Scene(),cam),bloom=new UnrealBloomPass(new THREE.Vector2(W*Q/3,H*Q/3),.5,.5,.9);
-comp.addPass(rp);comp.addPass(bloom);comp.addPass(new OutputPass());bloom.setSize(W*Q/3,H*Q/3);
+comp.addPass(rp);comp.addPass(bloom);comp.addPass(new OutputPass());if(!AA){const f=new ShaderPass(FXAAShader);f.uniforms.resolution.value.set(1/(W*Q),1/(H*Q));comp.addPass(f)}bloom.setSize(W*Q/3,H*Q/3);
 const C=document.createElement('canvas');C.width=W*Q;C.height=H*Q;const X=C.getContext('2d');document.body.append(C);
 // ---------- models
 const L=new GLTFLoader(),G={};

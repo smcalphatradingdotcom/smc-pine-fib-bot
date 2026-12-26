@@ -66,7 +66,7 @@ def chinni():
         P=cat([(q*.80,.18,HZ+.22),(q*1.12,.16,HZ+.18),(q*1.30,.08,HZ-.25),(q*1.26,-.02,HZ-.72)],5)
         PART('braid'+('L' if q<0 else 'R'))
         for i,p in enumerate(P[2:]):
-            for k in(-1,1): ball((p[0]+k*.06*math.cos(i*pi),p[1]-.02*k,p[2]),(.155,.155,.14),hr,rot=(0,k*.6,0))
+            for k in(-1,1): ball((p[0]+k*.06*math.cos(i*pi),p[1]-.02*k,p[2]),(.155,.155,.14),hr,rot=(0,k*.6,0),n=16,k=10)
         torus(tuple(P[2]),.15,.055,pk,ax='x')
         for k in(-1,1): ball((q*1.0,-.02,HZ+.34+k*.17),(.10,.07,.17),pk,rot=(0,k*.5,0))
         torus(tuple(P[-1]),.13,.05,pk,ax='z'); hairlock(tuple(P[-1]),(0,-.1,-1),.32,.12,hr)
