@@ -1,0 +1,41 @@
+{
+ "chinni": {
+  "do": "image",
+  "images": [
+   "ai/refs/chinni_ref.png"
+  ],
+  "prompt": "Big-budget 3D animated family movie character design. Exactly this girl: Chinni, 8 years old, same face, two long black braids with pink ribbon bows, red bindi, yellow frock with pink trim, silver anklets, bare feet. Standing upright facing the camera, full body, hands on hips, cheeky grin, natural soft arms, plain soft grey-blue studio background. No text."
+ },
+ "s1": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg",
+   "ai/refs/chinni_ref.png"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair strands, expressive faces, cinematic night lighting with cool blue moonlight and a warm oil lantern, shallow depth of field, volumetric haze, rich natural detail in every plant and wall. No text, no logo. The boy is exactly the boy of the first reference picture (Arjun, 15: messy black hair, orange t-shirt with white stripes, blue jeans). The girl is exactly the girl of the second reference picture (Chinni, his 8-year-old sister: two long black braids with pink ribbon bows, small red bindi, yellow frock with pink trim, silver anklets). Place: the front yard of a small Telugu village home at night: mud house with thatched roof, white rangoli-like border on the red wall, tulsi plant, coconut palms, rope cot, clay pots, huge clear sky full of stars and the milky way. Medium shot: both sit close together on the rope cot, looking up; she points excitedly at one star, eyes shining, mouth open in joy; he leans back on his hands, smiling at her. Vertical frame."
+ },
+ "s2": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg",
+   "ai/refs/chinni_ref.png"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair strands, expressive faces, cinematic night lighting with cool blue moonlight and a warm oil lantern, shallow depth of field, volumetric haze, rich natural detail in every plant and wall. No text, no logo. The boy is exactly the boy of the first reference picture (Arjun, 15: messy black hair, orange t-shirt with white stripes, blue jeans). The girl is exactly the girl of the second reference picture (Chinni, his 8-year-old sister: two long black braids with pink ribbon bows, small red bindi, yellow frock with pink trim, silver anklets). Place: the front yard of a small Telugu village home at night: mud house with thatched roof, white rangoli-like border on the red wall, tulsi plant, coconut palms, rope cot, clay pots, huge clear sky full of stars and the milky way. Close two-shot at the moment of a blinding lightning flash right behind the house: white-blue light floods the yard; the boy screams with eyes wide and clings to his little sister, hiding behind her shoulder; she only blinks in surprise. Vertical frame."
+ },
+ "s3": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg",
+   "ai/refs/chinni_ref.png"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair strands, expressive faces, cinematic night lighting with cool blue moonlight and a warm oil lantern, shallow depth of field, volumetric haze, rich natural detail in every plant and wall. No text, no logo. The boy is exactly the boy of the first reference picture (Arjun, 15: messy black hair, orange t-shirt with white stripes, blue jeans). The girl is exactly the girl of the second reference picture (Chinni, his 8-year-old sister: two long black braids with pink ribbon bows, small red bindi, yellow frock with pink trim, silver anklets). Place: the front yard of a small Telugu village home at night: mud house with thatched roof, white rangoli-like border on the red wall, tulsi plant, coconut palms, rope cot, clay pots, huge clear sky full of stars and the milky way. Close-up of the girl laughing so hard that her eyes are squeezed shut, holding her belly, braids flying; the embarrassed boy blurred behind her. Vertical frame."
+ },
+ "s4": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg",
+   "ai/refs/chinni_ref.png"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, real cloth weave, finely groomed hair strands, expressive faces, cinematic night lighting with cool blue moonlight and a warm oil lantern, shallow depth of field, volumetric haze, rich natural detail in every plant and wall. No text, no logo. The boy is exactly the boy of the first reference picture (Arjun, 15: messy black hair, orange t-shirt with white stripes, blue jeans). The girl is exactly the girl of the second reference picture (Chinni, his 8-year-old sister: two long black braids with pink ribbon bows, small red bindi, yellow frock with pink trim, silver anklets). Place: the front yard of a small Telugu village home at night: mud house with thatched roof, white rangoli-like border on the red wall, tulsi plant, coconut palms, rope cot, clay pots, huge clear sky full of stars and the milky way. Close-up of the boy hugging his own arms, shivering, hair ruffled, trying to look brave with a crooked fake smile, eyes glancing nervously at the sky; the girl giggles out of focus at the edge. Vertical frame."
+ }
+}
