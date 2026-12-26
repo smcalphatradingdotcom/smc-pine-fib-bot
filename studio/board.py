@@ -12,7 +12,15 @@ B=[('cold',2.0,('hookB',1.3),(1,1.12),[('a6',.45)]),('title',1.9,('title',1.2),(
 ('still',1.8,('glowhand',.9),(1,1.06),[]),('see',2.2,('what',1.3),(1,1.05),[('c6',.15)]),('mine',2.6,('glowhand',2.7),(1.05,1.14),[('a7',.2)]),
 ('po1',.5,('fall',.3),(1,1.03),[]),('po2',.35,('fall',.72),(1,1.03),[]),('po3',.8,('fall',1.2),(1.03,1.0),[]),('airu',3.5,('hello',1.5),(1,1.07),[('e1',.35)]),('talk',2.9,('what',1.0),(1.05,1.12),[('c7',.1)]),('warn',4.7,('panic',2.6),(1,1.12),[('e2',.1)]),
 ('who',1.3,('who',1.0),(1,1.05),[('a8',.35)]),('dark',1.7,('dark',1.2),(1,1.1),[]),('eyes',3.0,('eyes',2.2),(1,1.12),[('y1',.8)]),('ask2',2.6,('stun',.7),(1,1.14),[('a9',.45)]),('end',4.2,('end',5.0),(1,1.0),[])]
-t=0;cuts=[];say=[];L=json.load(open('film01/lines.json'))
+t=0;cuts=[];say=[];L=json.load(open('film01/lines.json'));D_=lambda i:sf.info(f'film01/v/{i}.wav').duration
+TAIL=dict(deny=.45,sky=.4,call=.15,cold=.15,ask2=.9,eyes=.35,see=.35,mine=.6)
+N=[]
+for n,d,s,z,l in B:
+    e=0;l2=[]
+    for i,q in l:
+        q=max(q,e+.3 if e else q); l2.append((i,q)); e=q+D_(i)
+    N.append((n,max(d if not l else 0,e+TAIL.get(n,.2)) if l else d,s,z,l2))
+B=N
 for n,d,s,z,l in B:
     cuts.append([n,t,d]); say+=[[i,t+q,sf.info(f'film01/v/{i}.wav').duration,L[i]['who'] if i in L else 'chaya'] for i,q in l]; t+=d
 json.dump(dict(dur=t,cuts=cuts,say=say),open('film01/info.json','w')); print('dur',t)

@@ -13,6 +13,7 @@ k=c['seven'];put(fx,boom(2.2),k,.8);put(mus,pad([233,349,466,587],3.5,2600,.1,.2
 k=c['fall1'];put(fx,noise(1.6,300,7500),k,1);[put(mus,taiko(58,.6),k+i*.4,.7) for i in range(4)]
 k=c['go'];trem(k,c['fear'],[293.7,349,440],.5);[put(mus,taiko(56,.5),k+i*.42,.6) for i in range(11)]
 k=c['fear'];[heart(k+.1+i*.62,.95) for i in range(4)];put(fx,noise(2.4,100,500,'x'),k,.4)
+k=c['call'];drone(k,k+3.3,.5);[heart(k+.2+i*.55,.6) for i in range(5)]
 k=c['run1'];hit(k,.7);fightd(k,c['catch'],[146.8,174.6],.125,1);[step(k+i*.2,.45) for i in range(7)];riser(k,c['catch'],1)
 k=c['catch'];put(fx,boom(3.8),k,1.6);th(k,1.4);put(mus,braam(73.4,2.4),k,1.1);[put(fx,zap(.3),k+.1+i*.12,.3*np.exp(-i*.15),rg.uniform(-.7,.7)) for i in range(12)]
 k=c['still'];put(mus,pad(D_,6.8,1500,1.2,.4),k,.8);[put(mus,bell([1175,1480,1760,2349,1760,1480][i%6],2),k+.9+i*.5,.12,(-.5,.5)[i%2]) for i in range(11)]
@@ -22,4 +23,4 @@ k=c['warn']+2.6;drone(k,c['ask2']+2.4,1.3);put(fx,taiko(50,1),k,.9);[heart(k+.3+
 k=c['dark'];click(k+.25);put(fx,np.sin(2*np.pi*(420*T(.5)-380*T(.5)**2))*np.exp(-T(.5)*4),k+.3,.35);riser(k,k+1.7,1);th(k+.7,.6)
 k=c['eyes'];put(fx,boom(3),k+.1,1.1);put(mus,braam(36.7,2.6),k+.1,1.1);put(fx,boom(2),k+1.7,.9)
 k=c['ask2'];heart(k+.05,.8);k=c['end'];put(fx,boom(3),k,1.4);put(mus,braam(73.4,3),k,1);put(mus,braam(38.9,3),k,.9);sparkle(k+1.6,.15)
-S.finish('film01',info,{'a6':1.3,'c5':1.3,'a5':1.2,'a2':1.2})
+S.finish('film01',info,{'c1':1.0,'a1':1.0,'a2':1.75,'c2':1.05,'a3':1.05,'c3':1.45,'a4':1.35,'a5':1.8,'c4':1.5,'c5':1.8,'a6':1.95,'c6':.82,'a7':.9,'e1':1.25,'c7':1.35,'e2':1.55,'a8':1.75,'y1':1.2,'a9':1.4})

@@ -96,7 +96,7 @@ def shatter(t,g=.6):
 def fall(t,d=.45,g=.2): q=T(d); put(fx,np.sin(2*np.pi*(1500*q-1050*q*q/d*.9)),t,g)
 def hit(t,g=1): put(fx,boom(.8),t,.85*g); put(fx,taiko(90,.4),t,.7*g); put(fx,filt(rg.normal(size=9600),[1500,8000],'band')*np.exp(-T(.2)*18),t,.6*g)
 def scare(t,g=.5): put(mus,pad([587,622,880,932],.9,4200,.01,.6),t,g); put(fx,boom(2),t,.7)
-CHG={'chaya':(1.22,.34,2.2),'narr':(1.12,.08,1.2),'arjun':(1.12,.07,.9),'chinni':(1.05,.07,.9),'airu':(1.05,.06,.8)}
+CHG={'chaya':(1.22,.34,2.2),'narr':(1.12,.08,1.2),'arjun':(1.12,.06,.9),'chinni':(1.05,.07,.9),'airu':(1.05,.06,.8)}
 def finish(ep,info,vg={}):
     global mus,fx,vo
     import json

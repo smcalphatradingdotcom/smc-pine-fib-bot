@@ -5,9 +5,9 @@ SR=48000
 WHO={'n':'narr','a':'arjun','c':'chinni','e':'airu','y':'chaya'}
 CMP='acompressor=threshold=-20dB:ratio=2:attack=12:release=160'
 FX={'narr':'highpass=f=70,equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1:g=3,'+CMP,
- 'arjun':'highpass=f=80,'+CMP,
- 'chinni':'highpass=f=90,'+CMP,
- 'airu':'highpass=f=90,'+CMP,
+ 'arjun':'highpass=f=80',
+ 'chinni':'highpass=f=90',
+ 'airu':'highpass=f=90',
  'chaya':'asetrate=48000*0.84,aresample=48000,atempo=1.22,equalizer=f=110:t=q:w=1:g=7,equalizer=f=2600:t=q:w=1:g=3,'+CMP}
 SG={'ా':'A','ి':'i','ీ':'I','ు':'u','ూ':'U','ె':'e','ే':'E','ొ':'o','ో':'O','ై':'Y','ౌ':'W','ృ':'u'};IV={'అ':'a','ఆ':'A','ఇ':'i','ఈ':'I','ఉ':'u','ఊ':'U','ఎ':'e','ఏ':'E','ఒ':'o','ఓ':'O','ఐ':'Y','ఔ':'W'}
 SH={'a':(.62,.55),'A':(1,.6),'i':(.32,.95),'I':(.36,1),'u':(.34,.08),'U':(.40,0),'e':(.52,.85),'E':(.56,.9),'o':(.58,.2),'O':(.68,.12),'Y':(.75,.7),'W':(.7,.3)}
@@ -72,6 +72,6 @@ if __name__=='__main__':
     for k,t in T.items():
         if not (S/f'{k}.wav').exists(): print('missing',k);continue
         who=WHO[k[0]];subprocess.run(['ffmpeg','-v','error','-y','-i',S/f'{k}.wav','-af',FX[who]+f',atempo={pace.get(k,1)},aresample=48000','-ac','1','/tmp/t.wav'],check=True);x,_=sf.read('/tmp/t.wav')
-        E=np.convolve(np.abs(x),np.ones(1200)/1200,'same');i=np.where(E>.025*E.max())[0];x=x[max(0,i[0]-1200):i[-1]+2400];a=np.abs(x);r=np.sqrt((x[a>.05*a.max()]**2).mean());x=np.tanh(x/r*.24)/1.2;x[-1200:]*=np.linspace(1,0,1200)
+        E=np.convolve(np.abs(x),np.ones(1200)/1200,'same');i=np.where(E>.025*E.max())[0];x=x[max(0,i[0]-1200):i[-1]+2400];a=np.abs(x);r=np.sqrt((x[a>.05*a.max()]**2).mean());x=np.tanh(x/r*.17)/.85;x[-1200:]*=np.linspace(1,0,1200)
         sf.write(D/'v'/f'{k}.wav',x,SR);l,U,seg,ch=lip(x,t[1]);out[k]=dict(ch=ch,who=who,d=round(len(x)/SR,3),text=t[1],lip=l);print(k,who,out[k]['d'],ch if len(sys.argv)>3 else '',' '.join('|' if u=='P' else u[0]+('m' if u[1] else '')+f'{s[0]/100:.2f}' for u,s in zip(U,seg)))
     json.dump(out,open(D/'lines.json','w'),ensure_ascii=False)
