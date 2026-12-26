@@ -1,0 +1,3 @@
+look3/airu ok 14s waited 0
+look3/vajran ok 16s waited 0
+look3/chaya ok 15s waited 0
