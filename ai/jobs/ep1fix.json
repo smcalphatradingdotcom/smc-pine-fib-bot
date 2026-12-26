@@ -1,0 +1,50 @@
+{
+ "p11": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, finely groomed hair, very expressive face, cinematic night lighting, volumetric light, shallow depth of field. No text, no logo. The boy is exactly the boy of the picture (Arjun, 15, messy black hair, DARK BROWN eyes, orange t-shirt with white stripes, blue jeans). Exactly one person. Extreme close-up of his face at night, frozen with fear: wide wet dark brown eyes, small white lightning reflections in them, eyebrows raised together, trembling open lips, sweat on the temple, cold cyan rim light from one side, dark blurred trees behind. Vertical frame.",
+  "wait": 2
+ },
+ "p12": {
+  "do": "image",
+  "images": [
+   "ai/refs/chinni_ref.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, finely groomed hair, very expressive face, cinematic night lighting, volumetric light, shallow depth of field. No text, no logo. The girl is exactly the girl of the picture (Chinni, 8, two long black braids with pink bows, red bindi, dark brown eyes, yellow frock with pink trim). Exactly one person, nobody else. High angle from above: she sits on the dusty ground of a village yard at night, reaching both arms up to the camera, crying out for help, tears on her cheeks, strong cyan light from above, wind blowing her braids and straw around her. Vertical frame.",
+  "wait": 2
+ },
+ "p18a": {
+  "do": "image",
+  "images": [
+   "ai/refs/chinni_ref.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, finely groomed hair, very expressive face, cinematic night lighting, volumetric light, shallow depth of field. No text, no logo. The girl is exactly the girl of the picture (Chinni, 8, two long black braids with pink bows, red bindi, dark brown eyes, yellow frock with pink trim). Exactly one person. Close-up at night in a warm lantern-lit village yard: she holds both cheeks with her hands, eyes sparkling, mouth wide open in delighted amazement, looking down at something in front of her. Vertical frame.",
+  "wait": 2
+ },
+ "p18b": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, finely groomed hair, very expressive face, cinematic night lighting, volumetric light, shallow depth of field. No text, no logo. The boy is exactly the boy of the picture (Arjun, 15, messy black hair, DARK BROWN eyes, orange t-shirt with white stripes, blue jeans). He has one glowing cyan streak in his front hair. Exactly one person. Close-up at night in a lantern-lit village yard: he leans forward, completely bewildered, one eyebrow up, mouth half open, pointing down at something in front of him. Vertical frame.",
+  "wait": 2
+ },
+ "p19": {
+  "do": "image",
+  "images": [
+   "ai/refs/airu_new.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, finely groomed hair, very expressive face, cinematic night lighting, volumetric light, shallow depth of field. No text, no logo. The character is exactly the baby elephant of the picture (Airu). Exactly one character. Close-up at night with purple light from the sky behind him: he panics, shouting with wide open mouth, eyes huge, ears spread wide, both front feet waving, blurred palms behind. Vertical frame.",
+  "wait": 2
+ },
+ "p22": {
+  "do": "image",
+  "images": [
+   "ai/refs/arjun_ref.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie: soft subsurface skin, finely groomed hair, very expressive face, cinematic night lighting, volumetric light, shallow depth of field. No text, no logo. The boy is exactly the boy of the picture (Arjun, 15, messy black hair, DARK BROWN eyes, orange t-shirt with white stripes, blue jeans). He has one glowing cyan streak in his front hair. Exactly one person. Dark close-up: he stares up into the camera, terrified and confused, dark brown eyes wide with tiny violet reflections, lips parted as if whispering, violet light on his face, black smoky background. Vertical frame.",
+  "wait": 2
+ }
+}
