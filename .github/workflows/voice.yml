@@ -1,0 +1,22 @@
+name: Vajraverse voice
+on:
+  push:
+    branches: [vajraverse-voice]
+    paths: ["*/takes.json"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+        run: python voice.py trailer
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trailer && git commit -m "Trailer voice" && git push
