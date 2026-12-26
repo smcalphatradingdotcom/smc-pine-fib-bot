@@ -13,7 +13,8 @@ def image(j,f):
     r=call(H+"/v1/images/generations",b,{"Authorization":"Bearer "+AG}); d=r["data"][0]
     f.with_suffix(".png").write_bytes(get(d["url"]) if d.get("url") else base64.b64decode(d["b64_json"]))
 def video(j,f):
-    b=dict(model="agnes-video-2.5-flash",prompt=j["prompt"],seconds=str(j.get("seconds",5)),mode=j.get("mode","reference"),size="720P",aspect_ratio="9:16")
+    b=dict(model="agnes-video-2.5-flash",prompt=j["prompt"],seconds=str(j.get("seconds",5)),mode=j.get("mode","reference"),size="720P")
+    if b["mode"]!="keyframe": b["aspect_ratio"]="9:16"
     for k in("images","audios"):
         if j.get(k): b[k]=U(j[k])
     for k in("first_frame","last_frame"):
@@ -46,13 +47,17 @@ for jf in sorted(pathlib.Path("ai/jobs").glob("*.json")):
     o=pathlib.Path("ai/out")/jf.stem; o.mkdir(parents=True,exist_ok=True)
     for n,j in json.loads(jf.read_text("utf-8")).items():
         if any((o/(n+x)).exists() for x in(".png",".mp4",".wav")): continue
-        for k in range(4):
+        full=0
+        for k in range(200 if j['do']=='video' else 4):
             t0=time.time()
-            try: dict(image=image,video=video,voice=voice)[j["do"]](j,o/n); log.append(f"{jf.stem}/{n} ok {time.time()-t0:.0f}s"); break
+            try: dict(image=image,video=video,voice=voice)[j["do"]](j,o/n); log.append(f"{jf.stem}/{n} ok {time.time()-t0:.0f}s waited {full}"); break
             except urllib.error.HTTPError as e:
                 m=e.read()[:400].decode("utf-8","replace")
                 for s in(AG,GE,SA): m=m.replace(s,"***") if s else m
+                if e.code==503 and 'queue_full' in m:
+                    full+=1; time.sleep(9); continue
                 log.append(f"{jf.stem}/{n} {e.code} {m}")
+                if k-full>4: break
                 if e.code in(429,500,502,503,504): time.sleep(35); continue
                 break
             except Exception as e: log.append(f"{jf.stem}/{n} {type(e).__name__} {str(e)[:300]}"); break

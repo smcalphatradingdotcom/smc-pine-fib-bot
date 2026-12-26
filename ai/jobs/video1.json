@@ -1,4 +1,11 @@
 {
+ "t1_key": {
+  "do": "video",
+  "mode": "keyframe",
+  "seconds": 5,
+  "first_frame": "ai/refs/s1.jpg",
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation: weight, anticipation and follow-through, natural breathing, blinking, tiny eye movements, hair and cloth reacting. Smooth cinematic camera. No text, no subtitles. The little girl bounces with excitement, points at a star and talks happily to her big brother, giggling, her feet swinging. The boy keeps his mouth closed, turns his head from the sky to her and smiles warmly. Lantern flame flickers, palm leaves sway, slow push-in."
+ },
  "t1_ref": {
   "do": "video",
   "mode": "reference",
@@ -12,13 +19,6 @@
    "ai/refs/snd/t1.mp3"
   ],
   "prompt": "Big-budget 3D animated family movie. Lifelike character animation: weight, anticipation and follow-through, natural breathing, blinking, tiny eye movements, hair and cloth reacting. Smooth cinematic camera. No text, no subtitles. Continue exactly the scene, framing and characters of <Picture 1>. The little girl bounces with excitement, points at a star and speaks the line of <Audio 1> to her big brother, her lips moving exactly in sync with <Audio 1>, giggling. The boy keeps his mouth closed, turns his head from the sky to her and smiles warmly. Lantern flame flickers, palm leaves sway, slow push-in."
- },
- "t1_key": {
-  "do": "video",
-  "mode": "keyframe",
-  "seconds": 5,
-  "first_frame": "ai/refs/s1.jpg",
-  "prompt": "Big-budget 3D animated family movie. Lifelike character animation: weight, anticipation and follow-through, natural breathing, blinking, tiny eye movements, hair and cloth reacting. Smooth cinematic camera. No text, no subtitles. The little girl bounces with excitement, points at a star and talks happily to her big brother, giggling, her feet swinging. The boy keeps his mouth closed, turns his head from the sky to her and smiles warmly. Lantern flame flickers, palm leaves sway, slow push-in."
  },
  "t2_ref": {
   "do": "video",
