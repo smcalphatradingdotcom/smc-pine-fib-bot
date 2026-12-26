@@ -1,0 +1,10 @@
+{
+ "p01b": {
+  "do": "image",
+  "images": [
+   "ai/refs/kids.jpg",
+   "ai/refs/s1.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated family movie, exactly the place, light and characters of the second picture (night village yard, rope cot, lantern). Closer shot of Arjun (the boy of the first picture, dark brown eyes) sitting on the rope cot, turned three-quarters to the camera, smiling teasingly at his little sister, whose shoulder and braid are seen from behind at the edge of the frame. Expressive face, shallow depth of field, no text. Vertical frame."
+ }
+}

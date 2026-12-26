@@ -1,0 +1,27 @@
+{
+ "p01": {
+  "image": "ai/ep1/p01.png",
+  "audio": "ai/snd/ep1/c1.wav",
+  "prompt": "Night in a village yard. The little girl in the yellow frock bounces with excitement on the rope cot, points at a star and speaks happily to her brother in Telugu, giggling, lips in sync. The boy listens with closed mouth, turns his head from the sky to her and smiles. Feature-film 3D animation, natural lifelike body movement with weight, breathing, blinking, hair and cloth moving, lantern light flickering, cinematic camera."
+ },
+ "p03": {
+  "image": "ai/ep1/p03.png",
+  "audio": "ai/snd/ep1/c2.wav",
+  "prompt": "The little girl with two braids laughs so hard that she holds her belly and bends forward, then looks up and teases her brother in Telugu, lips in sync, shoulders shaking with laughter. The boy behind her keeps his mouth closed, embarrassed, looks away. Feature-film 3D animation, natural lifelike body movement with weight, breathing, blinking, hair and cloth moving, lantern light flickering, cinematic camera."
+ },
+ "p04": {
+  "image": "ai/ep1/p04.png",
+  "audio": "ai/snd/ep1/a3.wav",
+  "prompt": "The boy with messy black hair shivers, hugs his arms, glances nervously at the sky and speaks in Telugu with a trembling voice, trying to look brave, lips in sync, eyebrows moving. The girl behind him giggles silently with closed mouth. Feature-film 3D animation, natural lifelike body movement with weight, breathing, blinking, hair and cloth moving, lantern light flickering, cinematic camera."
+ },
+ "p02": {
+  "image": "ai/ep1/p02.png",
+  "audio": "ai/snd/ep1/a2.wav",
+  "prompt": "A blinding lightning flash. The boy screams in terror, mouth wide open, jumps and clings to his little sister, squeezing his eyes shut; she flinches and blinks, surprised, mouth closed. White-blue light flickers over the yard, palm leaves shake. Feature-film 3D animation, natural lifelike body movement with weight, breathing, blinking, hair and cloth moving, lantern light flickering, cinematic camera."
+ },
+ "p13": {
+  "image": "ai/ep1/p13.png",
+  "seconds": 4,
+  "prompt": "The boy sprints at full speed across the village yard towards his little sister on the ground, dust flying from his sandals, his face determined, while a blazing cyan comet falls from the sky towards her, its light growing, wind bending the plants. Fast tracking camera. Feature-film 3D animation, natural lifelike body movement with weight, breathing, blinking, hair and cloth moving, lantern light flickering, cinematic camera."
+ }
+}
