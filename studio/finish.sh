@@ -1,0 +1,5 @@
+# finish.sh ep03 3 : joins segments + sound + cover (last 0.6 s) -> ../reels/vajraverse-ep03.mp4 ; prints the cover time for thumb_offset
+set -e; cd "$(dirname "$0")"; e=$1; (cd $e/seg; ls [0-9]*.mp4 | sed "s/.*/file '&'/" > l.txt; ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy ../pic.mp4)
+ffmpeg -v error -y -framerate 30 -loop 1 -t 0.6 -i $e/cover.png -vf "scale=out_range=tv,format=yuv420p" -c:v libx264 -preset veryfast -crf 14 -g 30 $e/cov.mp4
+mkdir -p ../reels; ffmpeg -v error -y -i $e/pic.mp4 -i $e/cov.mp4 -i $e/mix.wav -filter_complex "[0:v]setpts=PTS-STARTPTS,fps=30[a];[1:v]setpts=PTS-STARTPTS,fps=30[b];[a][b]concat=n=2:v=1:a=0[v];[2:a]apad=pad_dur=0.6[x]" -map "[v]" -map "[x]" -shortest -c:v libx264 -preset slow -b:v 4600k -maxrate 5000k -bufsize 9000k -g 60 -flags +cgop -pix_fmt yuv420p -c:a aac -b:a 128k -ar 48000 -movflags +faststart ../reels/vajraverse-$e.mp4
+python3 -c "import subprocess;d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','../reels/vajraverse-$e.mp4']));print('duration',d,'thumb_offset',int((d-.32)*1000))"
