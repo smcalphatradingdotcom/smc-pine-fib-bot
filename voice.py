@@ -3,6 +3,7 @@ import base64, json, os, pathlib, sys, time, urllib.request, urllib.error
 KEY = os.environ.get("SARVAM_API_KEY") or sys.exit("SARVAM_API_KEY secret is not set")
 D = pathlib.Path(sys.argv[1]); errs = []
 for name, (sp, text, pace, pitch, loud) in json.loads((D / "takes.json").read_text("utf-8")).items():
+    if (D / f"{name}.wav").exists(): continue  # keep takes already made
     body = dict(text=text, language_code="te-IN", model="bulbul:v4-flash", speaker=sp, pace=pace, pitch=pitch, loudness=loud, temperature=0.85, speech_sample_rate=48000)
     for k in range(5):
         rq = urllib.request.Request("https://api.sarvam.ai/text-to-speech", json.dumps(body).encode(), {"Content-Type": "application/json", "api-subscription-key": KEY})
@@ -12,3 +13,13 @@ for name, (sp, text, pace, pitch, loud) in json.loads((D / "takes.json").read_te
             if e.code != 429: errs.append(f"{name} {e.code} {e.read()[:300]!r}"); break
             time.sleep(8)
 (D / "errors.txt").write_text("\n".join(errs), "utf-8")
+
+# what the voice really says, line by line
+import uuid
+out = {}
+for w in sorted(D.glob("*.wav")):
+    q = uuid.uuid4().hex; f = lambda n, v: f'--{q}\r\nContent-Disposition: form-data; name="{n}"\r\n\r\n{v}\r\n'.encode()
+    b = f("model", "saaras:v3") + f("language_code", "te-IN") + f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode() + w.read_bytes() + f"\r\n--{q}--\r\n".encode()
+    try: out[w.stem] = json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text", b, {"api-subscription-key": KEY, "Content-Type": f"multipart/form-data; boundary={q}"}), timeout=90)).get("transcript")
+    except urllib.error.HTTPError as e: out[w.stem] = f"ERR {e.code}"
+(D / "stt.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
