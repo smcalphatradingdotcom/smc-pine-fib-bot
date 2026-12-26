@@ -1,0 +1,142 @@
+{
+ "arj_Puck": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy with a light, young, unbroken boyish voice, natural movie dialogue at quick conversational speed: shaking and out of breath, pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 21
+ },
+ "arj_Zubenelgenubi": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Zubenelgenubi"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy with a light, young, unbroken boyish voice, natural movie dialogue at quick conversational speed: shaking and out of breath, pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 21
+ },
+ "arj_Achird": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Achird"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy with a light, young, unbroken boyish voice, natural movie dialogue at quick conversational speed: shaking and out of breath, pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 21
+ },
+ "arj_Leda": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Leda"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy with a light, young, unbroken boyish voice, natural movie dialogue at quick conversational speed: shaking and out of breath, pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 21
+ },
+ "arj_Aoede": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Aoede"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy with a light, young, unbroken boyish voice, natural movie dialogue at quick conversational speed: shaking and out of breath, pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 21
+ },
+ "arj_Zephyr": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Zephyr"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "భ, భయమా? నాకా? <breath> చలి! చలిగా ఉంది, అంతే!",
+    "a 14-year-old Telugu village boy with a light, young, unbroken boyish voice, natural movie dialogue at quick conversational speed: shaking and out of breath, pretending to be brave, voice cracking"
+   ]
+  ],
+  "wait": 21
+ },
+ "chi_Leda": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Leda"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: laughing so hard she can barely speak, teasing her brother"
+   ]
+  ],
+  "wait": 21
+ },
+ "chi_Zephyr": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: laughing so hard she can barely speak, teasing her brother"
+   ]
+  ],
+  "wait": 21
+ },
+ "chi_Laomedeia": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Laomedeia"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: laughing so hard she can barely speak, teasing her brother"
+   ]
+  ],
+  "wait": 21
+ },
+ "chi_Achernar": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Achernar"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "<laugh> అన్నయ్యా! మెరుపంటే ఇంత భయమా నీకు?",
+    "an 8-year-old Telugu village girl, small childlike high voice, natural movie dialogue at quick conversational speed: laughing so hard she can barely speak, teasing her brother"
+   ]
+  ],
+  "wait": 21
+ }
+}
