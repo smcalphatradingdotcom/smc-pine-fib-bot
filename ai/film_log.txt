@@ -8,3 +8,4 @@
 19:16 ep2/s1 free rate limit, waiting (1)
 19:37 ep2/s1 queue full 60
 20:24 ep2/s1 queue full 200
+21:04 ep2/s1 ok 6125s in queue, 551s work, busy 290
