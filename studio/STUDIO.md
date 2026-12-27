@@ -44,3 +44,8 @@ queue.json statuses: waiting_ok -> approved -> posted.
 - Episode 1 = m0 + m1 + m2 up to the open portal (30.12 s of m2), about 90 s + end card. Render: film1.py then render1.py.
 - Episode 2 "మెరుపు పుట్టిన క్షణం" starts with the rest of m2 (Airu's entry) + m3 (Chayasura), then new scenes: shadow soldiers, Arjun becomes Vajran, Chinni is taken.
 - Slower pace: one story beat per 10 s, open every episode with a strong picture.
+
+## 27 Dec evening: cinematic title (user's wish)
+- ai/flow/title.mp4 = 10 s gold "VAJRA VERSE" reveal (Flow, start/end frames); studio/flow/tl.png = its last frame.
+- Queue ep 0 = title reel alone (first post). From Episode 1 on EVERY cover = title picture + "EPISODE N" + Telugu name (cards2.py), and the title clip sits inside the episode (film2.py + render2.py, with film grade). These replace film1/render1/cards.
+- End card says "త్వరలో", not "రేపు".
