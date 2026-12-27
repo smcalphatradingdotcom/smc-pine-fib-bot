@@ -62,7 +62,7 @@ def main():
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), (W // 2 - 130, 250)); im.alpha_composite(badge, (W // 2 - 110, 262))
     text_c(d, "SMC Alpha Trading", 540, 62, WHITE)
     # lesson pill
-    f = font(54); txt = f"పాఠం {num} · {level}"; l, t, r, b = d.textbbox((0, 0), txt, font=f)
+    f = font(54); txt = f"పాఠం {num} · {level}" if num[:1].isdigit() else num; l, t, r, b = d.textbbox((0, 0), txt, font=f)
     pw = r - l + 90; d.rounded_rectangle(((W - pw) / 2, 610, (W + pw) / 2, 708), 49, fill=GOLD)
     d.text(((W - (r - l)) / 2 - l, 659 - (b + t) / 2), txt, font=f, fill=NAVY)
     # big title
@@ -72,7 +72,7 @@ def main():
     f, (l, t, r, b) = fit(d, hook, 64, 860, "Bold"); hw = r - l + 80
     d.rounded_rectangle(((W - hw) / 2, 1250, (W + hw) / 2, 1356), 30, fill=(255, 255, 255, 235))
     d.text(((W - (r - l)) / 2 - l, 1303 - (b + t) / 2), hook, font=f, fill=NAVY)
-    text_c(d, "Telugu లో Trading Course · Beginner to Advanced", 1560, 50, WHITE, 900, "Bold")
+    text_c(d, sys.argv[8] if len(sys.argv) > 8 else "Telugu లో Trading Course · Beginner to Advanced", 1560, 50, WHITE, 900, "Bold")
     im.convert("RGB").save(out); print(out)
 
 if __name__ == "__main__":
