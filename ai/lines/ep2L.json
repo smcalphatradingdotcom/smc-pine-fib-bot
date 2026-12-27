@@ -1,0 +1,212 @@
+{
+ "a1": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "మెరుపు... నా చేతిలోనా?!",
+    "a 15 year old Telugu village boy, natural film acting, stunned whisper, cannot believe his eyes, breath caught"
+   ]
+  ],
+  "wait": 3
+ },
+ "c1": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "అన్నయ్యా... నీ జుట్టు!",
+    "an 8 year old Telugu village girl, natural film acting, astonished gasp, eyes wide"
+   ]
+  ],
+  "wait": 3
+ },
+ "a2": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "ఆరిపో... ఆరిపో! అయ్యో, ఆరిపో!",
+    "a 15 year old Telugu village boy, natural film acting, panicking in a funny way, shaking his hand to put out a spark, faster and faster"
+   ]
+  ],
+  "wait": 3
+ },
+ "c2": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "హహహ! మళ్ళీ చెయ్యి అన్నయ్యా!",
+    "an 8 year old Telugu village girl, natural film acting, bursting with giggles, delighted"
+   ]
+  ],
+  "wait": 3
+ },
+ "e1": {
+  "do": "voice",
+  "voices": {
+   "Airu": "Leda"
+  },
+  "lines": [
+   [
+    "Airu",
+    "హా... హా... హాఛ్! అమ్మో... నా నడుము!",
+    "a tiny funny magical baby elephant, cute high voice, cartoon comedy acting, huge sneeze, then groaning about her back"
+   ]
+  ],
+  "wait": 3
+ },
+ "c3": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "ఏనుగు... మాట్లాడుతోంది!",
+    "an 8 year old Telugu village girl, natural film acting, amazed whisper that turns into joy"
+   ]
+  ],
+  "wait": 3
+ },
+ "e2": {
+  "do": "voice",
+  "voices": {
+   "Airu": "Leda"
+  },
+  "lines": [
+   [
+    "Airu",
+    "వెయ్యేళ్ళుగా వెతుకుతున్నా... వజ్ర వీరుడా!",
+    "a tiny funny magical baby elephant, cute high voice, cartoon comedy acting, suddenly solemn, deep respect, dramatic like a royal announcement"
+   ]
+  ],
+  "wait": 3
+ },
+ "e3": {
+  "do": "voice",
+  "voices": {
+   "Airu": "Leda"
+  },
+  "lines": [
+   [
+    "Airu",
+    "ఆగు... ఈ బక్కోడా?!",
+    "a tiny funny magical baby elephant, cute high voice, cartoon comedy acting, disappointed comic double take"
+   ]
+  ],
+  "wait": 3
+ },
+ "a3": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "నేను వీరుడిని కాదు. నాకు... మెరుపంటే భయం.",
+    "a 15 year old Telugu village boy, natural film acting, quiet, ashamed, honest"
+   ]
+  ],
+  "wait": 3
+ },
+ "c4": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "నేనున్నాగా... అన్నయ్యా.",
+    "an 8 year old Telugu village girl, natural film acting, very tender, soft, comforting her sad brother"
+   ]
+  ],
+  "wait": 3
+ },
+ "a5": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "నా పేరు... నీకెలా తెలుసు?",
+    "a 15 year old Telugu village boy, natural film acting, tense, frightened but standing firm, low voice"
+   ]
+  ],
+  "wait": 3
+ },
+ "a6": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "నాన్నే చెప్పాడు... చెల్లి చెయ్యి ఎప్పుడూ వదలొద్దని.",
+    "a 15 year old Telugu village boy, natural film acting, voice shaking at first, then growing firm and strong with love"
+   ]
+  ],
+  "wait": 3
+ },
+ "e4": {
+  "do": "voice",
+  "voices": {
+   "Airu": "Leda"
+  },
+  "lines": [
+   [
+    "Airu",
+    "వజ్రాన్ని పిలువు! గట్టిగా!",
+    "a tiny funny magical baby elephant, cute high voice, cartoon comedy acting, urgent shout"
+   ]
+  ],
+  "wait": 3
+ },
+ "a7": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "భయం ఉంది... కానీ, నా చెల్లి కంటే పెద్దది కాదు!",
+    "a 15 year old Telugu village boy, natural film acting, starts with a trembling breath, rises to powerful heroic determination"
+   ]
+  ],
+  "wait": 3
+ },
+ "a8": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "వజ్రం!!!",
+    "a 15 year old Telugu village boy, natural film acting, the most powerful heroic battle cry, long and full of force"
+   ]
+  ],
+  "wait": 3
+ }
+}
