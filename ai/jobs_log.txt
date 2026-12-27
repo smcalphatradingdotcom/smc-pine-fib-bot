@@ -1,3 +1,4 @@
 14:40 ep2look/vajran_cape ok 0s in queue, 20s work, busy 0
 14:41 ep2look/shadow ok 0s in queue, 14s work, busy 0
 14:41 ep2look/k6 ok 0s in queue, 18s work, busy 0
+14:41 ep2look/k7 ok 0s in queue, 17s work, busy 0
