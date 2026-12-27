@@ -1,0 +1,30 @@
+{
+ "v_Gacrux": {
+  "do": "voice",
+  "voices": {
+   "Vajram": "Gacrux"
+  },
+  "lines": [
+   [
+    "Vajram",
+    "నీ చీకటిని ఆపడానికి... ఒకడు వస్తాడు! మెరుపునే... చేతిలో పట్టేవాడు!",
+    "the ancient divine voice of a cosmic diamond, thousands of years old, calm, huge, majestic and powerful, slow, like a goddess speaking from the sky in an epic Telugu mythological film, rising with pride at the end"
+   ]
+  ],
+  "wait": 20
+ },
+ "v_Kore": {
+  "do": "voice",
+  "voices": {
+   "Vajram": "Kore"
+  },
+  "lines": [
+   [
+    "Vajram",
+    "నీ చీకటిని ఆపడానికి... ఒకడు వస్తాడు! మెరుపునే... చేతిలో పట్టేవాడు!",
+    "the ancient divine voice of a cosmic diamond, thousands of years old, calm, huge, majestic and powerful, slow, like a goddess speaking from the sky in an epic Telugu mythological film, rising with pride at the end"
+   ]
+  ],
+  "wait": 20
+ }
+}
