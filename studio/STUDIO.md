@@ -50,3 +50,9 @@ queue.json statuses: waiting_ok -> approved -> posted.
 - Queue ep 0 = title reel alone (first post). From Episode 1 on EVERY cover = title picture + "EPISODE N" + Telugu name (cards2.py), and the title clip sits inside the episode (film2.py + render2.py, with film grade). These replace film1/render1/cards.
 - End card says "త్వరలో", not "రేపు".
 - Episode 1 now: storm.py -> film3.py -> render3.py (user: "sky broke" must be said with fear). The sky-breaks scene is slowed, dark, shaking, with lightning; Chinni's and Arjun's fear lines are ai/out/fear1/c3 and a1; one big strike brings the Vajram. Rule: the voice's feeling must fit the danger in the scene, never cheerful.
+
+## 27 Dec night: Episode 1 v6 (user: "check the video properly, there are mistakes")
+- Fixed: 8 worlds -> 7 (seven.py), Chinni laughing while the sky breaks, smiles right after the strike, portal nobody noticed, crystal vanishing from the hand. New Flow take ai/flow/ep1/e1.mp4 (28.6 s, one shot) replaces the end of m1 and all of m2. Order: storm2.py -> film4.py -> render4.py.
+- Episode 1 ENDS as Arjun's fingers are about to touch the crystal: white light, the hero vision of the intro, Vajram's voice "మెరుపునే చేతిలో పట్టేవాడు!". No portal, no Airu, no cyan streak yet: Episode 2 must start there (light, streak in his hair, "మెరుపు... నా చేతిలోనా?!", then Airu's portal, Chayasura, fight, Vajran). m2/m3 do not match any more (smiles, other sky): make them new.
+- Google Flow blocked twice (minor in an unsafe context) the shot of the light flowing into Arjun's hand; show that moment without his face/body in danger (light, hand close-up, hair) and do not repeat the same request.
+- CHECK EVERY EPISODE before sending: one frame per second at readable size: count things that are spoken of, faces fit the danger, props stay, everybody reacts to what happens, clothes AND shoes stay the same (Chinni: bare feet on the cot, sandals from the storm on).
