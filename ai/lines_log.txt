@@ -1,3 +1,1 @@
-09:02 flow5/m3_t13.5 ok 0s in queue, 1s work, busy 0
-09:02 intro1/v_Gacrux ok 0s in queue, 5s work, busy 0
-09:02 intro1/v_Kore ok 0s in queue, 6s work, busy 0
+10:40 chk1/mix1 ok 0s in queue, 2s work, busy 0
