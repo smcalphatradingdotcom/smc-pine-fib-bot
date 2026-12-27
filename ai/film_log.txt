@@ -1,3 +1,4 @@
 05:20 ep1a/p08 queue full 1
 05:20 ep1a/p07 queue full 1
 05:20 ep1a/p05 queue full 1
+05:23 ep1a/p07 429 {"error":{"message":"You’ve reached the API rate limit for free users. Upgrade to an Agent Plan to unlock higher limits and continue using the API without interruption. (request id: 20261227052355693383256kfAuTrnB)","type":"AgnesAI_error","param":"","code":"rate_limit_exceeded"}}
