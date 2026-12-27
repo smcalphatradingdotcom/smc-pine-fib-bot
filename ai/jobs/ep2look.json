@@ -1,0 +1,43 @@
+{
+ "vajran_cape": {
+  "do": "image",
+  "images": [
+   "ai/refs/vajran_new.jpg"
+  ],
+  "prompt": "Exactly the same teenage superhero as in the picture: same face, spiky black hair with one glowing cyan streak, royal blue and gold armour suit, blue eye mask with glowing cyan eyes, gold staff with cyan crystals. The only change: instead of the short scarf he wears a long flowing golden-yellow cape down to his ankles, fastened at the gold shoulder plates, and his expression is brave and determined with closed mouth. Full body, front view, plain grey-blue studio background, exactly one person, 3D animated movie style, no text."
+ },
+ "shadow": {
+  "do": "image",
+  "prompt": "Character design for a 3D animated family adventure movie: one shadow soldier made of dark violet-black smoke, shape of an ancient Indian warrior with a helmet and a smoke spear, no face, only two narrow glowing violet eyes, smoke trailing from legs that fade into mist. Mysterious, not bloody. Full body, front view, plain grey-blue studio background, exactly one figure, no text. Vertical frame."
+ },
+ "k6": {
+  "do": "image",
+  "images": [
+   "ai/refs/vajran_new.jpg",
+   "ai/refs/storm_yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated superhero movie, vertical 9:16, cinematic light, sharp detail, no text. In the night village yard of the second picture under a stormy sky with glowing violet cracks, the superhero of the first picture stands heroically inside a huge column of cyan lightning, one fist raised to the sky catching the bolt, a long golden cape blowing, dust and leaves flying outward, low camera angle, epic. Exactly one person."
+ },
+ "k7": {
+  "do": "image",
+  "images": [
+   "ai/refs/vajran_new.jpg",
+   "ai/refs/storm_yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated superhero movie, vertical 9:16, cinematic light, sharp detail, no text. In the night village yard of the second picture, the superhero of the first picture lands on one knee with his fist on the ground, a ring of cyan lightning spreads along the ground, around him six shadow soldiers made of violet-black smoke with glowing violet eyes burst into smoke. Dynamic action, low angle. Exactly one person."
+ },
+ "k8": {
+  "do": "image",
+  "images": [
+   "ai/refs/storm_yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated superhero movie, vertical 9:16, cinematic light, sharp detail, no text. The same night village yard with the hut and the rope cot, now completely empty, no people. On the dusty ground in the foreground lies one small pink ribbon bow, lit by a faint cyan light, leaves around it, thin violet mist, the lantern has gone out. Sad and silent, shallow depth of field."
+ },
+ "k9": {
+  "do": "image",
+  "images": [
+   "ai/refs/vajran_new.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated superhero movie, vertical 9:16, cinematic light, sharp detail, no text. Seen from behind: the superhero of the picture with a long golden cape stands in a dark village yard in front of a big round portal with a golden glowing edge, through the portal a gigantic futuristic neon city with pink and cyan lights in the rain, he holds a small pink ribbon in his fist. Epic, exactly one person."
+ }
+}

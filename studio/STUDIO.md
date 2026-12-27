@@ -69,3 +69,5 @@ Nine Flow shots of 10 s in one unbroken take (about 270 credits), same yard, sam
 8. SILENCE: he turns smiling "చిన్నీ! చూశావా?!" The cot is empty, only her pink ribbon lies on the ground. "చిన్నీ...?" (she is never shown being taken)
 9. PROMISE: y2 from the closing sky. Vajran lifts the ribbon, his eyes glow: "వస్తున్నా... చిన్నీ!" Airu opens a portal, neon city behind it. He walks in. y4. End card EPISODE 3 "నియాన్ నగరం" త్వరలో.
 Flow needs first (pictures cost 0 credits): character VAJRAN in the same 3D style (from the Arjun picture: same face, 15, cyan streak, royal blue and gold armour suit, cape, own emblem = a diamond), and a shadow soldier picture.
+
+- Pictures for Episode 2: ai/refs/vajran_new.jpg (approved look), ai/out/ep2look/{vajran_cape,shadow,k6,k7,k8,k9}.png.
