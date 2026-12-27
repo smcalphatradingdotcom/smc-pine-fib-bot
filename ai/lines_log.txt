@@ -1,1 +1,2 @@
 14:14 chk7/g1 ok 0s in queue, 2s work, busy 0
+14:14 chk7/g2 ok 0s in queue, 2s work, busy 0
