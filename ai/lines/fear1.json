@@ -1,0 +1,86 @@
+{
+ "c1": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "అన్నయ్యా... ఆకాశం... ఆకాశం పగిలిపోతోంది!",
+    "an 8 year old Telugu village girl who has just seen the night sky crack open above her. She is really frightened: shaky breath, trembling small voice, first a scared whisper, then the voice breaks and rises in fear. Not happy at all, no smile in the voice"
+   ]
+  ],
+  "wait": 3
+ },
+ "a1": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "చిన్నీ! వెనక్కి రా!",
+    "a 15 year old Telugu village boy who is terrified of lightning but wants to protect his little sister. Sudden, urgent, breathless, scared shout, voice cracking with fear. Not happy, no smile in the voice"
+   ]
+  ],
+  "wait": 3
+ },
+ "c2": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "అ... అన్నయ్యా! ఆకాశం... పగిలిపోతోంది!",
+    "an 8 year old Telugu village girl who has just seen the night sky crack open above her. She is really frightened: shaky breath, trembling small voice, first a scared whisper, then the voice breaks and rises in fear. Not happy at all, no smile in the voice"
+   ]
+  ],
+  "wait": 3
+ },
+ "a2": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "చిన్నీ! నా వెనక్కి రా! మెరుపు!",
+    "a 15 year old Telugu village boy who is terrified of lightning but wants to protect his little sister. Sudden, urgent, breathless, scared shout, voice cracking with fear. Not happy, no smile in the voice"
+   ]
+  ],
+  "wait": 3
+ },
+ "c3": {
+  "do": "voice",
+  "voices": {
+   "Chinni": "Zephyr"
+  },
+  "lines": [
+   [
+    "Chinni",
+    "అన్నయ్యా... నాకు భయమేస్తోంది... ఆకాశం పగిలిపోతోంది!",
+    "an 8 year old Telugu village girl who has just seen the night sky crack open above her. She is really frightened: shaky breath, trembling small voice, first a scared whisper, then the voice breaks and rises in fear. Not happy at all, no smile in the voice"
+   ]
+  ],
+  "wait": 3
+ },
+ "a3": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "మె... మెరుపు! చిన్నీ, నా వెనకే ఉండు!",
+    "a 15 year old Telugu village boy who is terrified of lightning but wants to protect his little sister. Sudden, urgent, breathless, scared shout, voice cracking with fear. Not happy, no smile in the voice"
+   ]
+  ],
+  "wait": 3
+ }
+}
