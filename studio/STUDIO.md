@@ -57,17 +57,15 @@ queue.json statuses: waiting_ok -> approved -> posted.
 - Google Flow blocked twice (minor in an unsafe context) the shot of the light flowing into Arjun's hand; show that moment without his face/body in danger (light, hand close-up, hair) and do not repeat the same request.
 - CHECK EVERY EPISODE before sending: one frame per second at readable size: count things that are spoken of, faces fit the danger, props stay, everybody reacts to what happens, clothes AND shoes stay the same (Chinni: bare feet on the cot, sandals from the storm on).
 
-## EPISODE 2 "మెరుపు పుట్టిన క్షణం": final script (written and checked twice, 27 Dec 2026)
-Nine Flow shots of 10 s in one unbroken take (about 270 credits), same yard, same storm (violet cracks, clouds), Chinni in sandals, Arjun orange t-shirt. Voices: Arjun and Vajran = Puck, Chinni = Zephyr, Airu = Leda, Chayasura = ep2v/*.wav (mask, added in the mix). Open cold on 1.5 s of the hero vision (end of Episode 1), then white light.
-1. HAND: light fades to a close view of an open hand, tiny cyan sparks on it (no face), camera up: glowing cyan streak in his hair, amazed. Arjun "మెరుపు... నా చేతిలోనా?!" Chinni "అన్నయ్యా... నీ జుట్టు!"
-2. AIRU: a round blue portal opens behind, both turn round; the baby elephant tumbles out onto the rope cot, bell rings (comedy). Airu "అమ్మో... నా నడుము!" then looks at Arjun: "వజ్రం... ఈ బక్కోడినా ఎంచుకుంది?!"
-3. FRIENDS: Arjun "ఏనుగు... మాట్లాడుతోంది!" Chinni hugs her "ఎంత ముద్దుగా ఉందో!" Airu "ముద్దు తర్వాత! వాడు వచ్చేస్తున్నాడు!" The lantern goes out, all three look up.
-4. CHAYASURA: giant masked face and hands come through the cracked sky, violet light on the yard. y1. Arjun "నా పేరు... నీకెలా తెలుసు?" (both have the same cyan streak: only show it)
-5. SHADOWS: smoke soldiers with violet eyes rise at the edge of the yard and stand in a ring, far from the children. Airu "వజ్రం అని గట్టిగా పిలువు!" Arjun "కానీ... మెరుపంటే నాకు భయం!" y3. Chinni holds his hand: "నువ్వు ఉన్నావుగా అన్నయ్యా... నాకు భయం లేదు!"
-6. BIRTH: he looks at her, breathes, steps forward. "భయం ఉంది... కానీ నా చెల్లి కంటే పెద్దది కాదు!" raises his hand to the sky: "వజ్రం!!!" Light column; out of it stands VAJRAN with the cape, the pose of the vision.
-7. FIGHT: only Vajran and the smoke soldiers: lightning punch, jump, slow motion landing; they burst into smoke. "నేను... వజ్రన్!"
-8. SILENCE: he turns smiling "చిన్నీ! చూశావా?!" The cot is empty, only her pink ribbon lies on the ground. "చిన్నీ...?" (she is never shown being taken)
-9. PROMISE: y2 from the closing sky. Vajran lifts the ribbon, his eyes glow: "వస్తున్నా... చిన్నీ!" Airu opens a portal, neon city behind it. He walks in. y4. End card EPISODE 3 "నియాన్ నగరం" త్వరలో.
-Flow needs first (pictures cost 0 credits): character VAJRAN in the same 3D style (from the Arjun picture: same face, 15, cyan streak, royal blue and gold armour suit, cape, own emblem = a diamond), and a shadow soldier picture.
-
-- Pictures for Episode 2: ai/refs/vajran_new.jpg (approved look), ai/out/ep2look/{vajran_cape,shadow,k6,k7,k8,k9}.png.
+## EPISODE 2 "మెరుపు పుట్టిన క్షణం": script v2 (user: "story ni inka interesting ga, fast fast ga cheyaku"), checked twice
+Slow, one idea per shot, about 95 s. The fight and Chinni's disappearance move to Episode 3 "నీడల సైన్యం"; "నియాన్ నగరం" becomes Episode 4. NEW MYSTERY: Arjun's father went out with this lantern on a lightning night and never came back; that is why Arjun fears lightning (later: he is in another world).
+1. SPARK (10 s): after the white light a hand with a tiny cyan bolt above it, cyan streak in his hair. Arjun "మెరుపు... నా చేతిలోనా?!" Chinni "అన్నయ్యా... నీ జుట్టు!"
+2. COMEDY (10 s): he shakes his hand to put it out: lantern flares, the hen's feathers puff up, his own hair stands up. Arjun "ఆరిపో... ఆరిపో!" Chinni laughing "మళ్ళీ చెయ్యి అన్నయ్యా!"
+3. AIRU (10 s): blue portal, the baby elephant tumbles onto the cot and sneezes, three tiny portals: snow, a mango, a fish. Airu "హాఛ్! అమ్మో... నా నడుము!" Chinni "ఏనుగు... మాట్లాడుతోంది!"
+4. THE HERO? (10 s): Airu sees his hair, bows deeply: "వెయ్యేళ్ళుగా వెతుకుతున్నా... వజ్ర వీరుడా!" looks again: "ఈ బక్కోడా?!" Arjun "నేను వీరుడిని కాదు... నాకు మెరుపంటే భయం."
+5. FATHER'S LANTERN (10 s, quiet): he looks at the lantern. "ఆ రాత్రి... నాన్న ఈ లాంతరు పట్టుకుని వెళ్ళాడు. మెరుపు మెరిసింది... నాన్న తిరిగి రాలేదు." Chinni puts her head on his shoulder, takes his hand.
+6. TIME STOPS (10 s): crickets stop, the flame freezes, leaves hang in the air, Chinni and Airu do not move. Only Arjun moves. Slow steps. Chayasura, human size, walks in and SITS DOWN ON THE COT. y1 "ఈ మంచం... ఈ లాంతరు... ఏమీ మారలేదు." (hint: he was once this boy)
+7. THE OFFER (12 s): y0 "కూర్చో... అర్జున్." Arjun "నా పేరు... నీకెలా తెలుసు?" y2 "నీ పేరే కాదు... నీ భయం కూడా తెలుసు." y3 "వజ్రాన్ని ఇవ్వు... మీ నాన్నని... తిరిగి ఇస్తా." The lantern shows a man's outline in its glass.
+8. THE CHOICE (10 s): his glowing hand slowly moves towards the villain... he feels his sister's hand still in his other hand, looks at her. "నాన్నే చెప్పాడు... చెల్లి చెయ్యి వదలొద్దని." He closes his fist. The mask tilts, for one second almost sad. y4 "అయితే... తనని కూడా పోగొట్టుకుంటావ్!" He vanishes in smoke, time runs again, violet eyes light up all around the yard.
+9. BIRTH (15 s): Airu "వజ్రాన్ని పిలువు!" Arjun steps in front of Chinni: "భయం ఉంది... కానీ నా చెల్లి కంటే పెద్దది కాదు!" "వజ్రం!!!" light column, VAJRAN lands with cape and staff, eyes open cyan. y5 "మొదలైంది!" CUT TO BLACK. End card EPISODE 3 "నీడల సైన్యం" త్వరలో.
+Voices: Arjun/Vajran = Puck, Chinni = Zephyr, Airu = Leda, Chayasura = ep2w/*.wav (masked, added in the mix). Pictures: ai/refs/vajran_cape.jpg, shadow.jpg, ai/out/ep2look/*, ai/out/ep2new/*. Same yard, storm sky, Chinni in sandals. About 290 credits.

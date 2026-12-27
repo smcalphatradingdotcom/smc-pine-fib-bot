@@ -1,0 +1,32 @@
+{
+ "n1": {
+  "do": "image",
+  "images": [
+   "ai/refs/storm_yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated movie, vertical 9:16, cinematic light, sharp detail, no text. Same boy and girl, same clothes, same night village yard. Funny moment: the boy holds up his open palm with a little glowing cyan lightning spark dancing above it, his spiky hair stands up straight with one glowing cyan streak, he looks at it wide-eyed and puzzled; an old clay pot, a hen on the rope cot with all feathers puffed out, and the lantern glowing very bright cyan. The girl on the right giggles and points at the hen. Exactly two people."
+ },
+ "n2": {
+  "do": "image",
+  "images": [
+   "ai/refs/airu_new.jpg",
+   "ai/refs/storm_yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated movie, vertical 9:16, cinematic light, sharp detail, no text. In the night village yard of the second picture the baby white elephant of the first picture sits on the rope cot sneezing, three small round blue portals with golden edges pop open in the air around her: out of one falls snow, out of one a ripe mango, out of one a surprised fish. The boy in the orange t-shirt and the girl in the yellow dress of the second picture stand beside and stare amazed. Funny, warm, magical."
+ },
+ "n3": {
+  "do": "image",
+  "images": [
+   "ai/refs/chaya_new.jpg",
+   "ai/refs/storm_yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated movie, vertical 9:16, cinematic light, sharp detail, no text. Suspense, time has stopped: in the night village yard of the second picture dry leaves hang motionless in the air. The tall hooded man with the cracked white mask and one glowing cyan streak from the first picture sits calmly on the rope cot, his staff beside him, looking down at the old lantern on the small wooden stool. The boy in the orange t-shirt stands a few steps away in the foreground, seen from behind, looking at him. Cold blue-violet light, silence, wide shot. Exactly two people."
+ },
+ "n4": {
+  "do": "image",
+  "images": [
+   "ai/refs/storm_yard.jpg"
+  ],
+  "prompt": "Still frame from a big-budget 3D animated movie, vertical 9:16, cinematic light, sharp detail, no text. Close shot in the night yard of the picture: the old oil lantern on the small wooden stool in the foreground with a warm flame, behind it the boy in the orange t-shirt sits on the rope cot looking at the lantern with a sad gentle face, remembering, his little sister in the yellow dress leans her head on his shoulder. Tender, quiet, warm light. Exactly two people."
+ }
+}
