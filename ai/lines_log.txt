@@ -1,7 +1,1 @@
-11:50 fear1/c1 ok 0s in queue, 4s work, busy 0
-11:51 fear1/a1 ok 0s in queue, 4s work, busy 0
-11:51 fear1/c2 ok 0s in queue, 4s work, busy 0
-11:51 fear1/a2 ok 0s in queue, 3s work, busy 0
-11:51 fear1/c3 ok 0s in queue, 5s work, busy 0
-11:51 fear1/a3 ok 0s in queue, 4s work, busy 0
-11:51 flow5/m3_t13.5 ok 0s in queue, 1s work, busy 0
+12:04 chk4/d1 ok 0s in queue, 2s work, busy 0
