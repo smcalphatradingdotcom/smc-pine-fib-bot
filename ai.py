@@ -22,7 +22,7 @@ def video(j,f):
     if "seed" in j: b["seed"]=j["seed"]
     r=call(H+"/v1/videos",b,{"Authorization":"Bearer "+AG}); v=r.get("video_id") or r.get("id"); t0=time.time()
     while time.time()-t0<1500:
-        time.sleep(8)
+        time.sleep(20)
         try: s=call(f"{H}/agnesapi?video_id={v}&model_name=agnes-video-2.5-flash",None,{"Authorization":"Bearer "+AG})
         except urllib.error.HTTPError as e:
             if e.code in(429,500,502,503,504): continue
@@ -69,7 +69,11 @@ def one(stem,o,n,j):
             if e.code==503 and "queue_full" in m:
                 full+=1
                 if full in(1,60,200): save(f"{stem}/{n} queue full {full}")
-                time.sleep(9); continue
+                time.sleep(20); continue
+            if e.code==429 and j['do']!='voice' and k<399:
+                lim=locals().get('lim',0)+1
+                if lim in(1,10,40): save(f"{stem}/{n} free rate limit, waiting ({lim})")
+                if lim<60: time.sleep(120); continue
             save(f"{stem}/{n} {e.code} {m}")
             if k-full<4 and e.code in(429,500,502,503,504): time.sleep(35); continue
             break

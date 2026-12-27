@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: vajraverse-voice}
-      - run: PAR=3 JOBS=ai/film python ai.py
+      - run: PAR=1 JOBS=ai/film python ai.py
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
