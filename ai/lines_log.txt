@@ -1,2 +1,3 @@
 12:04 chk4/d1 ok 0s in queue, 2s work, busy 0
 12:04 chk4/d2 ok 0s in queue, 2s work, busy 0
+12:04 chk5/d1 ok 0s in queue, 2s work, busy 0
