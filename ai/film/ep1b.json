@@ -1,0 +1,11 @@
+{
+ "p13": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles. Continue exactly the scene, framing and characters of <Picture 1>. The boy sprints at full speed across the village yard towards his little sister on the ground, dust flying, while a blazing cyan comet falls from the sky towards her. Fast tracking camera.",
+  "images": [
+   "ai/refs/p13.jpg"
+  ]
+ }
+}
