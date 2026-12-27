@@ -43,6 +43,13 @@ def voice(j,f):
         b=g("model","saaras:v3")+g("language_code","te-IN")+f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+a+f"\r\n--{q}--\r\n".encode()
         try: f.with_suffix(".txt").write_text(json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text",b,{"api-subscription-key":SA,"Content-Type":f"multipart/form-data; boundary={q}"}),timeout=90)).get("transcript") or "","utf-8")
         except Exception as e: f.with_suffix(".txt").write_text("not checked","utf-8")
+def listen(j,f):
+    """What is really said in a sound file (Sarvam speech to text)."""
+    q=uuid.uuid4().hex; g=lambda n,v:f'--{q}\r\nContent-Disposition: form-data; name="{n}"\r\n\r\n{v}\r\n'.encode()
+    a=pathlib.Path(j["file"]).read_bytes()
+    b=g("model","saaras:v3")+g("language_code","te-IN")+f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+a+f"\r\n--{q}--\r\n".encode()
+    r=json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text",b,{"api-subscription-key":SA,"Content-Type":f"multipart/form-data; boundary={q}"}),timeout=90))
+    f.with_suffix(".txt").write_text(r.get("transcript") or "","utf-8")
 import subprocess, threading
 from concurrent.futures import ThreadPoolExecutor
 JD=os.environ.get("JOBS","ai/jobs"); LF=pathlib.Path(JD+"_log.txt"); lock=threading.Lock()
@@ -58,11 +65,11 @@ def save(msg):
             if g("push").returncode==0: break
             time.sleep(4)
 def one(stem,o,n,j):
-    if any((o/(n+x)).exists() for x in(".png",".mp4",".wav")): return
+    if any((o/(n+x)).exists() for x in(".png",".mp4",".wav",*((".txt",) if j["do"]=="listen" else ()))): return
     full=0; T=time.time(); m=""
     for k in range(400 if j["do"]=="video" else 4):
         t0=time.time()
-        try: dict(image=image,video=video,voice=voice)[j["do"]](j,o/n); save(f"{stem}/{n} ok {t0-T:.0f}s in queue, {time.time()-t0:.0f}s work, busy {full}"); break
+        try: dict(image=image,video=video,voice=voice,listen=listen)[j["do"]](j,o/n); save(f"{stem}/{n} ok {t0-T:.0f}s in queue, {time.time()-t0:.0f}s work, busy {full}"); break
         except urllib.error.HTTPError as e:
             m=e.read()[:400].decode("utf-8","replace")
             for s in(AG,GE,SA): m=m.replace(s,"***") if s else m
