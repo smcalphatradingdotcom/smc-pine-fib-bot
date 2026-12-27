@@ -39,7 +39,8 @@ VJ="atempo=1.15,highpass=f=120,equalizer=f=3000:t=q:w=1:g=3"
 yv=np.zeros_like(src);lvl=lambda z:np.sqrt((z**2).mean());a=int(G(0,1)*SR);ref=lvl(src[a:a+8*SR]);talk=[]
 for nm,y,t,g,rt,wet in[('y1',voice('intro1/y1.wav',CH),7.35,1.9,2.2,.32),('y2',voice('intro1/y2.wav',CH),11.2,2.0,2.2,.32),
   ('v1',voice('ai/out/intro1/v_Gacrux.wav',VJ,0,4.95),14.35,1.8,3.0,.42),('v2',voice('ai/out/intro1/v_Gacrux.wav',VJ,4.95),18.45,1.95,3.0,.42),('y3',voice('intro1/y3.wav',CH),21.6,2.1,2.8,.4)]:
-    y=y/np.sqrt((y**2).mean());z=np.zeros((len(y)+int(rt*SR),2));z[:len(y)]=y[:,None];z=rev(z,rt,wet);i=int(t*SR);m=min(len(z),len(yv)-i);yv[i:i+m]+=z[:m]*ref*g;print(nm,t,round(t+len(y)/SR,2))
+    y=y/np.sqrt((y**2).mean());z=np.zeros((len(y)+int(rt*SR),2));z[:len(y)]=y[:,None];z=rev(z,rt,wet);i=int(t*SR);m=min(len(z),len(yv)-i);yv[i:i+m]+=z[:m]*ref*g*.62;print(nm,t,round(t+len(y)/SR,2))
 s2=s0[s0.index('m_=rev(mus'):];src[:int(29*SR)]*=1.0
-s2=s2.replace("talk=json.load(open('talk.json')) if len(sys.argv)>1 and sys.argv[1]=='t' else []",'').replace('g=np.full(L,5.0)','g=np.full(L,5.0);g[:int(25*SR)]=7.5')
+s2=s2.replace("talk=json.load(open('talk.json')) if len(sys.argv)>1 and sys.argv[1]=='t' else []",'').replace('g=np.full(L,5.0)','g=np.full(L,5.0);g[:int(26*SR)]=15')
+s2=s2.replace("sf.write('raw.wav'","mix[:26*SR]*=.66;mix[26*SR:29*SR]*=np.linspace(.66,1,3*SR)[:,None];sf.write('raw.wav'")
 exec(s2)
