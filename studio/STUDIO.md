@@ -49,3 +49,4 @@ queue.json statuses: waiting_ok -> approved -> posted.
 - ai/flow/title.mp4 = 10 s gold "VAJRA VERSE" reveal (Flow, start/end frames); studio/flow/tl.png = its last frame.
 - Queue ep 0 = title reel alone (first post). From Episode 1 on EVERY cover = title picture + "EPISODE N" + Telugu name (cards2.py), and the title clip sits inside the episode (film2.py + render2.py, with film grade). These replace film1/render1/cards.
 - End card says "త్వరలో", not "రేపు".
+- Episode 1 now: storm.py -> film3.py -> render3.py (user: "sky broke" must be said with fear). The sky-breaks scene is slowed, dark, shaking, with lightning; Chinni's and Arjun's fear lines are ai/out/fear1/c3 and a1; one big strike brings the Vajram. Rule: the voice's feeling must fit the danger in the scene, never cheerful.
