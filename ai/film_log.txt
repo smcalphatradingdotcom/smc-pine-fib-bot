@@ -1,16 +1,1 @@
-05:28 ep1a/p05 queue full 1
-05:47 ep1a/p05 free rate limit, waiting (1)
-05:50 ep1a/p05 queue full 60
-06:37 ep1a/p05 queue full 200
-07:45 ep1a/p05 gave up, queue full 399 times
-07:45 ep1a/p07 queue full 1
-08:05 ep1a/p07 queue full 60
-08:32 ep1a/p07 ok 2173s in queue, 652s work, busy 107
-08:32 ep1a/p08 queue full 1
-08:52 ep1a/p08 queue full 60
-09:09 ep1a/p08 ok 1586s in queue, 613s work, busy 78
-09:09 ep1a/p11 queue full 1
-09:14 ep1a/p11 free rate limit, waiting (1)
-09:35 ep1a/p11 queue full 60
-09:49 ep1a/p11 ok 1785s in queue, 591s work, busy 70
-09:49 ep1a/p16 queue full 1
+16:28 ep2/s6 queue full 1
