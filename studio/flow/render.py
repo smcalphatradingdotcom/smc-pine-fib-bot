@@ -6,7 +6,7 @@ def rgba(f): i=cv2.imread(f,-1);a=i[...,3:].astype('f4')/255;return i[...,:3].as
 ti,ta=rgba('title.png');ei,ea=rgba('end.png')
 W,H=1080,1920;enc=['-c:v','libx264','-preset','veryfast','-b:v','4600k','-maxrate','5000k','-bufsize','9000k'] if not pre else ['-c:v','libx264','-preset','veryfast','-crf','20']
 total=(lim if pre else I['t0'][-1]+3.6+.6)
-p=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-framerate','24','-i','-','-i','mix.wav','-af',f'apad,afade=t=out:st={total-.6}:d=.6' if pre else 'apad','-t',str(total),*enc,'-g','48','-pix_fmt','yuv420p','-color_range','tv','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart',sys.argv[1]],stdin=sp.PIPE)
+p=sp.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-framerate','24','-i','-','-i','mix.wav','-af',f'apad,afade=t=out:st={total-.6:.2f}:d=0.6' if pre else 'apad','-t',str(total),*enc,'-g','48','-pix_fmt','yuv420p','-color_range','tv','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart',sys.argv[1]],stdin=sp.PIPE)
 up=lambda i:cv2.resize(i,(W,H),interpolation=cv2.INTER_LANCZOS4)
 n=0;prev=None;stop=False
 for s,(i,a,b) in enumerate(seg):
