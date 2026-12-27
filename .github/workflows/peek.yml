@@ -1,0 +1,25 @@
+name: Kaggle peek
+on:
+  push:
+    branches: [vajraverse-voice]
+    paths: ["ai/peek.txt"]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          pip install -q kaggle; S=$(head -1 ai/peek.txt); K="$KAGGLE_USERNAME/$S"
+          { kaggle --version; kaggle kernels status "$K"; kaggle kernels --help | tail -30; timeout 90 kaggle kernels logs "$K" 2>&1 | tail -c 6000; mkdir -p /tmp/o; timeout 120 kaggle kernels output "$K" -p /tmp/o; ls -la /tmp/o; } > /tmp/p.txt 2>&1 || true
+          sed "s/$KAGGLE_USERNAME/USER/g" /tmp/p.txt > ai/peek_out.txt
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai/peek_out.txt && git commit -m "Peek" && for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
