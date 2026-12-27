@@ -7,3 +7,4 @@
 08:05 ep1a/p07 queue full 60
 08:32 ep1a/p07 ok 2173s in queue, 652s work, busy 107
 08:32 ep1a/p08 queue full 1
+08:52 ep1a/p08 queue full 60
