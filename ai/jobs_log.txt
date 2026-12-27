@@ -1,1 +1,5 @@
-video2/p01 ok 599s waited 0
+stars/p01b ok 616s waited 34
+stars/p02 ok 685s waited 147
+stars/p03 ok 741s waited 74
+stars/p04 ok 582s waited 34
+stars/p13 gave up, queue full 200 times
