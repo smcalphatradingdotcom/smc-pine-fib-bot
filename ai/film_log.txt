@@ -8,3 +8,4 @@
 08:32 ep1a/p07 ok 2173s in queue, 652s work, busy 107
 08:32 ep1a/p08 queue full 1
 08:52 ep1a/p08 queue full 60
+09:09 ep1a/p08 ok 1586s in queue, 613s work, busy 78
