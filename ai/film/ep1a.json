@@ -1,0 +1,86 @@
+{
+ "p14": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p14.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. The boy grabs the blazing cyan crystal out of the air above his crouching little sister; a huge shockwave of cyan light and dust bursts outward, his hair and shirt whip back, he strains with all his strength, the plants bend, camera shakes and pushes in. Nobody speaks; mouths make no talking movements."
+ },
+ "p00": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p00.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. The boy is in the middle of a desperate leap, rises the last bit, stretches his arm and closes his hand around the glowing cyan crystal; lightning crackles around him and a blinding cyan flash fills the frame. Slow motion, then the flash. Nobody speaks; mouths make no talking movements."
+ },
+ "p05": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p05.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. Seen from behind: the purple crack in the sky splits wider with violent lightning, wind blows leaves past; the girl steps closer to her brother and squeezes his hand, he leans back in fear. Slow camera push towards the crack. Nobody speaks; mouths make no talking movements."
+ },
+ "p07": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p07.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. The crack in the sky bursts open and seven glowing lights of different colours shoot out in all directions like comets with long trails, streaking far beyond the horizon, lighting the clouds and the sleeping village below. Epic wide shot, camera slowly tilting. Nobody speaks; mouths make no talking movements."
+ },
+ "p08": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p08.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. The cyan crystal comet falls fast from the crack straight down towards the village yard, its light growing brighter and brighter, sparks and small lightning around it, the shadows in the yard move quickly. Camera follows it down. Nobody speaks; mouths make no talking movements."
+ },
+ "p11": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p11.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. Extreme emotion: the boy is frozen with fear, trembling, breathing fast, cyan light flickering over his face, his eyes glisten and dart up and then down to his sister; then his brows lower, his jaw tightens and fear turns into determination. Slow push-in on his face. Nobody speaks; mouths make no talking movements."
+ },
+ "p16": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p16.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. A golden-rimmed blue portal swirls open in the air; the baby white elephant with a blue cape tumbles head first out of it, flapping his ears and kicking his legs in comic panic, falling to the ground out of frame. The boy and the girl jump back, startled, watching him fall. Nobody speaks; mouths make no talking movements."
+ },
+ "p20": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p20.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. Seen from behind: two huge glowing purple eyes slowly open in the sky on both sides of the crack and look down; the boy, the girl and the little elephant shrink back and huddle together, wind and purple light sweep over them. Slow ominous push-in. Nobody speaks; mouths make no talking movements."
+ },
+ "p21": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p21.jpg"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. The hooded villain with the cracked white mask slowly leans in and reaches his clawed hand towards the camera while speaking the line of <Audio 1> with cold, quiet satisfaction; the mask itself does not move, his glowing purple eyes narrow, dark smoke drifts around him, the cyan streak of hair glows.",
+  "audios": [
+   "ai/refs/snd/y1.mp3"
+  ]
+ }
+}

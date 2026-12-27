@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with: {ref: vajraverse-voice}
       - run: python ai.py
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
