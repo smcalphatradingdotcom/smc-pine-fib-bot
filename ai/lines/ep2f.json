@@ -1,0 +1,30 @@
+{
+ "f1": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "ఆ రాత్రి... నాన్న ఈ లాంతరు పట్టుకుని వెళ్ళాడు. మెరుపు మెరిసింది... నాన్న తిరిగి రాలేదు.",
+    "a 15 year old Telugu village boy remembering his lost father on a quiet night: very soft, slow, sad, a lump in the throat, close to tears but holding them back, long pauses"
+   ]
+  ],
+  "wait": 3
+ },
+ "f2": {
+  "do": "voice",
+  "voices": {
+   "Arjun": "Puck"
+  },
+  "lines": [
+   [
+    "Arjun",
+    "ఆ రాత్రి... నాన్న ఈ లాంతరు పట్టుకుని వెళ్ళాడు. మెరుపు మెరిసింది... నాన్న తిరిగి రాలేదు.",
+    "a 15 year old Telugu village boy remembering his lost father on a quiet night: very soft, slow, sad, a lump in the throat, close to tears but holding them back, long pauses"
+   ]
+  ],
+  "wait": 3
+ }
+}
