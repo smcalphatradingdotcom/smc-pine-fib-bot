@@ -43,24 +43,43 @@ def voice(j,f):
         b=g("model","saaras:v3")+g("language_code","te-IN")+f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+a+f"\r\n--{q}--\r\n".encode()
         try: f.with_suffix(".txt").write_text(json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text",b,{"api-subscription-key":SA,"Content-Type":f"multipart/form-data; boundary={q}"}),timeout=90)).get("transcript") or "","utf-8")
         except Exception as e: f.with_suffix(".txt").write_text("not checked","utf-8")
-for jf in sorted(pathlib.Path(os.environ.get("JOBS","ai/jobs")).glob("*.json")):
-    o=pathlib.Path("ai/out")/jf.stem; o.mkdir(parents=True,exist_ok=True)
-    for n,j in json.loads(jf.read_text("utf-8")).items():
-        if any((o/(n+x)).exists() for x in(".png",".mp4",".wav")): continue
-        full=0
-        for k in range(200 if j['do']=='video' else 4):
-            t0=time.time()
-            try: dict(image=image,video=video,voice=voice)[j["do"]](j,o/n); log.append(f"{jf.stem}/{n} ok {time.time()-t0:.0f}s waited {full}"); break
-            except urllib.error.HTTPError as e:
-                m=e.read()[:400].decode("utf-8","replace")
-                for s in(AG,GE,SA): m=m.replace(s,"***") if s else m
-                if e.code==503 and 'queue_full' in m:
-                    full+=1; time.sleep(9); continue
-                log.append(f"{jf.stem}/{n} {e.code} {m}")
-                if k-full>4: break
-                if e.code in(429,500,502,503,504): time.sleep(35); continue
-                break
-            except Exception as e: log.append(f"{jf.stem}/{n} {type(e).__name__} {str(e)[:300]}"); break
-        else: log.append(f"{jf.stem}/{n} gave up, queue full {full} times")
-        time.sleep(j.get("wait",3))
-pathlib.Path(os.environ.get("JOBS","ai/jobs")+"_log.txt").write_text("\n".join(log),"utf-8"); print("\n".join(log))
+import subprocess, threading
+from concurrent.futures import ThreadPoolExecutor
+JD=os.environ.get("JOBS","ai/jobs"); LF=pathlib.Path(JD+"_log.txt"); lock=threading.Lock()
+def save(msg):
+    """Log a line and push finished files straight away (on GitHub only)."""
+    with lock:
+        log.append(time.strftime("%H:%M ")+msg); print(log[-1],flush=True); LF.write_text("\n".join(log),"utf-8")
+        if not os.environ.get("GITHUB_ACTIONS"): return
+        g=lambda *a:subprocess.run(["git","-c","user.name=github-actions[bot]","-c","user.email=41898282+github-actions[bot]@users.noreply.github.com",*a],capture_output=True,text=True)
+        g("add","ai/out",str(LF)); g("commit","-m",msg[:60])
+        for k in range(4):
+            g("pull","--rebase"); 
+            if g("push").returncode==0: break
+            time.sleep(4)
+def one(stem,o,n,j):
+    if any((o/(n+x)).exists() for x in(".png",".mp4",".wav")): return
+    full=0; T=time.time(); m=""
+    for k in range(400 if j["do"]=="video" else 4):
+        t0=time.time()
+        try: dict(image=image,video=video,voice=voice)[j["do"]](j,o/n); save(f"{stem}/{n} ok {t0-T:.0f}s in queue, {time.time()-t0:.0f}s work, busy {full}"); break
+        except urllib.error.HTTPError as e:
+            m=e.read()[:400].decode("utf-8","replace")
+            for s in(AG,GE,SA): m=m.replace(s,"***") if s else m
+            if e.code==503 and "queue_full" in m:
+                full+=1
+                if full in(1,60,200): save(f"{stem}/{n} queue full {full}")
+                time.sleep(9); continue
+            save(f"{stem}/{n} {e.code} {m}")
+            if k-full<4 and e.code in(429,500,502,503,504): time.sleep(35); continue
+            break
+        except Exception as e:
+            save(f"{stem}/{n} {type(e).__name__} {str(e)[:300]}")
+            if j["do"]=="video" and k-full<2: continue
+            break
+    else: save(f"{stem}/{n} gave up, queue full {full} times")
+    time.sleep(j.get("wait",3))
+with ThreadPoolExecutor(int(os.environ.get("PAR","1"))) as ex:
+    for jf in sorted(pathlib.Path(JD).glob("*.json")):
+        o=pathlib.Path("ai/out")/jf.stem; o.mkdir(parents=True,exist_ok=True)
+        for n,j in json.loads(jf.read_text("utf-8")).items(): ex.submit(one,jf.stem,o,n,j)
