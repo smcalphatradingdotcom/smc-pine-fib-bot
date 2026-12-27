@@ -11,3 +11,4 @@
 09:09 ep1a/p08 ok 1586s in queue, 613s work, busy 78
 09:09 ep1a/p11 queue full 1
 09:14 ep1a/p11 free rate limit, waiting (1)
+09:35 ep1a/p11 queue full 60
