@@ -54,7 +54,7 @@ print('chaya at',round(yt,2),'len',round(len(y)/SR,2))
 m_=rev(mus,2.2,.28);f_=rev(fx,2.4,.24);q=np.tanh((m_/np.percentile(abs(m_),99.6)*.5+f_/np.percentile(abs(f_),99.8)*.5))
 talk=json.load(open('talk.json')) if len(sys.argv)>1 and sys.argv[1]=='t' else []
 v=src+yv;env=np.abs(v).max(1);k=int(.25*SR);env=np.convolve(env,np.ones(k)/k,'same');duck=1-.6*np.clip(env/(ref*1.2),0,1)
-L=len(v);g=np.full(L,5.0);g[int(FILM*SR):]=11;g=np.convolve(g,np.ones(2400)/2400,"same");q=q[:L]*duck[:L,None]*ref*g[:,None];mix=(v+q)[:int(D*SR)];mix[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
+L=len(v);g=np.full(L,5.0);g[int(FILM*SR):]=7;g=np.convolve(g,np.ones(2400)/2400,"same");q=q[:L]*duck[:L,None]*ref*g[:,None];mix=(v+q)[:int(D*SR)];mix[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
 sf.write('raw.wav',mix/max(1,abs(mix).max()),SR)
 db=lambda z:round(20*np.log10(lvl(z)+1e-6),1)
 for s in range(0,int(D),4):a,b=s*SR,(s+4)*SR;print(s,'film',db(v[a:b]),'music',db(q[a:b]),end=' | ')
