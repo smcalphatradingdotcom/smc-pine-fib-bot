@@ -1,0 +1,57 @@
+{
+ "p01b": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p01b.jpg"
+  ],
+  "audios": [
+   "ai/refs/snd/a1.mp3"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles. Continue exactly the scene, framing and characters of <Picture 1>. The boy looks at his little sister and teases her with the line of <Audio 1>, lips moving exactly in sync with <Audio 1>, one eyebrow lifting, playful smile, small shrug. The girl, seen from behind, tilts her head, silent."
+ },
+ "p02": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 4,
+  "images": [
+   "ai/refs/p02.jpg"
+  ],
+  "audios": [
+   "ai/refs/snd/a2.mp3"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles. Continue exactly the scene, framing and characters of <Picture 1>. A blinding lightning flash. The boy screams the line of <Audio 1> in terror, lips moving exactly in sync with <Audio 1>, jumps and clings to his little sister, eyes squeezed shut. She flinches and blinks, surprised, mouth closed. White-blue light flickers, palm leaves shake."
+ },
+ "p03": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 5,
+  "images": [
+   "ai/refs/p03.jpg"
+  ],
+  "audios": [
+   "ai/refs/snd/c2.mp3"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles. Continue exactly the scene, framing and characters of <Picture 1>. The little girl laughs so hard that she bends forward holding her belly, then looks up and teases her brother with the line of <Audio 1>, lips moving exactly in sync with <Audio 1>. The boy behind her is embarrassed, mouth closed, looks away."
+ },
+ "p04": {
+  "do": "video",
+  "mode": "reference",
+  "seconds": 6,
+  "images": [
+   "ai/refs/p04.jpg"
+  ],
+  "audios": [
+   "ai/refs/snd/a3.mp3"
+  ],
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles. Continue exactly the scene, framing and characters of <Picture 1>. The boy hugs his arms, shivering, glances nervously at the sky and speaks the line of <Audio 1> pretending to be brave, lips moving exactly in sync with <Audio 1>. The girl behind him giggles silently, mouth closed."
+ },
+ "p13": {
+  "do": "video",
+  "mode": "keyframe",
+  "seconds": 4,
+  "first_frame": "ai/refs/p13.jpg",
+  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles. The boy sprints at full speed across the village yard towards his little sister on the ground, dust flying, while a blazing cyan comet falls from the sky towards her. Fast tracking camera."
+ }
+}

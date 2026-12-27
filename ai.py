@@ -61,5 +61,6 @@ for jf in sorted(pathlib.Path(os.environ.get("JOBS","ai/jobs")).glob("*.json")):
                 if e.code in(429,500,502,503,504): time.sleep(35); continue
                 break
             except Exception as e: log.append(f"{jf.stem}/{n} {type(e).__name__} {str(e)[:300]}"); break
+        else: log.append(f"{jf.stem}/{n} gave up, queue full {full} times")
         time.sleep(j.get("wait",3))
 pathlib.Path(os.environ.get("JOBS","ai/jobs")+"_log.txt").write_text("\n".join(log),"utf-8"); print("\n".join(log))
