@@ -5,3 +5,4 @@
 07:45 ep1a/p05 gave up, queue full 399 times
 07:45 ep1a/p07 queue full 1
 08:05 ep1a/p07 queue full 60
+08:32 ep1a/p07 ok 2173s in queue, 652s work, busy 107
