@@ -5,3 +5,4 @@
 14:42 ep2look/k8 ok 0s in queue, 14s work, busy 0
 14:42 ep2look/k9 ok 0s in queue, 16s work, busy 0
 14:42 stars/p13 queue full 1
+15:02 stars/p13 queue full 60
