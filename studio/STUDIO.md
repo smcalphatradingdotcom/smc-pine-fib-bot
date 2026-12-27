@@ -37,3 +37,10 @@ Setup: `npm i three@0.170.0` then `ln -s node_modules/three three`; `pip install
 8. Check the finished file: stills from every scene, 1 frame per shot, mouth open/closed at voice peaks, duration, <5 Mbps, < 90 MB. Fix and re-render only the 60-frame segments that changed.
 9. Commit epNN sources, reels/vajraverse-epNN.mp4, and add it to queue.json with status "waiting_ok". Send the user the mp4 and the cover, ask for ok. When they say ok, set status "approved" and push. Never set "approved" without the user's own ok.
 queue.json statuses: waiting_ok -> approved -> posted.
+
+## 27 Dec: Episode 1 now has an elevation intro (user asked: story felt too fast, no introduction)
+- Intro (Flow clip "Camera approaches glowing crystal", 30 s, one unbroken take, /edit/02720757-817a-4121-979b-a434d4f1d3ff): seven worlds + Vajram -> Chayasura reaches for it -> it blazes, vision of a caped hero catching lightning -> through the light, down over the village -> Arjun and Chinni on the cot. Goes to ai/flow/ep1/m0.mp4.
+- Voices added in the mix (studio/flow/film1.py): intro1/y1-y3 (Chayasura), ai/out/intro1/v_Gacrux (Vajram).
+- Episode 1 = m0 + m1 + m2 up to the open portal (30.12 s of m2), about 90 s + end card. Render: film1.py then render1.py.
+- Episode 2 "మెరుపు పుట్టిన క్షణం" starts with the rest of m2 (Airu's entry) + m3 (Chayasura), then new scenes: shadow soldiers, Arjun becomes Vajran, Chinni is taken.
+- Slower pace: one story beat per 10 s, open every episode with a strong picture.
