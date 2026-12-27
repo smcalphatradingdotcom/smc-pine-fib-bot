@@ -1,0 +1,26 @@
+Kaggle CLI 2.2.6
+USER/vajraverse-ep2a has status "KernelWorkerStatus.QUEUED"
+usage: kaggle kernels [-h]
+                      {list,files,get,init,push,pull,output,status,logs,update,delete,topics}
+                      ...
+
+options:
+  -h, --help            show this help message and exit
+
+commands:
+  {list,files,get,init,push,pull,output,status,logs,update,delete,topics}
+    list                List available kernels. By default, shows 20 results sorted by hotness
+    files               List kernel output files
+    init                Initialize metadata file for a kernel
+    push (update)       Push new code to a kernel and run the kernel
+    pull (get)          Pull down code from a kernel
+    output              Get data output from the latest kernel run
+    status              Display the status of the latest kernel run
+    logs                Print the execution logs from the latest kernel run
+    delete              Delete a kernel
+    topics              List discussion topics for a kernel
+The log is empty. A queued or running session has no saved log yet; to stream it, run: kaggle kernels logs USER/vajraverse-ep2a -f
+
+total 8
+drwxr-xr-x  2 runner runner 4096 Dec 27 16:27 .
+drwxrwxrwt 12 root   root   4096 Dec 27 16:27 ..
