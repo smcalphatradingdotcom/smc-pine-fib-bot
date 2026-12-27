@@ -1,3 +1,4 @@
 10:40 chk1/mix1 ok 0s in queue, 2s work, busy 0
 10:40 chk1/mix2 ok 0s in queue, 2s work, busy 0
 10:40 chk1/mix3 ok 0s in queue, 2s work, busy 0
+10:40 chk1/mix4 ok 0s in queue, 2s work, busy 0
