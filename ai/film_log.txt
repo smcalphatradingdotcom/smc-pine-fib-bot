@@ -1,3 +1,4 @@
 02:51 ep2/s6 queue full 1
 03:11 ep2/s6 queue full 60
 03:58 ep2/s6 queue full 200
+05:01 ep2/s6 ok 7298s in queue, 511s work, busy 359
