@@ -1,0 +1,385 @@
+"""SMC Alpha Trading - Market analysis reel for Tue 29 Dec 2026 (data: last session Mon 28 Dec), lesson look.
+python render.py <voice_dir> <out.mp4> [--sheet sheet.jpg]"""
+import json, math, subprocess, sys, wave, pathlib
+import numpy as np, cairocffi as cairo
+from PIL import Image, ImageDraw, ImageFont
+
+W, H, FPS = 1080, 1920, 30
+FONT = str(pathlib.Path.home() / ".fonts/BalooTammudu2.ttf")
+def hexc(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+BG, DARK, RED, GREEN, COIN = map(hexc, ["#f5e4c1", "#2d1711", "#c9301f", "#1e7447", "#efa41e"])
+FACE, HAIR, NECK, EYEW, MOUTH, CREAM = map(hexc, ["#a3653f", "#2a140e", "#6e3e25", "#fff8ec", "#581410", "#f5e4c1"])
+LINE = hexc("#d9c6a0")
+LESSON = "Market Analysis · 29 Dec"
+
+_fc = {}
+def font(size, wt="ExtraBold"):
+    k = (size, wt)
+    if k not in _fc:
+        f = ImageFont.truetype(FONT, size, layout_engine=ImageFont.Layout.RAQM)
+        f.set_variation_by_name(wt); _fc[k] = f
+    return _fc[k]
+
+_tc = {}
+def text_surface(txt, size, color, wt="ExtraBold"):
+    k = (txt, size, color, wt)
+    if k in _tc: return _tc[k]
+    f = font(size, wt)
+    l, t, r, b = f.getbbox(txt)
+    im = Image.new("RGBA", (r - l + 8, b - t + 8), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((4 - l, 4 - t), txt, font=f, fill=tuple(int(c * 255) for c in color) + (255,))
+    a = np.asarray(im).astype(np.uint16)
+    pm = a.copy(); pm[..., :3] = a[..., :3] * a[..., 3:4] // 255
+    bgra = np.ascontiguousarray(pm[..., [2, 1, 0, 3]].astype(np.uint8))
+    s = cairo.ImageSurface.create_for_data(memoryview(bgra.reshape(-1)), cairo.FORMAT_ARGB32, im.width, im.height, im.width * 4)
+    _tc[k] = (s, im.width, im.height, bgra)
+    return _tc[k]
+
+def draw_text(cr, txt, size, color, cx, cy, alpha=1.0, scale=1.0, wt="ExtraBold", anchor="c"):
+    s, w, h, _ = text_surface(txt, size, color, wt)
+    cr.save(); cr.translate(cx, cy); cr.scale(scale, scale)
+    x = -w / 2 if anchor == "c" else (0 if anchor == "l" else -w)
+    cr.set_source_surface(s, x, -h / 2); cr.paint_with_alpha(alpha); cr.restore()
+    return w, h
+
+def rrect(cr, x, y, w, h, r):
+    cr.new_sub_path(); cr.arc(x + w - r, y + r, r, -math.pi / 2, 0); cr.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    cr.arc(x + r, y + h - r, r, math.pi / 2, math.pi); cr.arc(x + r, y + r, r, math.pi, 1.5 * math.pi); cr.close_path()
+
+def col(cr, c, a=1.0): cr.set_source_rgba(*c, a)
+def ease(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
+def pop(t, d=0.35):
+    t = min(max(t / d, 0), 1)
+    return 1 + 0.12 * math.sin(t * math.pi) if t < 1 else 1.0
+
+def header(cr):
+    w, h = text_surface(LESSON, 36, CREAM)[1:3]
+    rrect(cr, 70, 236, w + 44, 76, 38); col(cr, DARK); cr.fill()
+    draw_text(cr, LESSON, 36, CREAM, 70 + 22 + w / 2, 274)
+    draw_text(cr, "SMC Alpha Trading", 36, DARK, 1010, 276, anchor="r")
+
+def caption(cr, txt, t):
+    w, h = text_surface(txt, 54, CREAM)[1:3]
+    bw = min(w + 90, 980); x = (W - bw) / 2; a = ease(t / 0.2)
+    rrect(cr, x, 1392, bw, 112, 30); col(cr, DARK, a); cr.fill()
+    sc = min(1.0, (bw - 70) / w)
+    draw_text(cr, txt, 54, CREAM, W / 2, 1450, alpha=a, scale=sc)
+
+def title(cr, lines, t):
+    ys = [470, 650] if len(lines) == 2 else [520]
+    for i, ((txt, c, size), y) in enumerate(zip(lines, ys)):
+        tt = t - 0.08 * i
+        w = text_surface(txt, size, c)[1]
+        sc = min(1.0, 960 / w) * (pop(tt) if tt > 0 else 0.9)
+        draw_text(cr, txt, size, c, W / 2, y, alpha=ease(tt / 0.2), scale=sc)
+
+def disclaimer(cr):
+    draw_text(cr, "నేర్చుకోవడానికి మాత్రమే. పెట్టుబడి సలహా కాదు.", 32, DARK, W / 2, 1318, wt="SemiBold")
+    draw_text(cr, "We are not SEBI registered analysts.", 32, DARK, W / 2, 1358, wt="SemiBold")
+
+# ---------------------------------------------------------------- character
+def person(cr, cx, cy, s=1.0, mood="smile", shirt=GREEN, t=0.0, hands=False):
+    cr.save(); cr.translate(cx, cy + 4 * math.sin(t * 2.2)); cr.scale(s, s)
+    # shoulders
+    cr.save(); cr.translate(0, 340); cr.scale(1, 0.56); cr.arc(0, 0, 276, math.pi, 2 * math.pi); cr.restore()
+    col(cr, shirt); cr.fill()
+    cr.rectangle(-60, 180, 120, 34); col(cr, NECK); cr.fill()
+    for ex in (-218, 218): cr.arc(ex, 28, 38, 0, 2 * math.pi); col(cr, FACE); cr.fill()
+    cr.arc(0, 15, 185, 0, 2 * math.pi); col(cr, FACE); cr.fill()
+    # hair
+    cr.save(); cr.arc(0, 0, 195, math.pi * 1.02, math.pi * 1.98); cr.line_to(190, -20)
+    cr.curve_to(120, -95, -120, -95, -192, -30); cr.close_path(); col(cr, HAIR); cr.fill(); cr.restore()
+    blink = (t % 3.1) > 2.95
+    for ex in (-70, 70):
+        if blink:
+            cr.set_line_width(10); cr.move_to(ex - 30, 0); cr.line_to(ex + 30, 0); col(cr, HAIR); cr.stroke(); continue
+        r = 50 if mood == "wow" else 46
+        cr.arc(ex, 0, r, 0, 2 * math.pi); col(cr, EYEW); cr.fill()
+        px = ex + (12 if mood == "think" else 0); py = -12 if mood == "think" else (8 if mood == "sad" else 0)
+        cr.arc(px, py, 18, 0, 2 * math.pi); col(cr, HAIR); cr.fill()
+    if mood in ("sad", "worry"):
+        cr.set_line_width(9); col(cr, HAIR)
+        for sx in (-1, 1): cr.move_to(sx * 40, -70); cr.line_to(sx * 105, -52 if mood == "sad" else -85); cr.stroke()
+    col(cr, MOUTH)
+    if mood == "wow":
+        cr.save(); cr.translate(0, 95); cr.scale(1, 1.35); cr.arc(0, 0, 36, 0, 2 * math.pi); cr.restore(); cr.fill()
+    elif mood in ("smile", "happy"):
+        cr.move_to(-62, 80); cr.curve_to(-40, 150 if mood == "happy" else 128, 40, 150 if mood == "happy" else 128, 62, 80)
+        cr.close_path(); cr.fill()
+        if mood == "happy":
+            cr.move_to(-50, 82); cr.line_to(50, 82); cr.line_to(46, 96); cr.line_to(-46, 96); cr.close_path(); col(cr, EYEW); cr.fill()
+    elif mood in ("sad", "worry"):
+        cr.set_line_width(11); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.move_to(-45, 118); cr.curve_to(-20, 92, 20, 92, 45, 118); cr.stroke()
+    elif mood == "think":
+        cr.set_line_width(11); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.move_to(-30, 105); cr.line_to(35, 98); cr.stroke()
+    if hands:
+        col(cr, FACE); cr.move_to(-30, 330); cr.line_to(0, 210); cr.line_to(30, 330); cr.close_path(); cr.fill()
+        cr.set_line_width(5); col(cr, NECK); cr.move_to(0, 215); cr.line_to(0, 328); cr.stroke()
+    cr.restore()
+
+def heart(cr, x, y, s, a):
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    cr.move_to(0, 10); cr.curve_to(-30, -12, -12, -34, 0, -16); cr.curve_to(12, -34, 30, -12, 0, 10)
+    col(cr, RED, a); cr.fill(); cr.restore()
+
+def building(cr, x, y, w, h, c, a=1.0):
+    rrect(cr, x, y, w, h, 6); col(cr, c, a); cr.fill()
+    for r in range(3):
+        for k in range(2):
+            cr.rectangle(x + w * (0.2 + 0.4 * k), y + h * (0.15 + 0.27 * r), w * 0.22, h * 0.14); col(cr, CREAM, a); cr.fill()
+
+def chart(cr, pts, color, frac, x0=150, x1=930, y0=900, y1=1220, face=None, t=0):
+    for k in range(4):
+        yy = y0 + (y1 - y0) * k / 3; cr.move_to(x0, yy); cr.line_to(x1, yy)
+    cr.set_line_width(2); col(cr, LINE); cr.stroke()
+    n = len(pts) - 1; upto = frac * n
+    cr.set_line_width(12); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.set_line_cap(cairo.LINE_CAP_ROUND)
+    P = [(x0 + (x1 - x0) * i / n, y1 - (y1 - y0) * v) for i, v in enumerate(pts)]
+    cr.move_to(*P[0]); last = P[0]
+    for i in range(1, n + 1):
+        if i <= upto: cr.line_to(*P[i]); last = P[i]
+        else:
+            f = upto - (i - 1)
+            if f > 0: last = (P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f); cr.line_to(*last)
+            break
+    col(cr, color); cr.stroke()
+    if face: person(cr, last[0] + 20, last[1] - 40, 0.22, face, GREEN if face == "happy" else RED, t)
+
+def basket(cr, cx, y, fill_n, label=None, a=1.0, t=0):
+    # balls inside (drawn first, peeking out of the top)
+    rng = np.random.default_rng(3)
+    for i in range(int(fill_n)):
+        bx = cx - 210 + (i % 10) * 46 + rng.uniform(-6, 6); by = y + 30 - (i // 10) * 40 + rng.uniform(-5, 5)
+        cr.arc(bx, by, 20, 0, 2 * math.pi); col(cr, [COIN, GREEN, RED][i % 3], a); cr.fill()
+    cr.move_to(cx - 290, y); cr.line_to(cx + 290, y); cr.line_to(cx + 230, y + 260); cr.line_to(cx - 230, y + 260); cr.close_path()
+    col(cr, hexc("#8a5a33"), a); cr.fill()
+    cr.set_line_width(6); col(cr, hexc("#6b4224"), a)
+    for k in range(1, 4): yy = y + 65 * k; cr.move_to(cx - 290 + 15 * k, yy); cr.line_to(cx + 290 - 15 * k, yy); cr.stroke()
+    rrect(cr, cx - 300, y - 22, 600, 34, 17); col(cr, hexc("#6b4224"), a); cr.fill()
+    if label:
+        rrect(cr, cx - 170, y + 80, 340, 100, 22); col(cr, GREEN, a); cr.fill()
+        draw_text(cr, label, 66, CREAM, cx, y + 132, alpha=a)
+
+def card(cr, x, y, w, h, fill, lines, a=1.0, s=1.0):
+    cr.save(); cr.translate(x + w / 2, y + h / 2); cr.scale(s, s)
+    rrect(cr, -w / 2, -h / 2, w, h, 26); col(cr, fill, a); cr.fill()
+    rrect(cr, -w / 2, -h / 2, w, h, 26); cr.set_line_width(6); col(cr, DARK, a); cr.stroke()
+    ys = np.linspace(-h / 2 + h / (len(lines) + 1), h / 2 - h / (len(lines) + 1), len(lines))
+    for (txt, size, c), yy in zip(lines, ys): draw_text(cr, txt, size, c, 0, yy, alpha=a)
+    cr.restore()
+
+# ---------------------------------------------------------------- scenes
+def scoreboard(cr, x, y, w, h, score, a=1.0, label="TEAM SCORE"):
+    rrect(cr, x, y, w, h, 26); col(cr, DARK, a); cr.fill()
+    draw_text(cr, label, 40, COIN, x + w / 2, y + 55, alpha=a)
+    draw_text(cr, score, 110, CREAM, x + w / 2, y + h / 2 + 35, alpha=a)
+
+def arrow(cr, x, y, up, c, a=1.0, s=1.0):
+    cr.save(); cr.translate(x, y); cr.scale(s, s if up else -s)
+    cr.move_to(0, -90); cr.line_to(70, -10); cr.line_to(28, -10); cr.line_to(28, 80); cr.line_to(-28, 80); cr.line_to(-28, -10); cr.line_to(-70, -10)
+    cr.close_path(); col(cr, c, a); cr.fill(); cr.restore()
+
+
+
+MK = json.loads((pathlib.Path(__file__).resolve().parent.parent / "morning/data/market.json").read_text())
+ND = MK["nifty"][-12:]                                         # last 12 daily candles, ends Mon 28 Dec
+LAST = [r for r in MK["n15"] if r[0].startswith("2026-12-28")]  # 15-min bars of 28 Dec
+
+def candles(cr, rows, x0, x1, y0, y1, lo, hi, frac=1.0, a=1.0):
+    n = len(rows); w = (x1 - x0) / n
+    Y = lambda v: y1 - (y1 - y0) * (v - lo) / (hi - lo)
+    for i, r in enumerate(rows[:max(1, int(round(frac * n)))]):
+        o, h, l, c = r[1:5]; x = x0 + w * (i + 0.5); up = c >= o
+        cr.set_line_width(4); col(cr, GREEN if up else RED, a); cr.move_to(x, Y(h)); cr.line_to(x, Y(l)); cr.stroke()
+        top, bot = Y(max(o, c)), Y(min(o, c)); cr.rectangle(x - w * 0.32, top, w * 0.64, max(4, bot - top)); cr.fill()
+    return Y
+
+def level(cr, Y, v, x0, x1, c, label, a=1.0, lx=None):
+    y = Y(v); cr.set_line_width(5); cr.set_dash([18, 12]); col(cr, c, a); cr.move_to(x0, y); cr.line_to(x1, y); cr.stroke(); cr.set_dash([])
+    w = text_surface(label, 38, CREAM)[1]; lx = x1 - w - 30 if lx is None else lx
+    rrect(cr, lx - 6, y - 30, w + 24, 60, 30); col(cr, c, a); cr.fill(); draw_text(cr, label, 38, CREAM, lx + w / 2 + 6, y, alpha=a)
+
+def frame_box(cr, a=1.0):
+    rrect(cr, 90, 790, 900, 500, 26); col(cr, EYEW, a); cr.fill()
+    rrect(cr, 90, 790, 900, 500, 26); cr.set_line_width(5); col(cr, LINE, a); cr.stroke()
+
+def v00(cr, t):
+    person(cr, 320, 1010, 0.62, "think", GREEN, t)
+    tt = t - 0.3
+    if tt > 0: card(cr, 590, 830, 380, 320, EYEW, [("Tuesday", 64, DARK), ("29 Dec", 84, RED), ("Market?", 50, GREEN)], ease(tt / 0.2), pop(tt))
+
+def v01(cr, t):
+    frame_box(cr)
+    Y = candles(cr, ND, 130, 800, 830, 1250, 25100, 26100, ease(t / 1.5))
+    if t > 1.5:
+        a = ease((t - 1.5) / 0.2); y = Y(ND[-1][4])
+        rrect(cr, 790, y - 34, 190, 68, 34); col(cr, GREEN, a); cr.fill(); draw_text(cr, "25,390", 40, CREAM, 885, y, alpha=a, scale=pop(t - 1.5))
+
+def v02(cr, t):
+    frame_box(cr)
+    lo = min(r[3] for r in LAST) - 20; hi = max(r[2] for r in LAST) + 20
+    Y = candles(cr, LAST, 130, 760, 840, 1240, lo, hi, ease(t / 1.4))
+    draw_text(cr, "28 Dec · 15 min", 34, DARK, 300, 822, wt="Bold")
+    if t > 1.4:
+        a = ease((t - 1.4) / 0.2); lowv = min(r[3] for r in LAST)
+        level(cr, Y, lowv, 130, 960, RED, "Low ~25,160", a)
+        arrow(cr, 880, 1000, True, GREEN, a, 0.35)
+
+def v03(cr, t):
+    tt = t - 0.1
+    if tt > 0: card(cr, 100, 840, 420, 340, EYEW, [("FII", 72, DARK), ("−₹9,679 Cr", 66, RED), ("అమ్మకం", 44, RED)], ease(tt / 0.2), pop(tt))
+    tt = t - 3.2
+    if tt > 0:
+        card(cr, 560, 840, 420, 340, EYEW, [("DII", 72, DARK), ("+₹13,207 Cr", 62, GREEN), ("కొనుగోలు", 44, GREEN)], ease(tt / 0.2), pop(tt))
+
+def v04(cr, t):
+    for i, (nm, k, d0) in enumerate([("Dow", "dow", 0.3), ("Hang Seng", "hangseng", 2.6)]):
+        tt = t - d0
+        if tt <= 0: continue
+        r = MK[k]; c, p = r[-1][4], r[-2][4]; ch = (c / p - 1) * 100; cc = GREEN if ch >= 0 else RED
+        card(cr, 100 + 460 * i, 840, 420, 340, EYEW, [(nm, 60, DARK), (f"{c:,.0f}", 72, cc), (f"{ch:+.2f}%", 50, cc)], ease(tt / 0.2), pop(tt))
+
+def barrel(cr, x, y, s, a=1.0):
+    cr.save(); cr.translate(x, y); cr.scale(s, s)
+    rrect(cr, -90, -120, 180, 240, 30); col(cr, DARK, a); cr.fill()
+    cr.set_line_width(10); col(cr, COIN, a)
+    for yy in (-60, 60): cr.move_to(-90, yy); cr.line_to(90, yy); cr.stroke()
+    cr.restore()
+
+def v05(cr, t):
+    barrel(cr, 250, 1030, 1.1)
+    k = ease((t - 0.4) / 1.4); v = 90.8 + (88.6 - 90.8) * k
+    card(cr, 460, 860, 520, 300, EYEW, [("Brent Crude", 52, DARK), (f"${v:.1f}", 96, GREEN if k > 0.5 else DARK)], 1.0)
+    if t > 1.8: arrow(cr, 900, 1080, False, GREEN, ease((t - 1.8) / 0.2), 0.35)
+
+def v06(cr, t):
+    tt = t - 0.2
+    if tt > 0: card(cr, 240, 840, 600, 360, EYEW, [("$1 =", 70, DARK), ("₹93.5", 120, RED)], ease(tt / 0.2), pop(tt))
+    person(cr, 900, 1220, 0.2, "worry", RED, t)
+
+def v07(cr, t):
+    cx, cy, r = 540, 1170, 300
+    cr.set_line_width(60)
+    for a0, a1, c in [(math.pi, math.pi * 1.33, GREEN), (math.pi * 1.33, math.pi * 1.66, COIN), (math.pi * 1.66, math.pi * 2, RED)]:
+        cr.arc(cx, cy, r, a0, a1); col(cr, c); cr.stroke()
+    v = MK["vix"][-1][4]; frac = ease(t / 1.0) * min(1, v / 36)
+    ang = math.pi + math.pi * frac
+    cr.set_line_width(14); cr.set_line_cap(cairo.LINE_CAP_ROUND); col(cr, DARK)
+    cr.move_to(cx, cy); cr.line_to(cx + (r - 70) * math.cos(ang), cy + (r - 70) * math.sin(ang)); cr.stroke()
+    cr.arc(cx, cy, 24, 0, math.tau); cr.fill()
+    draw_text(cr, f"VIX {v:.1f}", 64, DARK, cx, cy + 75)
+    draw_text(cr, "భయం తక్కువ", 40, GREEN, cx - 300, cy + 140)
+
+def v08(cr, t):
+    person(cr, 320, 1020, 0.65, "happy", GREEN, t)
+    tt = t - 0.2
+    if tt > 0: card(cr, 590, 860, 380, 260, COIN, [("Key", 60, DARK), ("Levels", 80, DARK)], ease(tt / 0.2), pop(tt))
+
+def v09(cr, t):
+    frame_box(cr)
+    Y = candles(cr, ND, 130, 760, 830, 1250, 25000, 26100)
+    level(cr, Y, 25250, 120, 960, GREEN, "25,250", ease((t - 0.3) / 0.3))
+    if t > 2.5:
+        cr.set_line_width(7); col(cr, GREEN, ease((t - 2.5) / 0.2))
+        for i in (len(ND) - 4, len(ND) - 2):  # 22 Dec, 24 Dec lows
+            x = 130 + (630 / len(ND)) * (i + 0.5); cr.arc(x, Y(min(ND[i][3], 25260)) + 20, 30, 0, math.tau); cr.stroke()
+
+def v10(cr, t):
+    frame_box(cr)
+    Y = candles(cr, ND, 130, 760, 830, 1250, 25000, 26100)
+    level(cr, Y, 25250, 120, 960, GREEN, "25,250", 0.35)
+    level(cr, Y, 25150, 120, 960, GREEN, "25,150", ease((t - 0.8) / 0.3))
+    if t > 0.3: arrow(cr, 860, 1110, False, RED, ease((t - 0.3) / 0.2), 0.3)
+
+def v11(cr, t):
+    frame_box(cr)
+    Y = candles(cr, ND, 130, 760, 830, 1250, 25000, 26100)
+    level(cr, Y, 25250, 120, 960, GREEN, "25,250", 0.35)
+    level(cr, Y, 25500, 120, 960, RED, "25,500", ease((t - 0.3) / 0.3))
+    if t > 2.3: arrow(cr, 860, 990, True, GREEN, ease((t - 2.3) / 0.2), 0.3)
+
+def v12(cr, t):
+    tt = t - 0.1
+    if tt > 0: card(cr, 100, 840, 420, 340, EYEW, [("Tuesday", 50, DARK), ("Monthly", 66, DARK), ("Expiry", 66, RED)], ease(tt / 0.2), pop(tt))
+    tt = t - 2.4
+    if tt > 0: card(cr, 560, 840, 420, 340, RED, [("Stop-loss", 70, CREAM), ("తప్పనిసరి!", 60, CREAM)], ease(tt / 0.2), pop(tt))
+
+def v13(cr, t):
+    tt = t - 0.1
+    if tt > 0: card(cr, 200, 820, 680, 340, EYEW, [("Education Only", 70, DARK), ("Buy / Sell సలహా కాదు", 56, RED)], ease(tt / 0.2), pop(tt))
+    disclaimer(cr)
+
+def v14(cr, t):
+    a = ease(t / 0.3)
+    rrect(cr, 215, 790, 650, 170, 30); col(cr, GREEN, a); cr.fill()
+    draw_text(cr, "SMC Alpha Trading", 66, CREAM, 540, 850, alpha=a); draw_text(cr, "page", 44, COIN, 540, 912, alpha=a)
+    person(cr, 540, 1085, 0.55, "happy", RED, t, hands=True)
+    for i, (x, y) in enumerate([(220, 1020), (860, 1000), (300, 1180), (800, 1160), (180, 1120), (900, 1100)]):
+        heart(cr, x, y - 20 * ((t * 0.8 + i * 0.3) % 1), 1.0 + 0.2 * math.sin(t * 5 + i), 0.85)
+    disclaimer(cr)
+
+T = lambda txt, c=DARK, size=110: (txt, c, size)
+SCENES = [
+    ([T("రేపటి Market", DARK, 120), T("ఎలా ఉండొచ్చు?", RED, 120)], "Tuesday 29 Dec · Market Analysis", v00),
+    ([T("Nifty Close", DARK, 120), T("25,390", GREEN, 140)], "Monday +110 points (+0.44%)", v01),
+    ([T("Low నుంచి", DARK, 120), T("Recovery", GREEN, 130)], "Day high దగ్గర close", v02),
+    ([T("FII అమ్మకం", RED, 110), T("DII కొనుగోలు", GREEN, 110)], "గత 5 sessions · 18–24 Dec", v03),
+    ([T("US ↑", GREEN, 120), T("Asia ↓", RED, 120)], "US: 24 Dec · Asia: 28 Dec", v04),
+    ([T("Crude Oil", DARK, 120), T("తగ్గింది ↓", GREEN, 120)], "Brent ~$88.6 · మనకి మంచిది", v05),
+    ([T("Rupee", DARK, 120), T("బలహీనం", RED, 120)], "1 Dollar ≈ ₹93.5", v06),
+    ([T("India VIX", DARK, 120), T("~13", GREEN, 140)], "Market లో భయం ఇంకా తక్కువ", v07),
+    ([T("ముఖ్యమైన", DARK, 120), T("Levels", GREEN, 140)], "ఇప్పుడు levels చూద్దాం!", v08),
+    ([T("Support", GREEN, 130), T("25,250", DARK, 130)], "22 & 24 Dec · Nifty ఇక్కడ ఆగింది", v09),
+    ([T("Break అయితే?", RED, 110), T("25,150", DARK, 130)], "తర్వాతి support · Monday day low", v10),
+    ([T("Resistance", RED, 120), T("25,500", DARK, 130)], "పైన నిలబడితే market బలపడొచ్చు", v11),
+    ([T("జాగ్రత్త!", RED, 150)], "Monthly expiry · Stop-loss తప్పనిసరి", v12),
+    ([T("నేర్చుకోవడానికి", DARK, 110), T("మాత్రమే", RED, 120)], "Buy / Sell సలహా కాదు", v13),
+    ([T("Follow అవ్వండి", GREEN, 120)], "page ని Follow అవ్వండి!", v14),
+]
+
+def wav_len(p):
+    with wave.open(str(p)) as w: return w.getnframes() / w.getframerate()
+
+def main():
+    vdir = pathlib.Path(sys.argv[1]); out = sys.argv[2]; sheet = "--sheet" in sys.argv
+    files = json.loads((vdir / "files.json").read_text())       # one wav per scene, in order
+    LEAD, GAP, TAIL = 0.25, 0.22, 0.8
+    durs = [wav_len(vdir / f) for f in files]
+    starts, t0 = [], LEAD
+    for d in durs: starts.append(t0); t0 += d + GAP
+    total = t0 + TAIL
+    bounds = [0] + [s + d + GAP for s, d in zip(starts, durs)]; bounds[-1] = total
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(surf)
+    def frame(t):
+        i = max(k for k in range(len(SCENES)) if bounds[k] <= t) if t < bounds[-1] else len(SCENES) - 1
+        i = min(i, len(SCENES) - 1); lt = t - bounds[i]
+        col(cr, BG); cr.paint(); header(cr)
+        tl, cap, fn = SCENES[i]
+        title(cr, tl, lt); fn(cr, lt); caption(cr, cap, lt)
+        surf.flush()
+        return np.ndarray((H, W, 4), np.uint8, surf.get_data())[..., [2, 1, 0]]
+    if sheet:
+        import cv2
+        tiles = []
+        for b0, b1 in zip(bounds[:-1], bounds[1:]):
+            for tt in (b0 + 0.12, b0 + min(1.6, (b1 - b0) * 0.9)):
+                tiles.append(cv2.resize(np.ascontiguousarray(frame(tt)), (270, 480), interpolation=cv2.INTER_AREA))
+        rows = [np.hstack(tiles[k:k + 7] + [np.zeros_like(tiles[0])] * (7 - len(tiles[k:k + 7]))) for k in range(0, len(tiles), 7)]
+        cv2.imwrite(out, cv2.cvtColor(np.vstack(rows), cv2.COLOR_RGB2BGR)); print("sheet", out, total); return
+    # audio track
+    sr = 48000; audio = np.zeros(int(total * sr) + sr, np.int16)
+    for s, f in zip(starts, files):
+        with wave.open(str(vdir / f)) as w:
+            assert w.getframerate() == sr and w.getnchannels() == 1
+            a = np.frombuffer(w.readframes(w.getnframes()), np.int16); k = int(s * sr); audio[k:k + len(a)] = a
+    with wave.open("/tmp/mkt_audio.wav", "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(audio[:int(total * sr)].tobytes())
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                          "-i", "/tmp/mkt_audio.wav", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                          "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for n in range(int(total * FPS)):
+        p.stdin.write(np.ascontiguousarray(frame(n / FPS)).tobytes())
+    p.stdin.close(); p.wait(); print("video", out, round(total, 1), "s")
+
+if __name__ == "__main__":
+    main()
