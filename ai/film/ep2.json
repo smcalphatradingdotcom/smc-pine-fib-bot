@@ -8,42 +8,6 @@
   ],
   "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. Time has stopped: the dry leaves hang motionless in the air and never fall. The hooded man with the cracked white mask sits calmly on the rope cot; very slowly he turns his head from the lantern to the boy, his purple eyes glow brighter, his smoky cloak drifts. The boy, seen from behind, takes one small careful step back. Slow camera push-in, silent suspense. Nobody speaks, the mask never moves."
  },
- "s5": {
-  "do": "video",
-  "mode": "reference",
-  "seconds": 11,
-  "images": [
-   "ai/refs/ep2_n4.jpg"
-  ],
-  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. Quiet and sad. The boy looks at the lantern and speaks softly in Telugu with <Audio 1>, lips in sync, pauses, swallows, eyes shining, on the last words he looks down. The girl listens with closed mouth, looks up at him and holds his arm tighter. The lantern flame flickers. Very slow camera push-in.",
-  "audios": [
-   "ai/refs/snd/f1.mp3"
-  ]
- },
- "s1": {
-  "do": "video",
-  "mode": "reference",
-  "seconds": 7,
-  "images": [
-   "ai/refs/ep2_n1.jpg"
-  ],
-  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. The boy stares at the small spark of cyan light dancing above his palm and speaks in Telugu with <Audio 1>, stunned, lips in sync, slowly turning his hand. The girl keeps her mouth closed, eyes wide, looks from the spark to his hair.",
-  "audios": [
-   "ai/refs/snd/e2a1.mp3"
-  ]
- },
- "s3": {
-  "do": "video",
-  "mode": "reference",
-  "seconds": 6,
-  "images": [
-   "ai/refs/ep2_n2.jpg"
-  ],
-  "prompt": "Big-budget 3D animated family movie. Lifelike character animation with weight, anticipation, follow-through, breathing, blinking, hair and cloth reacting. No text, no subtitles, no extra people. Continue exactly the scene, framing and characters of <Picture 1>. The baby elephant speaks with <Audio 1>: she sneezes hugely, bounces on the rope cot, holds her back, her bell swings; at the sneeze the little portals pop, snow puffs out, the mango drops, the fish wriggles. The boy and the girl keep their mouths closed and duck in surprise.",
-  "audios": [
-   "ai/refs/snd/e2e1.mp3"
-  ]
- },
  "s2": {
   "do": "video",
   "mode": "reference",
