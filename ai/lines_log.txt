@@ -1,2 +1,3 @@
 02:51 chk8/s1 ok 0s in queue, 2s work, busy 0
 02:52 chk8/s3 ok 0s in queue, 1s work, busy 0
+02:52 chk8/s5 ok 0s in queue, 2s work, busy 0
