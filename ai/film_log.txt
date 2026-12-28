@@ -1,17 +1,1 @@
-16:28 ep2/s6 queue full 1
-16:48 ep2/s6 queue full 60
-17:36 ep2/s6 queue full 200
-18:44 ep2/s6 gave up, queue full 400 times
-18:44 ep2/s5 queue full 1
-19:13 ep2/s5 ok 1035s in queue, 694s work, busy 51
-19:13 ep2/s1 queue full 1
-19:16 ep2/s1 free rate limit, waiting (1)
-19:37 ep2/s1 queue full 60
-20:24 ep2/s1 queue full 200
-21:04 ep2/s1 ok 6125s in queue, 551s work, busy 290
-21:04 ep2/s3 queue full 1
-21:24 ep2/s3 queue full 60
-21:45 ep2/s3 free rate limit, waiting (1)
-22:05 ep2/s3 ok 3285s in queue, 368s work, busy 150
-22:05 ep2/s2 free rate limit, waiting (1)
-22:07 ep2/s2 queue full 1
+02:51 ep2/s6 queue full 1
