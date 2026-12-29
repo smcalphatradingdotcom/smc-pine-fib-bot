@@ -76,3 +76,8 @@ Voices: Arjun/Vajran = Puck, Chinni = Zephyr, Airu = Leda, Flow prompts: studio/
 - Episode 3 "నీడల సైన్యం" script + Flow prompts: studio/flow/ep3_prompts.md (Chinni follows her father's voice into the lantern's light; "it was not I who called her"). The plan above moves by one: 4 "నియాన్ నగరం", 5 "గేమ్ గర్ల్", 6 "రెండో ముక్క", 7 "చిన్ని సందేశం", and so on.
 
 - RULE (user, 29 Dec 2026): "Agnes vaddu, Flow lo chey motham, next kuda inka yedina sare Flow lo ne chey". ALL clips of Episode 2 and of every later episode are made in Google Flow only. Never Agnes, Kaggle or the old code-posed 3D, also not as a backup and do not offer them again. If the user's computer browser is not connected, make no clips: prepare script, prompts, cover and mix voices, and tell the user to open the Claude desktop app.
+
+- 29 Dec 2026, 15:49 IST: the user said OK to the NEW Episode 2 (reels/vajraverse-ep02-v2.mp4, 126 s, all clips from Google Flow; status "approved"). reels/vajraverse-ep02.mp4 stays the OLD rejected one.
+- How it was made (user: "oka movie laga flow lo vellali, emotions"): 10 scenes in story order, cut list with slow push-ins to the face on each key line in studio/flow/ep2/shots.py, sound film5.py (heartbeat = fear, flute = Father, drums = Vajran), picture render5.py. Flow scene "Vajraverse Episode 2 NEW STORY" is the source. Copy this for later episodes. Each Flow clip: one feeling, a close-up of the face, then back to the wide shot.
+- Check spoken Telugu with sherpa-onnx whisper-medium (GitHub release), language "hi", max_tokens_per_second 25.
+- Episode 2 now ends with brother and sister hugging, Chayasura "మొదలైంది!"; Episode 3 starts from there.
