@@ -65,9 +65,16 @@ def main():
     f = font(54); txt = f"పాఠం {num} · {level}" if num[:1].isdigit() else num; l, t, r, b = d.textbbox((0, 0), txt, font=f)
     pw = r - l + 90; d.rounded_rectangle(((W - pw) / 2, 610, (W + pw) / 2, 708), 49, fill=GOLD)
     d.text(((W - (r - l)) / 2 - l, 659 - (b + t) / 2), txt, font=f, fill=NAVY)
-    # big title
-    text_c(d, t1, 880, 190, TEAL, 980)
-    text_c(d, t2, 1090, 150, WHITE, 980)
+    # big title (9th arg "date": t1 is the date, shown big in a gold highlight box)
+    if len(sys.argv) > 9 and sys.argv[9] == "date":
+        f, (l, t, r, b) = fit(d, t1, 200, 900); bw = r - l + 110
+        d.rounded_rectangle(((W - bw) / 2 + 8, 770 + 12, (W + bw) / 2 + 8, 1000 + 12), 44, fill=(0, 0, 30, 140))
+        d.rounded_rectangle(((W - bw) / 2, 770, (W + bw) / 2, 1000), 44, fill=GOLD)
+        d.text(((W - (r - l)) / 2 - l, 885 - (b + t) / 2), t1, font=f, fill=NAVY)
+        text_c(d, t2, 1110, 120, WHITE, 980)
+    else:
+        text_c(d, t1, 880, 190, TEAL, 980)
+        text_c(d, t2, 1090, 150, WHITE, 980)
     # hook strip
     f, (l, t, r, b) = fit(d, hook, 64, 860, "Bold"); hw = r - l + 80
     d.rounded_rectangle(((W - hw) / 2, 1250, (W + hw) / 2, 1356), 30, fill=(255, 255, 255, 235))
