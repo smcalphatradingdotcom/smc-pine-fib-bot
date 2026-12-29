@@ -350,28 +350,41 @@ def v08(cr, t):
     tt = t - 0.2
     if tt > 0: card(cr, 590, 860, 380, 260, COIN, [("Key", 60, DARK), ("Levels", 80, DARK)], ease(tt / 0.2), pop(tt))
 
+# ---- next-day zones (each with its reasons as chips under the chart)
+ZND = ND[-8:]; ZLO, ZHI = 24950, 25850          # daily candles + price range for the zone scenes
+SUP2_Z = (25000, 25054); RES2_Z = (25526, 25607)
+def chips(cr, items, c, t, y=1335):
+    ws = [text_surface(x, 34, CREAM)[1] + 36 for x in items]; gap = 16
+    x = (W - (sum(ws) + gap * (len(ws) - 1))) / 2
+    for k, (txt, w) in enumerate(zip(items, ws)):
+        tt = t - 0.6 * k
+        if tt > 0:
+            a = ease(tt / 0.2); rrect(cr, x, y - 26, w, 52, 26); col(cr, c, a); cr.fill()
+            draw_text(cr, txt, 34, CREAM, x + w / 2, y, alpha=a, scale=pop(tt))
+        x += w + gap
+
+def zscene(cr):
+    frame_box(cr); draw_text(cr, "Daily chart", 34, DARK, 230, 822, wt="Bold")
+    return candles(cr, ZND, 130, 640, 840, 1250, ZLO, ZHI)
+
 def v09(cr, t):
-    frame_box(cr)
-    Y = candles(cr, ND, 130, 760, 830, 1250, 24900, 26100)
+    Y = zscene(cr)
     zone(cr, Y, *SUP_Z, 120, 960, GREEN, "25,105–25,150", ease((t - 0.3) / 0.3))
-    if t > 2.5:
-        cr.set_line_width(7); col(cr, GREEN, ease((t - 2.5) / 0.2))
-        for i in (len(ND) - 2, len(ND) - 1):  # 28 Dec, 29 Dec lows
-            x = 130 + (630 / len(ND)) * (i + 0.5); cr.arc(x, Y(ND[i][3]) + 22, 26, 0, math.tau); cr.stroke()
+    chips(cr, ["Nov weekly close", "పాత swing low", "29 Dec low"], GREEN, t - 2.6)
 
 def v10(cr, t):
-    frame_box(cr)
-    Y = candles(cr, ND, 130, 760, 830, 1250, 24900, 26100)
+    Y = zscene(cr)
     zone(cr, Y, *SUP_Z, 120, 960, GREEN, None, 0.35)
-    zone(cr, Y, 25000, 25054, 120, 960, GREEN, "25,000–25,054", ease((t - 0.8) / 0.3))
-    if t > 0.3: arrow(cr, 860, 1110, False, RED, ease((t - 0.3) / 0.2), 0.3)
+    if t > 0.3: arrow(cr, 700, 1150, False, RED, ease((t - 0.3) / 0.2), 0.3)
+    zone(cr, Y, *SUP2_Z, 120, 960, GREEN, "25,000–25,050", ease((t - 2.6) / 0.3))
+    chips(cr, ["Round 25,000", "పాత weekly close", "Nov gap"], GREEN, t - 4.2)
 
 def v11(cr, t):
-    frame_box(cr)
-    Y = candles(cr, ND, 130, 760, 830, 1250, 24900, 26100)
-    zone(cr, Y, *SUP_Z, 120, 960, GREEN, None, 0.35)
+    Y = zscene(cr)
+    zone(cr, Y, *SUP_Z, 120, 960, GREEN, None, 0.3)
     zone(cr, Y, *RES_Z, 120, 960, RED, "25,424–25,500", ease((t - 0.3) / 0.3))
-    if t > 2.3: arrow(cr, 860, 990, True, GREEN, ease((t - 2.3) / 0.2), 0.3)
+    chips(cr, ["24 Dec gap", "పాత swing high", "29 Dec high"], RED, t - 2.8)
+    if t > 7.0: zone(cr, Y, *RES2_Z, 120, 960, RED, "తర్వాతి zone ~25,600", ease((t - 7.0) / 0.3) * 0.8, lx=150)
 
 def v12(cr, t):
     tt = t - 0.1
@@ -409,9 +422,9 @@ SCENES = [
     ([T("Rupee", DARK, 120), T("బలహీనం", RED, 120)], "1 Dollar ≈ ₹93.57", v06),
     ([T("India VIX", DARK, 120), T("~13", GREEN, 140)], "Market లో భయం ఇంకా తక్కువ", v07),
     ([T("ముఖ్యమైన", DARK, 120), T("Levels", GREEN, 140)], "ఇప్పుడు levels చూద్దాం!", v08),
-    ([T("Support", GREEN, 130), T("25,150", DARK, 130)], "28 & 29 Dec · Nifty ఇక్కడ ఆగింది", v09),
-    ([T("Break అయితే?", RED, 110), T("25,000", DARK, 130)], "తర్వాతి support · పెద్ద round number", v10),
-    ([T("Resistance", RED, 120), T("25,430", DARK, 130)], "Tuesday high · పైన నిలబడితే బలపడొచ్చు", v11),
+    ([T("Support Zone", GREEN, 120), T("25,105–25,150", DARK, 120)], "3 కారణాలు ఒకే చోట", v09),
+    ([T("Zone Fail అయితే?", RED, 110), T("25,000–25,050", DARK, 120)], "కింద close అయితే · తర్వాతి support zone", v10),
+    ([T("Resistance Zone", RED, 110), T("25,424–25,500", DARK, 120)], "పైన నిలబడితే · తర్వాతి zone ~25,600", v11),
     ([T("జాగ్రత్త!", RED, 150)], "Crude news · Stop-loss తప్పనిసరి", v12),
     ([T("నేర్చుకోవడానికి", DARK, 110), T("మాత్రమే", RED, 120)], "Buy / Sell సలహా కాదు", v13),
     ([T("Follow అవ్వండి", GREEN, 120)], "page ని Follow అవ్వండి!", v14),
