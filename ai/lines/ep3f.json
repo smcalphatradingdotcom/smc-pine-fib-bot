@@ -1,0 +1,30 @@
+{
+ "f1": {
+  "do": "voice",
+  "voices": {
+   "Father": "Algieba"
+  },
+  "lines": [
+   [
+    "Father",
+    "చిన్నీ... ఇటు రా తల్లీ.",
+    "a loving Telugu village father, about 40, calling his little daughter home in the evening: very warm, soft and tender, a gentle smile in the voice, slow, as if from far away, full of longing after a long time apart"
+   ]
+  ],
+  "wait": 20
+ },
+ "f2": {
+  "do": "voice",
+  "voices": {
+   "Father": "Charon"
+  },
+  "lines": [
+   [
+    "Father",
+    "చిన్నీ... ఇటు రా తల్లీ.",
+    "a loving Telugu village father, about 40, calling his little daughter home in the evening: very warm, soft and tender, a gentle smile in the voice, slow, as if from far away, full of longing after a long time apart"
+   ]
+  ],
+  "wait": 20
+ }
+}
