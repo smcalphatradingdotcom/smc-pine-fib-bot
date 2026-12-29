@@ -107,7 +107,8 @@ story = {
     "close_note": "near day high" if pos > 0.75 else ("near day low" if pos < 0.25 else "middle of the range"),
     "bounce_from_low": round(C - L, 2), "fall_from_high": round(H - C, 2),
 }
-res = {"story": story, "month_so_far": MONTH, "last_week": wrows[-1] if wrows else None, "low_reaction": low_zone, "high_reaction": high_zone,
+res = {"story": story, "month_so_far": MONTH, "last_week": wrows[-1] if wrows else None,
+       "daily": D[-60:], "weekly": W[-20:], "low_reaction": low_zone, "high_reaction": high_zone,
        "supports": supports, "resistances": resist, "open_gaps": gaps, "zones": zones}
 out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
 
