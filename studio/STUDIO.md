@@ -89,4 +89,4 @@ Voices: Arjun/Vajran = Puck, Chinni = Zephyr, Airu = Leda, Flow prompts: studio/
 - P4: he loses the mask as he brushes the hay off (reads as "brother, not hero"; add a cyan sparkle); it comes back with sparkles in P6. P4 was refused once by Flow's filter; sitting side by side on the hay passed.
 - Voices can be given in Flow without a character: ingredients > Voices > search "Puck" (Vajran speaks with Arjun's voice and does not turn into Arjun).
 
-- 30 Dec 2026, afternoon: Episode 3 VIDEO IS MADE: reels/vajraverse-ep03.mp4 (105 s), queue status "waiting_ok". NOT approved: wait for the user's own ok. Sources: studio/flow/ep3/{shots,film6,render6}.py (helpers sndlib.py, render4.py). Two lines came out slightly different in Flow: "Hmm... ఇలా పడతారా?" and "నాకింకా భయమే" (without "చిన్నీ").
+- 30 Dec 2026, afternoon: Episode 3 VIDEO IS MADE: reels/vajraverse-ep03.mp4 (105 s), APPROVED by the user, 30 Dec 2026, 15:26 IST ("ok"); queue status "approved". Sources: studio/flow/ep3/{shots,film6,render6}.py (helpers sndlib.py, render4.py). Two lines came out slightly different in Flow: "Hmm... ఇలా పడతారా?" and "నాకింకా భయమే" (without "చిన్నీ").
