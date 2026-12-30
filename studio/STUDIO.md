@@ -82,3 +82,5 @@ Voices: Arjun/Vajran = Puck, Chinni = Zephyr, Airu = Leda, Flow prompts: studio/
 - Check spoken Telugu with sherpa-onnx whisper-medium (GitHub release), language "hi", max_tokens_per_second 25.
 - Episode 2 now ends with brother and sister hugging, Chayasura "మొదలైంది!"; Episode 3 starts from there.
 - 30 Dec 2026: the user approved the Episode 3 STORY ("script bane undi") and wants every emotion perfect in the video. Use studio/flow/ep3_prompts.md v2 (emotion curve, face directions, music per part). Clips not made yet: needs the Claude desktop app on their computer. The finished video still needs their ok.
+
+- 30 Dec 2026, scheduled run (no computer, so no Flow clips): Episode 3 cards, caption (studio/flow/ep3/) and spare start picture ready; Chinni is BAREFOOT with anklets at the end of Episode 2, so also in Episode 3. Episode 4 "నియాన్ నగరం" script + prompts: studio/flow/ep4_prompts.md, cards and caption in studio/flow/ep4/. New thread: Pixira saw Nanna in 2090 "yesterday"; the chase moves to Episode 5 "గేమ్ గర్ల్". Neither episode is in queue.json yet: add it with status "waiting_ok" only when its video exists. Sarvam voices: no credit left (402).

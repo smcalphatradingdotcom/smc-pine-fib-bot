@@ -10,9 +10,9 @@ Laugh hard in 3 and 7, so that 4 and 9 hurt. Do not play sadness before part 9.
 ## Rules for every part
 - 0-3 s wide or medium, 3-8 s slow push-in to the speaker's face, last 2 s the LISTENER's silent reaction. The reaction carries the feeling: never cut it.
 - Write feeling as things the camera sees (brows, eyes, breath, hands), not only as a word like "sad". At most 2 short lines a part, with a pause before the key line.
-- Common start: "Continue the same unbroken shot, no cuts, same village yard at night, same storm clouds with silent violet lightning, big-budget 3D animated family movie. BOY LEFT (VAJRAN: blue and gold suit, long golden cape, blue mask, one glowing cyan streak in his black hair), GIRL RIGHT (Chinni: yellow dress, two braids with pink bows, sandals)." Common end: "Accurate lip sync, only the speaker's mouth moves. No music, no text."
+- Common start: "Continue the same unbroken shot, no cuts, same village yard at night, same storm clouds with silent violet lightning, big-budget 3D animated family movie. BOY LEFT (VAJRAN: blue and gold suit, long golden cape, blue mask, one glowing cyan streak in his black hair), GIRL RIGHT (Chinni: yellow dress, two braids with pink bows, bare feet with silver anklets)." Common end: "Accurate lip sync, only the speaker's mouth moves. No music, no text."
 - Ingredients: at most 2 characters + 1 picture. Vajran = picture vajran_cape with Arjun's voice (Puck).
-- Take test before going on: right words (whisper check), right face, no smile where there should be none, both bows, sandals, hen, lantern behind the cot. A take that fails on feeling is made again even if everything else is right.
+- Take test before going on: right words (whisper check), right face, no smile where there should be none, both bows, bare feet with anklets (so she stands in the last picture of Episode 2; the sandals are gone), hen, lantern behind the cot. A take that fails on feeling is made again even if everything else is right.
 
 ## Parts
 1 HERO, FIRST MINUTE. Start = last frame of Episode 2 (the hug, both by the wall, Airu behind). Love, then wonder.
@@ -49,5 +49,8 @@ The ONE question: if not Chayasura, who called her: is Nanna alive?
 Filter care: no fear on Chinni's face, nobody grabs her, she walks by herself; the soldiers never touch the children. If Flow refuses a part, do not repeat it word for word: show it more gently (hands, bow, light, from behind).
 If a face is right but the voice flat: make the line with ai/lines (Gemini, same voice, style direction) and lay it over a take with the same words.
 
+## Ready, 30 Dec
+Cards ep3/title2, end2, cover2.png; caption ep3/caption.txt; spare start picture ai/refs/ep3_start.jpg (last clear picture of Episode 2; better: Extend the original clip in Flow).
+
 ## Mix voices
-Chayasura: ep3w/y1a, y1b. Father: ai/out/ep3f/f1 and f2 (Gemini, two options; choose the warmer one; soft echo in the mix). He sounds truly loving, never creepy: the viewer must want to go too.
+Chayasura: ep3w/y1a (y1b was never made: the Sarvam credit is used up; not needed. y1a has not been checked by speech-to-text, listen for all words). Father: ai/out/ep3f/f1 and f2 (Gemini, two options; choose the warmer one; soft echo in the mix). He sounds truly loving, never creepy: the viewer must want to go too.
