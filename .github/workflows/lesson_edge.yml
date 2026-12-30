@@ -1,0 +1,25 @@
+name: Lesson voice fallback (edge-tts Mohan)
+on:
+  push:
+    branches: [reels-voice]
+    paths: ["lesson*/run_edge.txt"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q edge-tts && sudo apt-get install -y -q ffmpeg >/dev/null
+      - run: |
+          for f in $(git diff --name-only HEAD~1 HEAD | grep -E '^lesson[0-9a-z]+/run_edge.txt$'); do python voice_edge.py "$(dirname $f)"; done
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lesson*
+          git commit -m "Lesson voice fallback" || exit 0
+          git pull --rebase -q && git push
