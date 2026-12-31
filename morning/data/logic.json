@@ -1,24 +1,24 @@
 {
  "story": {
-  "day": "2026-12-30",
-  "open": 25322.3,
-  "high": 25496.3,
-  "low": 25027.25,
-  "close": 25078.65,
-  "prev_close": 25274.85,
-  "change": -196.2,
-  "change_pct": -0.78,
-  "close_position": 0.11,
-  "close_note": "near day low",
-  "bounce_from_low": 51.4,
-  "fall_from_high": 417.65
+  "day": "2026-12-31",
+  "open": 25113.45,
+  "high": 25309.9,
+  "low": 25045.1,
+  "close": 25309.9,
+  "prev_close": 25078.65,
+  "change": 231.25,
+  "change_pct": 0.92,
+  "close_position": 1.0,
+  "close_note": "near day high",
+  "bounce_from_low": 264.8,
+  "fall_from_high": 0.0
  },
  "month_so_far": [
   "2026-12-01",
   26032.95,
   26142.05,
   25027.25,
-  25078.65
+  25309.9
  ],
  "last_week": [
   "2026-12-21",
@@ -28,13 +28,6 @@
   25280.4
  ],
  "daily": [
-  [
-   "2026-10-01",
-   22543.7,
-   22610.6,
-   22217.3,
-   22421.95
-  ],
   [
    "2026-10-05",
    22532.4,
@@ -447,6 +440,13 @@
    25496.3,
    25027.25,
    25078.65
+  ],
+  [
+   "2026-12-31",
+   25113.45,
+   25309.9,
+   25045.1,
+   25309.9
   ]
  ],
  "weekly": [
@@ -588,7 +588,7 @@
    25280.8,
    25496.3,
    25027.25,
-   25078.65
+   25309.9
   ]
  ],
  "low_reaction": {
@@ -602,56 +602,17 @@
   "w": 5
  },
  "high_reaction": {
-  "lo": 25424.35,
-  "hi": 25500,
+  "lo": 25247.85,
+  "hi": 25280.4,
   "why": [
-   "swing high 11 Nov",
-   "swing low 17 Dec",
-   "swing low 04 Dec",
-   "gap down 24 Dec",
-   "round number"
+   "last week low",
+   "swing low 22 Dec",
+   "round number",
+   "last week close"
   ],
   "w": 6
  },
  "supports": [
-  {
-   "lo": 25000,
-   "hi": 25054.4,
-   "why": [
-    "round number (1000)",
-    "weekly close 02 Nov week",
-    "swing low 13 Nov"
-   ],
-   "w": 5
-  },
-  {
-   "lo": 24378.05,
-   "hi": 24378.05,
-   "why": [
-    "gap up 05 Nov"
-   ],
-   "w": 2
-  },
-  {
-   "lo": 23960.6,
-   "hi": 24000,
-   "why": [
-    "gap up 05 Nov",
-    "round number (1000)"
-   ],
-   "w": 4
-  }
- ],
- "resistances": [
-  {
-   "lo": 25104.8,
-   "hi": 25144.3,
-   "why": [
-    "swing low 19 Nov",
-    "weekly close 09 Nov week"
-   ],
-   "w": 3
-  },
   {
    "lo": 25247.85,
    "hi": 25280.4,
@@ -664,6 +625,27 @@
    "w": 6
   },
   {
+   "lo": 25104.8,
+   "hi": 25144.3,
+   "why": [
+    "swing low 19 Nov",
+    "weekly close 09 Nov week"
+   ],
+   "w": 3
+  },
+  {
+   "lo": 25000,
+   "hi": 25054.4,
+   "why": [
+    "round number (1000)",
+    "weekly close 02 Nov week",
+    "swing low 13 Nov"
+   ],
+   "w": 5
+  }
+ ],
+ "resistances": [
+  {
    "lo": 25424.35,
    "hi": 25500,
    "why": [
@@ -674,14 +656,31 @@
     "round number"
    ],
    "w": 6
+  },
+  {
+   "lo": 25526.0,
+   "hi": 25607.2,
+   "why": [
+    "gap down 24 Dec",
+    "swing low 11 Dec",
+    "swing low 27 Nov",
+    "weekly close 23 Nov week"
+   ],
+   "w": 6
+  },
+  {
+   "lo": 25698.9,
+   "hi": 25761.15,
+   "why": [
+    "weekly close 30 Nov week",
+    "weekly close 14 Dec week",
+    "round number",
+    "last week high"
+   ],
+   "w": 7
   }
  ],
  "open_gaps": [
-  [
-   23053.1,
-   23222.3,
-   "gap up 02 Nov"
-  ],
   [
    23440.8,
    23582.25,
@@ -711,12 +710,11 @@
  "zones": [
   {
    "lo": 22179.9,
-   "hi": 22217.3,
+   "hi": 22179.9,
    "why": [
-    "swing low 08 Oct",
-    "swing low 01 Oct"
+    "swing low 08 Oct"
    ],
-   "w": 2
+   "w": 1
   },
   {
    "lo": 22288.45,
@@ -746,20 +744,18 @@
    "lo": 23053.1,
    "hi": 23053.1,
    "why": [
-    "gap up 02 Nov",
     "weekly close 26 Oct week"
    ],
-   "w": 4
+   "w": 2
   },
   {
    "lo": 23175.25,
-   "hi": 23222.3,
+   "hi": 23207.05,
    "why": [
     "swing high 19 Oct",
-    "Nov month low",
-    "gap up 02 Nov"
+    "Nov month low"
    ],
-   "w": 5
+   "w": 3
   },
   {
    "lo": 23440.8,
@@ -779,12 +775,11 @@
   },
   {
    "lo": 23960.6,
-   "hi": 24000,
+   "hi": 23960.6,
    "why": [
-    "gap up 05 Nov",
-    "round number (1000)"
+    "gap up 05 Nov"
    ],
-   "w": 4
+   "w": 2
   },
   {
    "lo": 24250,
@@ -926,6 +921,14 @@
   {
    "lo": 26250,
    "hi": 26250,
+   "why": [
+    "round number"
+   ],
+   "w": 1
+  },
+  {
+   "lo": 26500,
+   "hi": 26500,
    "why": [
     "round number"
    ],
