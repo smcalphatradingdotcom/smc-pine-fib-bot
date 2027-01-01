@@ -1,0 +1,4 @@
+{
+ "c1": {"do":"voice","voices":{"Chinni":"Zephyr"},"lines":[["Chinni","అన్నయ్యా... వినిపిస్తోందా?","an 8 year old Telugu village girl, natural film acting, calling her big brother from very far away, hopeful, half whisper, listening for an answer, not crying"]],"wait":20},
+ "c2": {"do":"voice","voices":{"Chinni":"Zephyr"},"lines":[["Chinni","నేను... ఒంటరిగా లేను.","an 8 year old Telugu village girl, natural film acting, hushed secret whisper, careful so that nobody hears, full of wonder, not afraid"]],"wait":20}
+}
