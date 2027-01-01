@@ -9,6 +9,9 @@ const nz=(t,a,b=0)=>sin(t*a+b)*.6+sin(t*a*1.73+b*2.1)*.4;                     //
 // ---- acting: pose + breathing + speech gestures + overlap
 function play(c,o,t,e,x={}){const n=c.userData.n,who=n==='vajran3'?'arjun':GF[n],[ov,,on]=lipAt(who);const q={...o},add=(k,a)=>{const b=q[k]||[0,0,0];q[k]=[b[0]+a[0],b[1]+a[1],b[2]+a[2]]},s=c.userData.seed,L=x.life??1;
  add('head',[nz(t,2.1,s)*2.4*L-(on?ov*5:0),nz(t,1.5,s+2)*3.2*L,nz(t,1.8,s+4)*2.6*L+(on?sin(t*6.1)*2.2:0)]);add('armL',[nz(t,2.3,s+1)*3*L-(on?ov*7:0),0,-nz(t,1.9,s+3)*2.5*L]);add('armR',[nz(t,2.2,s+5)*3*L-(on?ov*6:0),0,nz(t,2.0,s+6)*2.5*L]);
+ let be=0,ci=0;if(on)for(const z of SAY){const l=LN[z.id];if(l&&l.who===who&&NOW>=z.t&&NOW<z.t+l.d){const w=NOW-z.t;l.ch.forEach((h,i)=>{if(w>=h[0]-.05){const e=w-h[0]+.05;ci=i;be=Math.min(1,e/.14)*Math.exp(-Math.max(0,e-.14)*2.1)}})}}
+ const sw=x.life??1,k2=ci%2?'L':'R',sg=k2==='L'?-1:1;if(be){add('arm'+k2,[-20*be*sw,0,sg*13*be*sw]);if(c.userData.P['fore'+k2])add('fore'+k2,[-24*be*sw,0,0]);add('arm'+(ci%2?'R':'L'),[-7*be*sw,0,0]);add('head',[6*be*sw,0,sg*4*be*sw])}
+ c.rotation.z+=(nz(t,1.35,s)*.035+sg*.05*be)*sw;c.rotation.x+=(nz(t,1.1,s+3)*.02+.06*be)*sw;c.position.y+=(.07*be+Math.abs(sin(t*2.1+s))*.03)*sw;
  pose(c,q,t);c.scale.y=c.scale.x*(1+.008*sin(t*3+s)+(on?ov*.012:0));if(n==='pixira')eyesP(c,e,t,x);else if(n!=='robot')emote(c,n==='airu3'?'calm':e,t,x);if(n==='pixira')emote(c,{sm:x.sm??(e==='happy'?1:e==='sad'?-.8:.1),...(x.open!=null?{open:x.open}:{})},t)}
 // ---- Pixira: her visor is a screen, its pixel eyes act
 function pix(){const c=act('pixira'),h=c.userData.P.head,hp=h.userData.p;h.traverse(q=>{if(q.isMesh&&q!==c.userData.mp.m){const nm=(q.material.name||'').toUpperCase();if(nm.startsWith('#5A2A22')||nm.startsWith('#1D1730'))q.visible=false}});c.userData.P.chakram.visible=false;
