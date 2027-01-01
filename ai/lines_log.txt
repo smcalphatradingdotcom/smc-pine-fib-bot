@@ -1,1 +1,2 @@
 04:52 ep6f/c1 ok 0s in queue, 4s work, busy 0
+04:53 ep6f/c2 ok 0s in queue, 4s work, busy 0
