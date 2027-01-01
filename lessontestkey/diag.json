@@ -1,8 +1,18 @@
 {
  "key_has_whitespace": false,
  "key_len": 36,
- "v4-flash chiranjeevi plain": "OK",
- "v4-flash shubh_ads-like default speaker": "OK",
- "v3 shubh": "OK",
- "translate": "OK"
+ "plain": "OK",
+ "full": "500 {\"error\":{\"message\":\"Internal server error\",\"code\":\"internal_server_error\",\"request_id\":\"20270101_6a3d0bb0-a1ff-438c-b592-7ca8d24911b5\"}}",
+ "full, lesson text": "500 {\"error\":{\"message\":\"Internal server error\",\"code\":\"internal_server_error\",\"request_id\":\"20270101_429b2ef7-e212-486f-9fcd-162661f53873\"}}",
+ "plain, lesson text": "OK",
+ "only pace": "OK",
+ "only pitch": "OK",
+ "only loudness": "OK",
+ "only temperature": "OK",
+ "only speech_sample_rate": "500 {\"error\":{\"message\":\"Internal server error\",\"code\":\"internal_server_error\",\"request_id\":\"20270101_42e38c7d-def0-4994-b7d5-11918dd92923\"}}",
+ "full minus pace": "500 {\"error\":{\"message\":\"Internal server error\",\"code\":\"internal_server_error\",\"request_id\":\"20270101_a906241c-3e86-4f5a-a82c-531054f039f3\"}}",
+ "full minus pitch": "500 {\"error\":{\"message\":\"Internal server error\",\"code\":\"internal_server_error\",\"request_id\":\"20270101_4d438a13-e544-41a6-864d-6210c73ca24e\"}}",
+ "full minus loudness": "500 {\"error\":{\"message\":\"Internal server error\",\"code\":\"internal_server_error\",\"request_id\":\"20270101_225e1089-6471-44b4-a362-710860ea3a53\"}}",
+ "full minus temperature": "500 {\"error\":{\"message\":\"Internal server error\",\"code\":\"internal_server_error\",\"request_id\":\"20270101_8afe47cd-31fd-4c67-bd77-6c62cfa90cf1\"}}",
+ "full minus speech_sample_rate": "OK"
 }
