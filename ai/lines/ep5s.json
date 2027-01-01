@@ -1,0 +1,236 @@
+{
+ "a1": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "ఆగు! మా నాన్న ఎటు వెళ్ళాడు?!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Shouting over strong wind, desperate, chasing someone"
+   ]
+  ]
+ },
+ "p1": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "టైమ్ లేదు హీరో! పట్టుకో చూద్దాం!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Shouting back over her shoulder, teasing, in a hurry"
+   ]
+  ]
+ },
+ "r1": {
+  "do": "voice",
+  "voices": {
+   "s": "Algenib"
+  },
+  "lines": [
+   [
+    "s",
+    "ఏనుగుకి, ఇరవై ఎక్స్‌ట్రా!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. An old bored robot taxi driver, flat dry metallic grumpy voice. "
+   ]
+  ]
+ },
+ "a2": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "రెండువేల తొంభైలో కూడానా?!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Outraged, funny disbelief, voice cracks upward"
+   ]
+  ]
+ },
+ "e1": {
+  "do": "voice",
+  "voices": {
+   "s": "Leda"
+  },
+  "lines": [
+   [
+    "s",
+    "అమ్మో! నా కడుపు, వెనక వీధిలో ఉండిపోయింది!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A baby elephant, tiny, squeaky, comic voice. Wailing in panic on a roller coaster, comic"
+   ]
+  ]
+ },
+ "p2": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "అయ్యో, లైట్లు ఆగిపోతున్నాయి! ఆఆఆ!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Sudden fear, out of breath, scream at the end"
+   ]
+  ]
+ },
+ "a3": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "చెయ్యి ఇవ్వు!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Urgent shout at full strength, reaching out to a falling friend"
+   ]
+  ]
+ },
+ "p3": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "నీ మెరుపు నేనే తీసుకున్నా. అయినా, ఎందుకు కాపాడావు?",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Out of breath, ashamed, soft, surprised"
+   ]
+  ]
+ },
+ "a4": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "నా చెల్లి ఉన్నా, అదే చేసేది.",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Soft, warm, with a small sad smile"
+   ]
+  ]
+ },
+ "e2": {
+  "do": "voice",
+  "voices": {
+   "s": "Leda"
+  },
+  "lines": [
+   [
+    "s",
+    "ఆటో పడిపోతోంది!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A baby elephant, tiny, squeaky, comic voice. Screaming in panic"
+   ]
+  ]
+ },
+ "p4": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "ఇది నీది, అర్జున్! సారీ!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Quick, sincere, emotional"
+   ]
+  ]
+ },
+ "a5": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "వజ్రం!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Battle cry, full power, heroic, long shout"
+   ]
+  ]
+ },
+ "p5": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "నాకు, రెండో ప్లేయర్ ఎప్పుడూ రాలేదు.",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Breathless wonder, then quiet and lonely"
+   ]
+  ]
+ },
+ "a6": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "ఇప్పుడు వచ్చాడుగా!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Warm, smiling, a little proud"
+   ]
+  ]
+ },
+ "p6": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "మీ నాన్న, ఈ తలుపు లోపలికే వెళ్ళాడు.",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Low, mysterious, almost a whisper"
+   ]
+  ]
+ },
+ "a7": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "నాన్నా, నేను వచ్చా.",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Trembling whisper, close to tears, longing"
+   ]
+  ]
+ },
+ "p7": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "అర్జున్, ఇది తలుపు కాదు!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Terrified whisper growing into a shout"
+   ]
+  ]
+ },
+ "a8": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "మా నాన్న, దాని లోపల ఉన్నాడు!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Shocked, hope and fear together, loud"
+   ]
+  ]
+ }
+}
