@@ -1,0 +1,44 @@
+{
+ "a3b": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "నా చెయ్యి పట్టుకో!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Urgent shout at full strength, reaching out to a falling friend, every word clear"
+   ]
+  ],
+  "wait": 20
+ },
+ "a6": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "ఇప్పుడు వచ్చాడుగా!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Warm, smiling, a little proud"
+   ]
+  ],
+  "wait": 20
+ },
+ "a8": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "మా నాన్న, దాని లోపల ఉన్నాడు!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Shocked, hope and fear together, loud"
+   ]
+  ],
+  "wait": 20
+ }
+}
