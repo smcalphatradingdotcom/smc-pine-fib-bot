@@ -60,3 +60,6 @@ The ONE question: who is with Chinni?
 - The box stays as the city's heart, so Pixira has no box from here on. She says goodbye or comes along in Episode 7.
 - Episode 5, part 9: the towers are dark except for a few windows; keep them so here until part 8.
 - Mix voices: see the end of this file.
+
+## Mix voices (made 1 Jan 2027)
+ai/out/ep6f/c1.wav (2.5 s) and c2.wav (2.3 s), Gemini, Chinni = Zephyr. The words are NOT checked (Sarvam credit is used up): check them with whisper or listen before the mix. Add a thin "small speaker" filter and short breaks.
