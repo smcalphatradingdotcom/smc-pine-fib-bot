@@ -15,3 +15,4 @@
 01:55 c5b/a12 ok 0s in queue, 3s work, busy 0
 01:55 c5b/p11 ok 0s in queue, 3s work, busy 0
 01:56 c5b/p9 ok 0s in queue, 3s work, busy 0
+01:56 c5b/e3 ok 0s in queue, 3s work, busy 0
