@@ -42,3 +42,4 @@
 05:05 s6b/p7 ok 73s in queue, 3s work, busy 0
 05:05 s6b/a8 ok 0s in queue, 3s work, busy 0
 05:06 s6b/p8 ok 0s in queue, 3s work, busy 0
+05:06 s6b/p9 ok 0s in queue, 3s work, busy 0
