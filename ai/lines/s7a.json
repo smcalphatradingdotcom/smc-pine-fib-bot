@@ -1,0 +1,129 @@
+{
+ "all_a": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "రమ్మంటోంది.",
+    "as a 14-year-old village boy with a light young voice, natural film acting, low, full of wonder, almost a whisper, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "ఆమెని పిలిచింది, నువ్వు కాదంటే, మరి ఎవరు?",
+    "as a 14-year-old village boy with a light young voice, natural film acting, quiet, brave, really asking, eyes wet, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "నాన్నా!",
+    "as a 14-year-old village boy with a light young voice, natural film acting, calling out loud with great hope into a big empty hall, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "ఇది, నేను చిన్నప్పుడు వేసింది.",
+    "as a 14-year-old village boy with a light young voice, natural film acting, smiling and crying at once, breath catching, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "ఇది తీసుకుంటే, వాళ్ళకి చీకటి.",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, torn, quiet, heavy heart, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "నాన్న చెప్పేవాడు. దీపంతో దీపం వెలిగిస్తే, మొదటిది ఆరదు!",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, slowly, remembering his father, then growing bright with an idea, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "చిన్నీ?!",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, shocked, heart breaking with joy, voice cracks, same voice all the time, then a long silence"
+   ]
+  ]
+ },
+ "all_p": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "లేదా, మనమే టిఫిన్ అవుతామా?",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, dry scared joke out of the corner of her mouth, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "ఇదే, మా ఊరి వెలుగు.",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, soft, full of respect, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "ముట్టుకోకు.",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, flat, calm, deadpan, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "తీసుకోకపోతే, నీ చెల్లి?",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, small honest sad voice, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "అయితే, ఇదే కొత్త గుండె.",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, brave with wet eyes, giving away what she loves most, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "మా ఊరు వెలిగింది!",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, laughing with joy and tears, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "మూడో ప్లేయర్?",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, puzzled, curious, same voice all the time, then a long silence"
+   ]
+  ]
+ },
+ "all_e": {
+  "do": "voice",
+  "voices": {
+   "s": "Leda"
+  },
+  "lines": [
+   [
+    "s",
+    "నేను చాలా చిన్న ముక్కని! రుచి ఉండను!",
+    "as a tiny squeaky comic baby elephant cartoon character, terrified squeak, hiding, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "ఒక్కో లోకంలో, కాలం ఒక్కోలా నడుస్తుంది. నాన్నకి, ఇది నిన్నే!",
+    "as a tiny squeaky comic baby elephant cartoon character, gentle and tender this time, wise little friend, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "ఇప్పుడు, నేనే పెద్ద ఏనుగుని!",
+    "as a tiny squeaky comic baby elephant cartoon character, very pleased with itself, giggling, same voice all the time, then a long silence"
+   ]
+  ]
+ },
+ "all_c": {
+  "do": "voice",
+  "voices": {
+   "s": "Zephyr"
+  },
+  "lines": [
+   [
+    "s",
+    "అన్నయ్యా! వినిపిస్తోందా?",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, calling from far away over a broken radio, hopeful, same voice all the time, then a long silence"
+   ],
+   [
+    "s",
+    "నేను, ఒంటరిగా లేను.",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, hushed frightened whisper, someone is near, same voice all the time, then a long silence"
+   ]
+  ]
+ }
+}
