@@ -17,3 +17,7 @@
 01:56 c5b/p9 ok 0s in queue, 3s work, busy 0
 01:56 c5b/e3 ok 0s in queue, 3s work, busy 0
 01:57 c5b/p10 ok 0s in queue, 3s work, busy 0
+01:57 c5b/a13 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, li
