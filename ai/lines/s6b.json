@@ -1,0 +1,152 @@
+{
+ "a6": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "ఇది తీసుకుంటే, వాళ్ళకి చీకటి.",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, torn, quiet, heavy heart"
+   ]
+  ],
+  "wait": 20
+ },
+ "p6": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "తీసుకోకపోతే, నీ చెల్లి?",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, small honest sad voice"
+   ]
+  ],
+  "wait": 20
+ },
+ "a7": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "నాన్న చెప్పేవాడు. దీపంతో దీపం వెలిగిస్తే, మొదటిది ఆరదు!",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, slowly, remembering his father, then growing bright with an idea"
+   ]
+  ],
+  "wait": 20
+ },
+ "p7": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "అయితే, ఇదే కొత్త గుండె.",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, brave with wet eyes, giving away what she loves most"
+   ]
+  ],
+  "wait": 20
+ },
+ "a8": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "వజ్రం!",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, heroic battle cry at full power, long shout"
+   ]
+  ],
+  "wait": 20
+ },
+ "p8": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "మా ఊరు వెలిగింది!",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, laughing with joy and tears"
+   ]
+  ],
+  "wait": 20
+ },
+ "p9": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "మూడో ప్లేయర్?",
+    "Telugu. as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, puzzled, curious"
+   ]
+  ],
+  "wait": 20
+ },
+ "c1": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Zephyr"
+  },
+  "lines": [
+   [
+    "s",
+    "అన్నయ్యా! వినిపిస్తోందా?",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, calling from far away over a broken radio, hopeful"
+   ]
+  ],
+  "wait": 20
+ },
+ "a9": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "చిన్నీ?!",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, shocked, heart breaking with joy, voice cracks"
+   ]
+  ],
+  "wait": 20
+ },
+ "c2": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-lite-tts",
+  "voices": {
+   "s": "Zephyr"
+  },
+  "lines": [
+   [
+    "s",
+    "నేను, ఒంటరిగా లేను.",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, hushed frightened whisper, someone is near"
+   ]
+  ],
+  "wait": 20
+ }
+}

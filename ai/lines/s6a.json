@@ -1,0 +1,162 @@
+{
+ "a1": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "రమ్మంటోంది.",
+    "as a 14-year-old village boy with a light young voice, natural film acting, low, full of wonder, almost a whisper"
+   ]
+  ],
+  "wait": 20
+ },
+ "p1": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "లేదా, మనమే టిఫిన్ అవుతామా?",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, dry scared joke out of the corner of her mouth"
+   ]
+  ],
+  "wait": 20
+ },
+ "e1": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Leda"
+  },
+  "lines": [
+   [
+    "s",
+    "నేను చాలా చిన్న ముక్కని! రుచి ఉండను!",
+    "as a tiny squeaky comic baby elephant cartoon character, terrified squeak, hiding"
+   ]
+  ],
+  "wait": 20
+ },
+ "a2": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "ఆమెని పిలిచింది, నువ్వు కాదంటే, మరి ఎవరు?",
+    "as a 14-year-old village boy with a light young voice, natural film acting, quiet, brave, really asking, eyes wet"
+   ]
+  ],
+  "wait": 20
+ },
+ "a3": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "నాన్నా!",
+    "as a 14-year-old village boy with a light young voice, natural film acting, calling out loud with great hope into a big empty hall"
+   ]
+  ],
+  "wait": 20
+ },
+ "p3": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "ఇదే, మా ఊరి వెలుగు.",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, soft, full of respect"
+   ]
+  ],
+  "wait": 20
+ },
+ "a4": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "ఇది, నేను చిన్నప్పుడు వేసింది.",
+    "as a 14-year-old village boy with a light young voice, natural film acting, smiling and crying at once, breath catching"
+   ]
+  ],
+  "wait": 20
+ },
+ "e4": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Leda"
+  },
+  "lines": [
+   [
+    "s",
+    "ఒక్కో లోకంలో, కాలం ఒక్కోలా నడుస్తుంది. నాన్నకి, ఇది నిన్నే!",
+    "as a tiny squeaky comic baby elephant cartoon character, gentle and tender this time, wise little friend"
+   ]
+  ],
+  "wait": 20
+ },
+ "e5": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Leda"
+  },
+  "lines": [
+   [
+    "s",
+    "ఇప్పుడు, నేనే పెద్ద ఏనుగుని!",
+    "as a tiny squeaky comic baby elephant cartoon character, very pleased with itself, giggling"
+   ]
+  ],
+  "wait": 20
+ },
+ "p5": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "plain": 1,
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "ముట్టుకోకు.",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, flat, calm, deadpan"
+   ]
+  ],
+  "wait": 20
+ }
+}
