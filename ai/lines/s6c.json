@@ -1,0 +1,95 @@
+{
+ "c1x": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-tts",
+  "voices": {
+   "s": "Zephyr"
+  },
+  "lines": [
+   [
+    "s",
+    "అన్నయ్యా! వినిపిస్తోందా?",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, calling from far away over a broken radio, hopeful"
+   ]
+  ],
+  "wait": 20
+ },
+ "a9x": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-tts",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "చిన్నీ?!",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, shocked, heart breaking with joy, voice cracks"
+   ]
+  ],
+  "wait": 20
+ },
+ "c2x": {
+  "do": "voice",
+  "model": "gemini-3.8-flash-tts",
+  "voices": {
+   "s": "Zephyr"
+  },
+  "lines": [
+   [
+    "s",
+    "నేను, ఒంటరిగా లేను.",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, hushed frightened whisper, someone is near"
+   ]
+  ],
+  "wait": 20
+ },
+ "c1y": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voices": {
+   "s": "Zephyr"
+  },
+  "lines": [
+   [
+    "s",
+    "అన్నయ్యా! వినిపిస్తోందా?",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, calling from far away over a broken radio, hopeful"
+   ]
+  ],
+  "wait": 20,
+  "plain": 1
+ },
+ "a9y": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "చిన్నీ?!",
+    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, shocked, heart breaking with joy, voice cracks"
+   ]
+  ],
+  "wait": 20,
+  "plain": 1
+ },
+ "c2y": {
+  "do": "voice",
+  "model": "gemini-3.1-flash-tts-preview",
+  "voices": {
+   "s": "Zephyr"
+  },
+  "lines": [
+   [
+    "s",
+    "నేను, ఒంటరిగా లేను.",
+    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, hushed frightened whisper, someone is near"
+   ]
+  ],
+  "wait": 20,
+  "plain": 1
+ }
+}
