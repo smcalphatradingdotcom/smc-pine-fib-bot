@@ -10,7 +10,7 @@ def hexc(h): h = h.lstrip("#"); return tuple(int(h[i:i + 2], 16) / 255 for i in 
 BG, DARK, RED, GREEN, COIN = map(hexc, ["#f5e4c1", "#2d1711", "#c9301f", "#1e7447", "#efa41e"])
 FACE, HAIR, NECK, EYEW, MOUTH, CREAM = map(hexc, ["#a3653f", "#2a140e", "#6e3e25", "#fff8ec", "#581410", "#f5e4c1"])
 LINE = hexc("#d9c6a0")
-LESSON = "పాఠం 9 · Beginner"
+LESSON = "Lesson 9 · Beginner"
 
 _fc = {}
 def font(size, wt="ExtraBold"):
@@ -362,7 +362,7 @@ def v11(cr, t):
 def v12(cr, t):
     person(cr, 330, 1020, 0.7, "think", GREEN, t)
     tt = t - 0.3
-    if tt > 0: card(cr, 590, 840, 380, 260, COIN, [("పాఠం 10", 70, DARK), ("Coming next", 44, DARK)], ease(tt / 0.2), pop(tt))
+    if tt > 0: card(cr, 590, 840, 380, 260, COIN, [("Lesson 10", 70, DARK), ("Coming next", 44, DARK)], ease(tt / 0.2), pop(tt))
     disclaimer(cr)
 
 def v13(cr, t):
@@ -388,7 +388,7 @@ SCENES = [
     ([T("మొత్తం కాదు", DARK, 120), T("కొంత భాగమే", GREEN, 120)], "కొంత భాగం margin గా block", v09),
     ([T("Margin", GREEN, 140), T("మారుతుంది", DARK, 120)], "Exchange, broker నిర్ణయిస్తారు", v10),
     ([T("జాగ్రత్త!", RED, 150)], "లాభం, నష్టం మొత్తం lot విలువ మీదే", v11),
-    ([T("Candlestick", DARK, 120), T("అంటే ఏంటి?", GREEN, 120)], "తర్వాతి పాఠంలో చూద్దాం!", v12),
+    ([T("Candlestick", DARK, 120), T("అంటే ఏంటి?", GREEN, 120)], "తర్వాతి lesson లో చూద్దాం!", v12),
     ([T("Follow అవ్వండి", GREEN, 120)], "page ని Follow అవ్వండి!", v13),
 ]
 

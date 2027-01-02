@@ -62,7 +62,7 @@ def main():
     im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)), (W // 2 - 130, 250)); im.alpha_composite(badge, (W // 2 - 110, 262))
     text_c(d, "SMC Alpha Trading", 540, 62, WHITE)
     # lesson pill
-    f = font(54); txt = f"పాఠం {num} · {level}" if num[:1].isdigit() else num; l, t, r, b = d.textbbox((0, 0), txt, font=f)
+    f = font(54); txt = f"Lesson {num} · {level}" if num[:1].isdigit() else num; l, t, r, b = d.textbbox((0, 0), txt, font=f)
     pw = r - l + 90; d.rounded_rectangle(((W - pw) / 2, 610, (W + pw) / 2, 708), 49, fill=GOLD)
     d.text(((W - (r - l)) / 2 - l, 659 - (b + t) / 2), txt, font=f, fill=NAVY)
     # big title (9th arg "date": t1 is the date, shown big in a gold highlight box)
