@@ -6,4 +6,6 @@ for k in T:
         f=f'../ai/out/{d}/{k}.wav'
         if os.path.exists(f):t[k]=T[k];subprocess.run(['cp',f,D/f'{k}.wav']);break
 for k,d in PICK.items():t[k]=[0,A[k]['lines'][0][1]];subprocess.run(['cp',f'../ai/out/{d}/{k}.wav',D/f'{k}.wav'])
+N=json.load(open('../part05e/takes.json'))
+for k in('n1','n2','n3','n4'):t[k]=N[k];subprocess.run(['cp',f'../part05e/{k}.wav',D/f'{k}.wav'])
 json.dump(t,open(D/'takes.json','w'),ensure_ascii=False)
