@@ -3,3 +3,4 @@
 08:34 s7a/all_a ok 0s in queue, 10s work, busy 0
 08:34 s7a/all_p ok 0s in queue, 8s work, busy 0
 08:34 s7a/all_e ok 0s in queue, 8s work, busy 0
+08:35 s7a/all_c ok 0s in queue, 5s work, busy 0
