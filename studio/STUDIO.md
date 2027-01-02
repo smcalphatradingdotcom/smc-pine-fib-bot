@@ -117,4 +117,11 @@ Voices: Arjun/Vajran = Puck, Chinni = Zephyr, Airu = Leda, Flow prompts: studio/
 
 - 2 Jan 2027, 09:50 IST: the user went on with the cinema version (C) and asked for a narrator ONLY at the ending: he tells the suspense of the next episode ("whose eyes are those?") and then says "to find out, follow". Done in vajraverse-ep05C.mp4: after the black, tz1 (shadow of Nanna in the door) + tz2 (the eyes) + end card, four lines in part05e/. STYLE FOR EVERY LATER EPISODE: trailer 3D look, lip sync, characters only during the film, narrator only for the last suspense question + "తెలుసుకోవాలంటే ... ఫాలో అవ్వండి". Now in queue.json, "waiting_ok".
 
-- 2 Jan 2027, 10:14 IST: the user said ok to Episode 5 (C) and asked for the next episode in the same way. EPISODE 6 IS BEING MADE in the chat session of the user since 2 Jan 10:15 IST: other sessions, leave Episode 6 alone.
+
+
+## Episode 6 (2 Jan 2027): made, waiting for the user's ok
+Files: `ep06.add1.js` (giant's hands, outside), `ep06.add2.js` (heart hall, balcony, narrator teasers), `ep06/` (gen, prep, mk, snd, sheet). Episode 5 was posted 2 Jan (post 18359676454265549).
+- **Reset the whole rotation of every actor each frame** (`c.rotation.set(0,y,0)`) before `play()`: play() adds to rotation.z, so an actor that only gets rotation.y falls over slowly in the full render. Single stills do not show it: after the render look at 8 frames of every shot.
+- Airu talks with the trunk high: `TRK(actor, lineId)`.
+- gemini-3.8 models: no `"plain":1`, or the stage direction is read aloud. Push the narrator job only after the acted voices job is finished.
+- Over 150 s: `BR=4300k bash finish.sh ep06` keeps the file under 90 MB. Mix -1.2 dB keeps the true peak under 0.
