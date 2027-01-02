@@ -1,6 +1,6 @@
 import sys,ast;sys.path.insert(0,'.')
 from sndlib import *;import sndlib as S
-info=ast.literal_eval(open('ep05/info.txt').read());c={n:t for n,t,d in info['cuts']};D={n:d for n,t,d in info['cuts']};V={i:(t,d) for i,t,d,w in info['say']};S.mus,S.fx,S.vo=S.start(info['dur']);mus,fx,vo=S.mus,S.fx,S.vo
+info=ast.literal_eval(open('ep05L/info.txt').read());c={n:t for n,t,d in info['cuts']};D={n:d for n,t,d in info['cuts']};V={i:(t,d) for i,t,d,w in info['say']};S.mus,S.fx,S.vo=S.start(info['dur']);mus,fx,vo=S.mus,S.fx,S.vo
 Dma,Gma,Bmi,Ama=[146.8,220,293.7,370],[98,196,246.9,293.7],[123.5,185,246.9,293.7],[110,220,277.2,329.6]
 HERO=[587,587,740,880,0,880,1175,0,1175,880,740,880]
 def flute(f,d):
@@ -18,6 +18,13 @@ def engine(t0,t1,g=.13,f=92):q=T(t1-t0);x=(saw(f,q)+.6*saw(f*1.5,q))*(.55+.45*np
 def horn(t,g=.3):
     for k,o in enumerate((0,.17)):q=T(.13);put(fx,filt(saw(392,q)+saw(494,q),2600)*np.sin(np.pi*q/.13)**.4*.5,t+o,g)
 def rain_(t0,t1):pass
+# 0 terrace
+k=c['open'];put(mus,pad([73.4,146.8,220,293.7],5.6,1100,1.2,.8),k,.8);put(fx,filt(rg.normal(size=int(5.5*SR)),[150,900],'band')*.05,k,1);[put(mus,bell(f,2.2),k+.6+i*.55,.10,-.5+.15*i) for i,f in enumerate((1175,880,1480,1175,1760,1480,2349))];put(fx,boom(2.4),k+.05,.5)
+k=c['dad'];put(mus,pad([98,196,293.7],D['dad']+.4,900,.5,.8),k,.6);tune(k+.1,[(440,.55),(587,1.0),(698,.55),(659,1.6)],.19);sparkle(k+.1,.07)
+k=c['snatch'];[put(fx,chip(1319,.09),k+.56+i*.242,.7) for i in range(10)];put(fx,zap(.25),k+.55,.4);drone(k+.55,k+D['snatch'],.8);heart(k+.9,.5);heart(k+1.8,.6);riser(k+D['snatch']-.9,c['leave']+.35,.7)
+k=c['leave'];whoosh(k+.4,1.0,.7);put(fx,boom(1.4),k+.38,.7);arp(k+.35,k+2.3,[[293.7,349.2,440,587]],.085,.3);[step(k+.5+i*.15,.25) for i in range(7)];[put(mus,taiko(62,.6),k+.35+i*.34,.5) for i in range(6)]
+k=c['alone'];put(mus,pad(Bmi,2.6,800,.4,.4),k,.6);h=k+D['alone']*.55;put(mus,pad(Dma,c['title']-h,1900,.6,.1),h,.8);[put(mus,taiko(58+2*i,.5),h+i*.24,.3+.08*i) for i in range(int((c['title']-h)/.24))]
+k=c['arrive'];horn(k+.1,.4);engine(k,k+2.1,.13,86);whoosh(k+.6,.9,.8,.6);put(fx,taiko(70,.5),k+1.0,.8);boing(k+1.05,.25)
 # 1 the chase, full speed from the first frame
 k=c['chase'];put(fx,noise(.9,300,7000,'x'),k-.25,1.0);put(fx,boom(2),k+.02,.8);drive(k,k+D['chase'],[Dm,Bb],1.05,1.36);engine(k,k+D['chase']);wind(k,k+D['chase'],.35);horn(k+.25,.3);whoosh(k+.45,.7,.5,.5);riser(c['title']-1.1,c['title'],.8)
 t=c['title'];put(fx,boom(3.2),t,1.1);put(mus,braam(73.4,2.4),t,1.0);put(mus,pad([146.8,220,293.7,370,440,587],1.9,3000,.02,.3),t,.9);put(fx,taiko(80,.4),t+.22,.9);[put(mus,chip(f*2,.22),t+.42+i*.08,.5,-.5+i*.2) for i,f in enumerate((587,740,880,1175,1480))];arp(t+.9,t+1.85,[[293.7,370,440,587]],.08,.3)
@@ -28,6 +35,8 @@ k=c['toll'];e=k+D['toll'];horn(k+.02,.35);engine(k,e,.10,70);[click(k+.35+i*.2,.
 put(fx,chip(988,.09),e-.5,1);put(fx,np.sign(np.sin(2*np.pi*1319*T(.5)))*np.exp(-T(.5)*7)*.3,e-.41,1);click(e-.5,1)
 k=c['what'];put(fx,taiko(90,.3),k,.6);boing(k+.05,.3);pizz(k+.1,k+D['what'],[587,523,494,440,392,0,370,0],.17,.26);engine(k,k+D['what'],.08,70)
 k=c['swoop'];e=k+D['swoop'];lead(HERO,k,.155,.28);drive(k,e+D['dive']*.0,[Dm,Bb],1.0,1.36);arp(k,e,[[293.7,349.2,440,587]],.085,.2);whoosh(k+.1,1.0,.7,-.6);whoosh(k+1.1,1.0,.7,.6);wind(k,e,.4);engine(k,e,.1,110)
+k=c['swoop']+1.9;lead([1175,0,1480,1175,880,0,1175,1480,1760,0,1480,1175],k,.155,.26)
+k=c['joy'];e=k+D['joy'];wind(k,e,.25);put(mus,pad([x*2 for x in Dma],D['joy']*.66,2400,.05,.9),k,.8);lead(HERO,k,.155,.2);[put(mus,taiko(60 if i%4==0 else 95,.4),k+i*.2,.6 if i%4==0 else .35) for i in range(int(D['joy']*.6/.2))];tune(k+D['joy']*.66,[(587,.5),(740,.5),(880,1.3)],.16)
 k=c['dive'];e=k+D['dive'];fall(k,.9,.14);wind(k,e,.55,400,5000);trumpet(k+.02,.16);pizz(k+.1,e,[880,831,784,740,698,659,622,587],.12,.26);[put(mus,taiko(70,.3),k+i*.24,.5) for i in range(int(D['dive']/.24))];trumpet(e-.5,.14)
 # 4 the lights go out
 k=c['dark'];e=k+D['dark'];st=(D['dark']-1.0)/6*.72;arp(k,k+.55,[[293.7,349.2,440,587]],.085,.3)
@@ -45,18 +54,23 @@ k=c['vajram']+.5;heart(c['vajram']+.05,.9);riser(k-.5,k,.8);th(k,1.4);put(fx,boo
 k=c['born'];put(fx,boom(3.8),k,1.6);th(k,1.3);put(mus,braam(73.4,2.6),k,1.1);put(mus,pad([x*2 for x in Dma],3.0,2800,.1,.2),k,.9);o=k+.95;[put(mus,taiko(60 if i%4==0 else 95,.4),k+i*.2,.8 if i%4==0 else .5) for i in range(14)];put(fx,boom(3),o,1.3);[put(fx,bell(440*2**(i/6),1.2),o+i*.1,.2,(-.5,.5)[i%2]) for i in range(7)];lead(HERO,o,.155,.28);sparkle(o,.16)
 k=c['lit'];drive(k,k+1.6,[Dma,Gma],1.0,1.6);lead([1175,880,740,880,1175,0,1480,0,1175],k,.17,.26);whoosh(k+.4,.9,.7);wind(k,k+1.6,.25)
 # 7 player 2: music box, then a level-up
-k=c['player'];e=k+D['player'];[put(mus,bell(f*2,1.3),k+.1+i*.36,.15,(-.3,.3)[i%2]) for i,f in enumerate((587,440,370,440,494,392,330,294,370))];put(mus,pad(Bmi,D['player'],800,.4,.5),k,.5)
-k=c['came'];e=k+D['came'];put(mus,pad(Gma,1.7,1200,.2,.3),k,.6);h=k+D['came']*.5;put(mus,pad(Dma,e-h+.4,2200,.05,.4),h,.8);[put(mus,chip(f,.14),h+i*.085,.55) for i,f in enumerate((587,740,880,1175,1480,1760))];put(fx,taiko(150,.15),h-.05,.6);pizz(h+.5,e,[587,740,880,740],.15,.28)
+k=c['roomw'];put(mus,pad(Gma,D['roomw']+.3,1200,.5,.6),k,.6);[put(mus,bell(f*2,1.4),k+.1+i*.3,.13,(-.4,.4)[i%2]) for i,f in enumerate((587,740,880,1175,880,740,587,740,988,1175,988,740,880))];[click(k+i*.5,.25) for i in range(int(D['roomw']/.5))]
+k=c['player'];e=k+D['player'];[put(mus,bell(f*2,1.3),k+.1+i*.36,.15,(-.3,.3)[i%2]) for i,f in enumerate((587,440,370,440,494,392,330,294,370,294))];put(mus,pad(Bmi,D['player'],800,.4,.5),k,.5)
+k=c['came'];e=k+D['came'];put(fx,taiko(85,.35),k+.64,.7);put(fx,filt(rg.normal(size=int(.25*SR)),900)*np.exp(-T(.25)*12),k+.64,.8);put(mus,pad(Gma,1.7,1200,.2,.3),k,.6);h=k+D['came']*.5;put(mus,pad(Dma,e-h+.3,2200,.05,.4),h,.8);[put(mus,chip(f,.14),h+i*.085,.55) for i,f in enumerate((587,740,880,1175,1480,1760))];pizz(h+.5,e,[587,740,880,740],.15,.28)
+k=c['tell'];put(mus,pad([73.4,110,146.8,220],D['tell']+.3,700,.5,.6),k,.8);tune(k+.1,[(440,.5),(587,.9),(698,.5),(659,.9),(880,1.3)],.15);put(fx,bell(220,2.6),k+1.1,.25);sparkle(k+1.8,.10)
+k=c['bell'];[put(fx,bell(1760,.5),k+.05+i*.15,.2,(-.3,.3)[i%2]) for i in range(5)];[put(fx,bell(1318,.9),k+.8+i*.45,.14) for i in range(4)];put(mus,pad([220,293.7,370],D['bell'],1800,.2,.3),k,.5);pizz(k+.6,k+D['bell'],[587,740,880,1175],.15,.2)
+k=c['rise'];put(mus,pad(Dma,2.0,2200,.5,.3),k,.9);[put(mus,taiko(58,.7),k+.1+i*.5,.6) for i in range(3)];riser(k+.5,c['door'],.5)
 # 8 the door
 k=c['door'];put(mus,pad([73.4,146.8,220,293.7],1.9,700,.3,.4),k,.8);[step(k+.1+i*.45,.28) for i in range(4)];put(fx,bell(220,2.6),k+.3,.3);[put(fx,bell(1760,.4),k+.9+i*.11,.10) for i in range(4)]
-k=c['tell'];drone(k,k+D['tell'],.5,(73.4,110,146.8),500);tune(k+.05,[(440,.5),(587,1.2),(698,.6)],.12)
+k=c['print'];tune(k+.1,[(440,.45),(587,1.3)],.17);put(mus,pad([73.4,146.8,220],2.4,700,.4,.6),k,.7)
 k=c['hand'];e=k+D['hand'];wind(k,e,.05,200,800);tune(k+.2,[(440,.45),(587,.85),(698,.45),(659,1.4)],.17);put(fx,taiko(170,.12),k+1.0,.25);put(fx,bell(294,2.5),k+1.02,.18);b=e-.55;put(fx,boom(3),b,1.5);put(mus,taiko(40,1.2),b,1.5)
 # 9 not a door
 k=c['nodoor'];e=k+D['nodoor'];drone(k,e,1.4);put(fx,filt(rg.normal(size=int(D['nodoor']*SR)),[40,420],'band')*1.2,k,.9);[put(fx,taiko(rg.uniform(90,170),.2),k+.2+i*.21,.35,rg.uniform(-.7,.7)) for i in range(11)];[heart(k+.2+i*.62,.7) for i in range(4)];trem(k+.5,e,[220,233,311],.35)
 k=c['giant'];e=k+D['giant'];put(fx,filt(rg.normal(size=int(D['giant']*SR)),[35,500],'band')*1.5,k,1.0);put(mus,braam(36.7,3.6),k+.1,1.3);put(mus,braam(55,3),k+1.2,1.0);w=k+D['giant']*.58;put(mus,braam(73.4,2.6),w,1.3);put(fx,boom(3.6),w,1.5);put(mus,pad([146.8,174.6,220,293.7,311],1.9,1800,.05,.4),w,.9);[put(fx,noise(.25,900,3500,'x'),k+1.5+i*.12,.22,rg.uniform(-.8,.8)) for i in range(12)];[put(mus,taiko(46,1),k+.3+i*.55,1.0) for i in range(6)]
 k=c['eyes'];put(fx,zap(.4),k+.1,.5);put(mus,braam(38.9,2.2),k+.1,1.3);put(fx,boom(2.4),k+.28,1.2);put(fx,bell(311,1.4)[::-1],k,.2)
+k=c['bowl'];drone(k,k+D['bowl'],1.0);put(fx,bell(622,1.5)[::-1],k+.1,.16);put(fx,bell(932,2),k+1.0,.14);heart(k+.5,.7)
 k=c['last'];e=k+D['last'];drone(k,e,1.1);[heart(k+.1+i*.5,.7+.05*i) for i in range(6)];trem(k,e,[146.8,220,233,293.7],.45);riser(e-1.3,e,.9)
-k=c['end'];put(fx,boom(3.4),k,1.3);put(mus,braam(98,2.6),k,.8);drive(k+.1,k+5.6,[Dm,Bb,F,Cc],.7,1.5);hit(k+1.4,.4);whoosh(k+2.7,.6);put(fx,taiko(80,.4),k+2.75,.8);pop(k+3.17,420,.5);click(k+4.5,.7);sparkle(k+4.53,.22)
+k=c['end'];put(fx,boom(3.4),k,1.3);put(mus,braam(98,2.6),k,.8);drive(k+.1,k+D['end']-.2,[Dm,Bb,F,Cc],.7,1.5);hit(k+2.0,.4);whoosh(k+3.6,.6);put(fx,taiko(80,.4),k+3.65,.8);pop(k+4.07,420,.5);click(k+5.4,.7);sparkle(k+5.43,.22)
 i0=int(c['black']*SR);i1=int((c['end']-.02)*SR)
 for b in(mus,fx):b[i0:i1]=0
-S.finish('ep05',info,{'p1':1.4,'a1':1.5,'e1':1.25,'a3b':1.5,'e2':1.5,'a5':1.8,'p7':2.2,'p2':1.9,'a8':1.45,'p4':1.15,'a7':1.05})
+S.finish('ep05L',info,{**{k:1.25 for k in V if k[0] in 'nm'},'a9':1.05,'p8':1.3,'e3b':1.3,'e3':1.3,'p1':1.4,'a1':1.5,'e1':1.25,'a3b':1.5,'e2':1.5,'a5':1.8,'p7':2.2,'p2':1.9,'a8':1.45,'p4':1.15,'a7':1.05})
