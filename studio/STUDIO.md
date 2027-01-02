@@ -125,3 +125,4 @@ Files: `ep06.add1.js` (giant's hands, outside), `ep06.add2.js` (heart hall, balc
 - Airu talks with the trunk high: `TRK(actor, lineId)`.
 - gemini-3.8 models: no `"plain":1`, or the stage direction is read aloud. Push the narrator job only after the acted voices job is finished.
 - Over 150 s: `BR=4300k bash finish.sh ep06` keeps the file under 90 MB. Mix -1.2 dB keeps the true peak under 0.
+- **Voices (user, 2 Jan: "voice lu theda ga unnay"): record every character in ONE request with all its lines** (`ai/lines/s7a.json`, `s7b.json`: one job per character, default model gemini-3.8-flash-tts, "the same voice in every line ... then a long silence" in the style). Cut the lines out with `ep06/prep.py` (CUT table from the silences). Never mix models or takes inside one character. This also needs only 4 requests of the daily quota. Chosen takes: Arjun s7b/all_a2, the others s7a.
