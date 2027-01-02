@@ -1,3 +1,4 @@
 04:56 flow5/m3_t13.5 ok 0s in queue, 1s work, busy 0
 04:56 s6a/a2 ok 0s in queue, 5s work, busy 0
 04:57 s6a/a4 ok 0s in queue, 5s work, busy 0
+04:57 s6a/e4 ok 0s in queue, 5s work, busy 0
