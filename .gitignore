@@ -3,3 +3,11 @@ ai/flow/ep1/n2.mp4
 node_modules
 studio/three
 studio/node_modules
+studio/*/seg
+studio/*/v
+studio/ep*r.js
+studio/ep*r.html
+studio/*/*.wav
+studio/*/pic.mp4
+studio/*/cov.mp4
+__pycache__

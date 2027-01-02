@@ -56,7 +56,7 @@ k=c['nodoor'];e=k+D['nodoor'];drone(k,e,1.4);put(fx,filt(rg.normal(size=int(D['n
 k=c['giant'];e=k+D['giant'];put(fx,filt(rg.normal(size=int(D['giant']*SR)),[35,500],'band')*1.5,k,1.0);put(mus,braam(36.7,3.6),k+.1,1.3);put(mus,braam(55,3),k+1.2,1.0);w=k+D['giant']*.58;put(mus,braam(73.4,2.6),w,1.3);put(fx,boom(3.6),w,1.5);put(mus,pad([146.8,174.6,220,293.7,311],1.9,1800,.05,.4),w,.9);[put(fx,noise(.25,900,3500,'x'),k+1.5+i*.12,.22,rg.uniform(-.8,.8)) for i in range(12)];[put(mus,taiko(46,1),k+.3+i*.55,1.0) for i in range(6)]
 k=c['eyes'];put(fx,zap(.4),k+.1,.5);put(mus,braam(38.9,2.2),k+.1,1.3);put(fx,boom(2.4),k+.28,1.2);put(fx,bell(311,1.4)[::-1],k,.2)
 k=c['last'];e=k+D['last'];drone(k,e,1.1);[heart(k+.1+i*.5,.7+.05*i) for i in range(6)];trem(k,e,[146.8,220,233,293.7],.45);riser(e-1.3,e,.9)
-k=c['end'];put(fx,boom(3.4),k,1.3);put(mus,braam(98,2.6),k,.8);drive(k+.1,k+6.2,[Dm,Bb,F,Cc],.7,1.5);hit(k+2.0,.4);whoosh(k+3.4,.6);put(fx,taiko(80,.4),k+3.45,.8);pop(k+3.87,420,.5);click(k+5.2,.7);sparkle(k+5.23,.22)
+k=c['end'];put(fx,boom(3.4),k,1.3);put(mus,braam(98,2.6),k,.8);drive(k+.1,k+5.6,[Dm,Bb,F,Cc],.7,1.5);hit(k+1.4,.4);whoosh(k+2.7,.6);put(fx,taiko(80,.4),k+2.75,.8);pop(k+3.17,420,.5);click(k+4.5,.7);sparkle(k+4.53,.22)
 i0=int(c['black']*SR);i1=int((c['end']-.02)*SR)
 for b in(mus,fx):b[i0:i1]=0
-S.finish('ep05',info,{'a1':1.3,'e1':1.25,'a3b':1.5,'e2':1.35,'a5':1.45,'p7':1.25,'p2':1.2,'a8':1.3,'p4':1.15,'a7':1.05})
+S.finish('ep05',info,{'p1':1.4,'a1':1.5,'e1':1.25,'a3b':1.5,'e2':1.5,'a5':1.8,'p7':2.2,'p2':1.9,'a8':1.45,'p4':1.15,'a7':1.05})
