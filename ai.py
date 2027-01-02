@@ -33,6 +33,7 @@ def video(j,f):
 def voice(j,f):
     sp=j["voices"]; parts=[dict(text=t,speech_metadata=dict(style=st,**({"speaker":w} if len(sp)>1 else {}))) for w,t,st in j["lines"]]
     sc=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=list(sp.values())[0]))) if len(sp)==1 else dict(multiSpeakerVoiceConfig=dict(speakerVoiceConfigs=[dict(speaker=w,voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=n))) for w,n in sp.items()]))
+    if j.get("plain"): parts=[dict(text="Say in Telugu, "+j["lines"][0][2]+": "+j["lines"][0][1])]   # older voice models: the direction goes in the text
     r=call("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"%j.get("model","gemini-3.8-flash-tts"),dict(contents=[dict(role="user",parts=parts)],generationConfig=dict(responseModalities=["AUDIO"],speechConfig=sc)),{"x-goog-api-key":GE})
     p=r["candidates"][0]["content"]["parts"][0]["inlineData"]; a=base64.b64decode(p["data"])
     if a[:4]!=b"RIFF":
@@ -43,6 +44,10 @@ def voice(j,f):
         b=g("model","saaras:v3")+g("language_code","te-IN")+f'--{q}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()+a+f"\r\n--{q}--\r\n".encode()
         try: f.with_suffix(".txt").write_text(json.load(urllib.request.urlopen(urllib.request.Request("https://api.sarvam.ai/speech-to-text",b,{"api-subscription-key":SA,"Content-Type":f"multipart/form-data; boundary={q}"}),timeout=90)).get("transcript") or "","utf-8")
         except Exception as e: f.with_suffix(".txt").write_text("not checked","utf-8")
+def models(j,f):
+    """Names of the Gemini voice models this key can use."""
+    r=json.load(urllib.request.urlopen(urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000",headers={"x-goog-api-key":GE}),timeout=60))
+    f.with_suffix(".txt").write_text("\n".join(m["name"] for m in r["models"] if "tts" in m["name"]),"utf-8")
 def listen(j,f):
     """What is really said in a sound file (Sarvam speech to text)."""
     q=uuid.uuid4().hex; g=lambda n,v:f'--{q}\r\nContent-Disposition: form-data; name="{n}"\r\n\r\n{v}\r\n'.encode()
@@ -65,11 +70,11 @@ def save(msg):
             if g("push").returncode==0: break
             time.sleep(4)
 def one(stem,o,n,j):
-    if any((o/(n+x)).exists() for x in(".png",".mp4",".wav",*((".txt",) if j["do"]=="listen" else ()))): return
+    if any((o/(n+x)).exists() for x in(".png",".mp4",".wav",*((".txt",) if j["do"] in("listen","models") else ()))): return
     full=0; T=time.time(); m=""
     for k in range(400 if j["do"]=="video" else 4):
         t0=time.time()
-        try: dict(image=image,video=video,voice=voice,listen=listen)[j["do"]](j,o/n); save(f"{stem}/{n} ok {t0-T:.0f}s in queue, {time.time()-t0:.0f}s work, busy {full}"); break
+        try: dict(image=image,video=video,voice=voice,listen=listen,models=models)[j["do"]](j,o/n); save(f"{stem}/{n} ok {t0-T:.0f}s in queue, {time.time()-t0:.0f}s work, busy {full}"); break
         except urllib.error.HTTPError as e:
             m=e.read()[:400].decode("utf-8","replace")
             for s in(AG,GE,SA): m=m.replace(s,"***") if s else m
