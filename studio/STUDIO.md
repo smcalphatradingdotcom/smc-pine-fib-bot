@@ -116,3 +116,5 @@ Voices: Arjun/Vajran = Puck, Chinni = Zephyr, Airu = Leda, Flow prompts: studio/
 - Free Gemini voices: each model has its own daily quota. When gemini-3.8-flash-tts is used up (429), set "model" to "gemini-3.8-flash-lite-tts", or "gemini-3.1-flash-tts-preview" with "plain":1. Same voice names, same characters.
 
 - 2 Jan 2027, 09:50 IST: the user went on with the cinema version (C) and asked for a narrator ONLY at the ending: he tells the suspense of the next episode ("whose eyes are those?") and then says "to find out, follow". Done in vajraverse-ep05C.mp4: after the black, tz1 (shadow of Nanna in the door) + tz2 (the eyes) + end card, four lines in part05e/. STYLE FOR EVERY LATER EPISODE: trailer 3D look, lip sync, characters only during the film, narrator only for the last suspense question + "తెలుసుకోవాలంటే ... ఫాలో అవ్వండి". Now in queue.json, "waiting_ok".
+
+- 2 Jan 2027, 10:14 IST: the user said ok to Episode 5 (C) and asked for the next episode in the same way. EPISODE 6 IS BEING MADE in the chat session of the user since 2 Jan 10:15 IST: other sessions, leave Episode 6 alone.
