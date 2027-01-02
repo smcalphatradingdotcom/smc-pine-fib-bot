@@ -2,7 +2,7 @@
 import sys,json,subprocess,pathlib,re,numpy as np,soundfile as sf
 from scipy.ndimage import gaussian_filter1d
 SR=48000
-WHO={'n':'narr','a':'arjun','c':'chinni','e':'airu','y':'chaya','p':'pixira','r':'robot'}
+WHO={'n':'narr','m':'narr','a':'arjun','c':'chinni','e':'airu','y':'chaya','p':'pixira','r':'robot'}
 CMP='acompressor=threshold=-20dB:ratio=2:attack=12:release=160'
 FX={'narr':'highpass=f=70,equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1:g=3,'+CMP,
  'arjun':'highpass=f=80',
