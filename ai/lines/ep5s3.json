@@ -1,0 +1,58 @@
+{
+ "a9": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "నాన్నా!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Tender broken whisper, seeing his lost father's picture, reaching out"
+   ]
+  ],
+  "wait": 20
+ },
+ "p8": {
+  "do": "voice",
+  "voices": {
+   "s": "Laomedeia"
+  },
+  "lines": [
+   [
+    "s",
+    "అయ్యో! టైమ్ అయిపోతోంది!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 16-year-old cool gamer girl, quick, playful, a bit husky. Alarmed, sudden, in a hurry"
+   ]
+  ],
+  "wait": 20
+ },
+ "e3": {
+  "do": "voice",
+  "voices": {
+   "s": "Leda"
+  },
+  "lines": [
+   [
+    "s",
+    "వజ్రం ముక్క! అక్కడే ఉంది!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A baby elephant, tiny, squeaky, comic voice. Huge excited discovery, amazed squeak"
+   ]
+  ],
+  "wait": 20
+ },
+ "a10": {
+  "do": "voice",
+  "voices": {
+   "s": "Puck"
+  },
+  "lines": [
+   [
+    "s",
+    "హహహహ! సూపర్!",
+    "Telugu. 3D animated superhero movie for children, fast and natural, real acting, not reading. A 14-year-old village boy, light young voice. Laughing out loud with joy, flying, wind in his face, real bubbling laugh first"
+   ]
+  ],
+  "wait": 20
+ }
+}
