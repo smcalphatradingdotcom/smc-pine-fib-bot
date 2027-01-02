@@ -2,3 +2,4 @@
 04:46 s6a/a1 ok 0s in queue, 4s work, busy 0
 04:47 s6a/p1 ok 0s in queue, 4s work, busy 0
 04:47 s6a/e1 ok 0s in queue, 5s work, busy 0
+04:48 s6a/a2 KeyError 'content'
