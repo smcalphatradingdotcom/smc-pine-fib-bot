@@ -1,5 +1,5 @@
 import json,subprocess,os,pathlib
-T=json.load(open('../part05/takes.json'));j=json.load(open('../ai/lines/ep5s.json'));D=pathlib.Path('/tmp/v5');t={}
+T=json.load(open('ep05/takes_src.json'));j=json.load(open('../ai/lines/ep5s.json'));D=pathlib.Path('/tmp/v5');t={}
 for k in T:
     f=f'../ai/out/ep5s/{k}.wav'
     if os.path.exists(f):t[k]=T[k];subprocess.run(['cp',f,D/f'{k}.wav'])
