@@ -60,36 +60,34 @@
   "wait": 20,
   "plain": 1
  },
- "a9y": {
+ "p5x": {
   "do": "voice",
-  "model": "gemini-3.1-flash-tts-preview",
+  "model": "gemini-3.8-flash-tts",
   "voices": {
-   "s": "Puck"
+   "s": "Laomedeia"
   },
   "lines": [
    [
     "s",
-    "చిన్నీ?!",
-    "Telugu. as a 14-year-old village boy with a light young voice, natural film acting, shocked, heart breaking with joy, voice cracks"
+    "వద్దు! ముట్టుకోకు!",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, flat, calm, deadpan"
    ]
   ],
-  "wait": 20,
-  "plain": 1
+  "wait": 20
  },
- "c2y": {
+ "p5z": {
   "do": "voice",
-  "model": "gemini-3.1-flash-tts-preview",
+  "model": "gemini-3.8-flash-tts",
   "voices": {
-   "s": "Zephyr"
+   "s": "Laomedeia"
   },
   "lines": [
    [
     "s",
-    "నేను, ఒంటరిగా లేను.",
-    "Telugu. as a 7-year-old little girl, sweet tiny voice, natural film acting, hushed frightened whisper, someone is near"
+    "ముట్టుకోకు.",
+    "as a 16-year-old cool gamer girl, quick, playful, a bit husky, natural film acting, flat, calm, deadpan"
    ]
   ],
-  "wait": 20,
-  "plain": 1
+  "wait": 20
  }
 }
